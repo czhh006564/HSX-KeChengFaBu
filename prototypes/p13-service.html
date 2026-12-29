@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-13 客服与帮助中心 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <!-- Q-13 已冻结：返回按钮携来源参数返回 P-01 / P-03 / P-05 / P-07 / P-10，由 common.js 的 data-back-source 处理 -->
+  <div class="navbar"><span class="back" data-href="p10-user.html" data-name="P-10 我的" data-back-source="true">返回</span>客服与帮助中心<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：客服会话 + 服务渠道 + 常见问题 ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">客服与帮助中心<small>咨询、售后与投诉渠道 · 仅回复服务相关内容</small></div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:18px;">🎧</span>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:800;">客服会话</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">用户主动发起，会话内回复服务相关问题</div>
+        </div>
+        <button class="btn sm" data-toast="已打开客服会话组件（原型演示，不跳页）：仅在用户主动发起的会话内回复服务相关内容，不营销群发">发起会话</button>
+      </div>
+      <div class="notice"><b>服务边界：</b>客服会话由用户主动发起，回复内容仅与报名、团课、退款等服务场景直接相关；不主动群发、不推送与服务无关的信息（D-15）。</div>
+
+      <div class="section-title">售后与投诉渠道</div>
+      <div class="card">
+        <div class="row" data-toast="演示：进入售后申请入口（原型不跳页，仅在服务会话内处理报名与团课售后事项）">
+          <span style="font-size:18px;">📝</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">售后申请</div><div class="meta">报名与团订单的售后咨询、退款进度查询</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-toast="演示：进入投诉渠道入口（原型不跳页，服务渠道内受理并记录）">
+          <span style="font-size:18px;">📢</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">投诉渠道</div><div class="meta">服务体验问题可在会话内提交并记录</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+
+      <div class="section-title">常见问题</div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <h3>报名规则</h3>
+          <p>浏览课程与直接报名不以分享为前置条件；报名价、名额与状态由服务端返回，端侧不推算。缴费方式按课程配置，可选微信支付或线下缴费；线下缴费须机构确认收款后才计入报名成功。</p>
+          <h3>团课规则</h3>
+          <p>最少 2 人成团（含团长，默认 2 人）、默认 48 小时有效；团长与团员各自按团课价支付；成团即开课并生成团课记录，成员可在「我的团课」查看团课相关内容。</p>
+          <h3>退款说明</h3>
+          <p>到期未成团时由定时任务对已支付成员逐笔原路退款（幂等），结果可在订单与我的团课中查询；不模拟成团、不补位，退款不生成团课记录。</p>
+        </div>
+        <div style="margin-top:10px;" class="clickable" data-href="p03-rule.html" data-name="P-03 规则全文与客服渠道">
+          <span class="tag line">查看规则全文与客服渠道 ›</span>
+        </div>
+      </div>
+
+      <div class="notice"><b>渠道边界：</b>本页不含个人二维码、站外支付引导或站外关注引导弹窗；咨询、售后与投诉均在本小程序服务渠道内完成（D-15、5.4）。</div>
+      <div class="foot-note">交易类服务须提供售后与咨询投诉渠道，支付完成页不跳营销页或站外链接（D-15）。</div>
+    </div>
+
+    <!-- ============ 加载中：读取帮助内容与服务时间 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">客服与帮助中心<small>正在加载帮助内容…</small></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div></div>
+      <div class="section-title">售后与投诉渠道 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line"></div></div>
+      <div class="section-title">常见问题 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+    </div>
+
+    <!-- ============ 空状态：无帮助内容 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">客服与帮助中心<small>帮助内容暂未配置</small></div>
+      <div class="empty">
+        <div class="em-ico">🎧</div>
+        <h4>暂无帮助内容</h4>
+        <p>常见问题与服务说明暂未配置。<br>您仍可主动发起客服会话咨询报名与团课问题。</p>
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p10-user.html" data-name="P-10 我的">返回我的</button>
+          <button class="btn" data-toast="已打开客服会话组件（原型演示，不跳页）">发起会话</button>
+        </div>
+      </div>
+      <div class="notice"><b>说明：</b>帮助内容为空不影响客服会话入口；会话仍仅在用户主动发起后回复服务相关内容（D-15）。</div>
+    </div>
+
+    <!-- ============ 错误提示：非服务时间 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">客服与帮助中心<small>非服务时间</small></div>
+      <div class="empty">
+        <div class="result-icon wait">🕘</div>
+        <h4>当前非服务时间</h4>
+        <p>客服会话暂不可用，请留言说明问题，<br>我们将在服务时间内回复与报名、团课相关的事项（服务时间每日 09:00–21:00，留言在下一个服务时间内回复，Q-08）。</p>
+        <!-- Q-08 已冻结：服务时间每日 09:00–21:00，非服务时间留言在下一个服务时间内回复 -->
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p10-user.html" data-name="P-10 我的">返回我的</button>
+          <button class="btn" data-toast="留言已提交（原型演示）：仅用于服务事项回复，不营销群发">提交留言</button>
+        </div>
+      </div>
+      <div class="notice err"><b>说明：</b>非服务时间明确告知并提供留言入口；不展示个人二维码、站外支付引导或站外关注引导弹窗（5.5、D-15）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

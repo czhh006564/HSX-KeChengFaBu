@@ -1,0 +1,5 @@
+.hd { padding: 20px 16px; background: linear-gradient(135deg, #ef5324, #c9330f); border-bottom: 3px solid var(--accent); color: #fff; }
+.hd-title { font-size: 21px; font-weight: 800; }
+.hd-sub { font-size: 13px; opacity: .9; }
+.row-line { padding: 14px 16px; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+.reg-input { padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 14px; margin-bottom: 8px; }

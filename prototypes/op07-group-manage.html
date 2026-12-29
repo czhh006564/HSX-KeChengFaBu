@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-07 团课管理 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body" data-role="ops">
+<div class="admin">
+  <aside class="admin-side">
+    <div class="logo"><b>启航教育 · 管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+    <div class="menu">
+      <div class="mt">工作台</div>
+      <a data-href="op08-dashboard.html" data-name="OP-08 基础看板"><span class="ico">📊</span><span>基础看板</span></a>
+      <div class="mt">课程与内容</div>
+      <a data-href="op02-course-list.html" data-name="OP-02 课程列表"><span class="ico">📚</span><span>课程管理</span></a>
+      <a data-href="op04-content-review.html" data-name="OP-04 内容审核工作台"><span class="ico">✅</span><span>内容审核</span></a>
+      <a data-require-admin="true" data-href="op05-audit-log.html" data-name="OP-05 审核日志"><span class="ico">📜</span><span>审核日志</span></a>
+      <a data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理"><span class="ico">🪟</span><span>弹窗管理</span></a>
+      <div class="mt">交易与团课</div>
+      <a data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理"><span class="ico">🧾</span><span>报名与订单</span></a>
+      <a class="active" data-href="op07-group-manage.html" data-name="OP-07 团课管理"><span class="ico">👥</span><span>团课管理</span></a>
+    </div>
+    <div class="side-foot">运营账号：ops_zhang · 角色：运营</div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-top">
+      <span class="crumb">交易与团课 / <b>团课管理</b></span>
+      <span class="spacer"></span>
+      <span class="who"><span class="avatar">张</span> 张运营 · 机构运营</span>
+    </div>
+    <div class="admin-body-inner">
+
+      <div class="admin-page-hd">
+        <div><h1>团课管理</h1><p>查询团实例与成团生成的团课记录；currentSize 仅由支付回调或机构确认线下收款变更，禁止后台补位凑人数（FR-M3-04~06、FR-M6-04、D-07、D-08）</p></div>
+        <div><button class="btn ghost" data-href="op08-dashboard.html" data-name="OP-08 基础看板">返回看板</button></div>
+      </div>
+
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="admin-toolbar">
+          <select>
+            <option>状态：全部</option>
+            <option>待成团</option>
+            <option>已成团开课</option>
+            <option>失败退款</option>
+          </select>
+          <select>
+            <option>课程：全部</option>
+            <option>少儿英语启蒙 · 秋季精品班</option>
+            <option>小学数学思维提升 · 周末班</option>
+            <option>少儿编程启蒙 · 基础班</option>
+            <option>硬笔书法基础 · 一对一体验课</option>
+            <option>少儿美术创想 · 暑期班</option>
+          </select>
+          <select>
+            <option>到期追踪：全部</option>
+            <option>待到期团（按 expireAt 升序）</option>
+            <option>已到期未成团待扫描</option>
+          </select>
+          <button class="btn plain sm" data-toast="按状态 / 课程 / expireAt 查询 admin.groupList">查询</button>
+          <button class="btn ghost sm" data-toast="按服务端 expireAt 升序追踪待到期团，状态与剩余时间不端侧推算">追踪待到期团</button>
+          <span class="spacer"></span>
+          <span style="font-size:12px;color:var(--ink-3);">状态取 pg_groups.status 服务端枚举（0 待成团 / 1 已成团开课 / 2 失败退款）</span>
+        </div>
+
+        <div class="filter-tabs">
+          <div class="ft active" data-filter="all">全部团实例<span class="cnt">5</span></div>
+          <div class="ft" data-filter="pending">待成团<span class="cnt">2</span></div>
+          <div class="ft" data-filter="success">已成团开课<span class="cnt">2</span></div>
+          <div class="ft" data-filter="failed">失败退款<span class="cnt">1</span></div>
+        </div>
+
+        <div class="notice-inline warn"><b>人数与成团权威边界：</b>currentSize 仅由支付成功回调或机构确认线下收款两条服务端权威入口变更（D-07、FR-M3-07），成团判定与团课记录生成由云函数事务完成（FR-M3-04）。<b>严禁后台手动补位凑人数、模拟成团、虚构团员</b>（3.3、AC-F04、AC-C03）。到期仍未成团由 fn_timer 每 5 分钟扫描 expireAt，对已付款成员逐笔原路退款（幂等），不生成团课记录（FR-M3-05、D-08）。</div>
+
+        <!-- 团实例列表 -->
+        <div class="admin-card">
+          <div class="ac-hd">团实例列表 <span class="spacer"></span><span class="badge blue">admin.groupList · 服务端游标分页（limit ≤100）</span></div>
+          <table class="table">
+            <thead>
+              <tr><th>团编号</th><th>课程</th><th>原价 / 团购价</th><th>currentSize / groupSize</th><th>状态</th><th>expireAt</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>GRP202609100012<div class="sub">团长 u_7b***c2</div></td>
+                <td>少儿编程启蒙 · 基础班<div class="sub">有效期 48 小时 · 规则快照</div></td>
+                <td><span class="price-pair"><span class="price-old">¥1480.00</span><span class="price sm">¥1180.00</span></span></td>
+                <td><b>1 / 3</b><div class="progress" style="margin-top:6px;width:110px;"><i style="width:33%;"></i></div><div class="sub">仅真实已付款或已确认收款计数</div></td>
+                <td><span class="badge orange">待成团</span><div class="sub">待到期扫描</div></td>
+                <td>2026-09-12 18:00<div class="sub">即将到期 · 按服务端时间</div></td>
+                <td><div class="ops">
+                  <span class="link-op" data-toast="仅可查看服务端团实例与成员脱敏记录；不提供手动补位或模拟成团入口">查看详情</span>
+                  <span class="link-op" data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理">关联订单</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td>GRP202609110008<div class="sub">团长 u_1d***e4</div></td>
+                <td>小学数学思维提升 · 周末班<div class="sub">有效期 48 小时 · 规则快照</div></td>
+                <td><span class="price-pair"><span class="price-old">¥980.00</span><span class="price sm">¥780.00</span></span></td>
+                <td><b>1 / 2</b><div class="progress" style="margin-top:6px;width:110px;"><i style="width:50%;"></i></div><div class="sub">线下收款待机构确认，暂不计数</div></td>
+                <td><span class="badge orange">待成团</span><div class="sub">待到期扫描</div></td>
+                <td>2026-09-13 15:40<div class="sub">按服务端 expireAt 追踪</div></td>
+                <td><div class="ops">
+                  <span class="link-op" data-toast="仅可查看服务端团实例与成员脱敏记录；不提供手动补位或模拟成团入口">查看详情</span>
+                  <span class="link-op" data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理">确认线下收款</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td>GRP202609120003<div class="sub">团长 u_3f***a9</div></td>
+                <td>少儿英语启蒙 · 秋季精品班<div class="sub">有效期 48 小时 · 规则快照</div></td>
+                <td><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm">¥980.00</span></span></td>
+                <td><b>2 / 2</b><div class="progress" style="margin-top:6px;width:110px;"><i style="width:100%;"></i></div><div class="sub">支付回调事务判定成团</div></td>
+                <td><span class="badge green">已成团开课</span><div class="sub">已生成团课记录</div></td>
+                <td>2026-09-14 10:24<div class="sub">已成团，不触发退款</div></td>
+                <td><div class="ops">
+                  <span class="link-op" data-toast="已定位下方团课记录列表，以服务端 group_records 为准">查看团课记录</span>
+                  <span class="link-op" data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理">关联订单</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td>GRP202609090017<div class="sub">团长 u_9a***f1</div></td>
+                <td>少儿美术创想 · 暑期班<div class="sub">有效期 48 小时 · 规则快照</div></td>
+                <td><span class="price-pair"><span class="price-old">¥1090.00</span><span class="price sm">¥890.00</span></span></td>
+                <td><b>2 / 2</b><div class="progress" style="margin-top:6px;width:110px;"><i style="width:100%;"></i></div><div class="sub">支付回调与线下确认驱动</div></td>
+                <td><span class="badge green">已成团开课</span><div class="sub">已生成团课记录</div></td>
+                <td>2026-09-11 09:30<div class="sub">已成团，不触发退款</div></td>
+                <td><div class="ops">
+                  <span class="link-op" data-toast="已定位下方团课记录列表，以服务端 group_records 为准">查看团课记录</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td>GRP202609030033<div class="sub">团长 u_5c***b7</div></td>
+                <td>硬笔书法基础 · 一对一体验课<div class="sub">有效期 48 小时 · 规则快照</div></td>
+                <td><span class="price-pair"><span class="price-old">¥299.00</span><span class="price sm">¥199.00</span></span></td>
+                <td><b>1 / 2</b><div class="progress" style="margin-top:6px;width:110px;"><i style="width:50%;"></i></div><div class="sub">到期未满，未补位</div></td>
+                <td><span class="badge red">失败退款</span><div class="sub">逐笔原路退款完成</div></td>
+                <td>2026-09-05 11:20<div class="sub">fn_timer 扫描后置失败</div></td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理">退款记录</span>
+                  <span class="link-op danger" data-toast="团失败不生成团课记录，不提供补位、重开或虚构团员入口">结果说明</span>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 5 条 · 服务端游标分页（limit ≤100）</span>
+            <span class="pg" data-toast="已是第一页">上一页</span>
+            <span>1 / 1</span>
+            <span class="pg" data-toast="已是最后一页">下一页</span>
+          </div>
+          <!-- 已按 4.3 / 8.1 明确：团实例列表按服务端 expireAt 升序追踪待到期团，单页取游标分页 limit ≤100 -->
+        </div>
+
+        <!-- 到期扫描与补跑 -->
+        <div class="admin-card">
+          <div class="ac-hd">到期扫描与逐笔原路退款 <span class="spacer"></span><span class="badge gray">fn_timer · timer.scanExpire（每 5 分钟）</span></div>
+          <div class="ac-bd">
+            <div class="kv">
+              <div class="k">扫描口径</div><div class="v">按服务端 expireAt 扫描待成团实例；到期仍未成团时置团失败，不端侧推算剩余时间</div>
+              <div class="k">退款执行</div><div class="v">对团长与已付款团员订单逐笔原路退款，写 refund_log 与 notify_log，按 refundNo / idempotencyKey 幂等去重（FR-M3-05、FR-M7-02）</div>
+              <div class="k">定时任务告警</div><div class="v">扫描或退款失败须告警并可补跑，补跑由服务端按幂等键执行，不重复退款（FR-M7-03、8.4）</div>
+            </div>
+            <div class="btn-row" style="margin-top:14px;max-width:520px;">
+              <button class="btn ghost sm" data-require-admin="true" data-toast="已提交 fn_timer.timer.scanExpire 补跑请求；服务端按幂等键逐笔原路退款并写 timer_log">补跑到期扫描</button>
+              <button class="btn plain sm" data-toast="仅展示服务端 timer_log 与 refund_log 执行记录">查看执行记录</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 团课记录列表 -->
+        <div class="admin-card">
+          <div class="ac-hd">团课记录列表 <span class="spacer"></span><span class="badge green">group_records · 仅已成团生成，失败退款不生成记录</span></div>
+          <table class="table">
+            <thead>
+              <tr><th>recordNo</th><th>课程</th><th>开课时间</th><th>成员脱敏</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>REC202609120003<div class="sub">关联团 GRP202609120003</div></td>
+                <td>少儿英语启蒙 · 秋季精品班</td>
+                <td>2026-09-12 10:30<div class="sub">成团即开课（FR-M3-04）</div></td>
+                <td>张**、李**<div class="sub">2 人 · 仅展示真实成员脱敏记录</div></td>
+                <td><div class="ops"><span class="link-op" data-toast="成员名单取服务端 group_members 脱敏结果，不预置或虚构成员">查看记录</span></div></td>
+              </tr>
+              <tr>
+                <td>REC202609090017<div class="sub">关联团 GRP202609090017</div></td>
+                <td>少儿美术创想 · 暑期班</td>
+                <td>2026-09-09 09:30<div class="sub">成团即开课（FR-M3-04）</div></td>
+                <td>王**、陈**<div class="sub">2 人 · 仅展示真实成员脱敏记录</div></td>
+                <td><div class="ops"><span class="link-op" data-toast="成员名单取服务端 group_members 脱敏结果，不预置或虚构成员">查看记录</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ac-bd" style="padding-top:10px;font-size:12px;color:var(--ink-3);">团失败不生成团课记录，未成团不开放团课内容；成员名单仅展示服务端真实脱敏记录（D-08、D-02、FR-M3-06）。<!-- Q-14 已冻结：成员脱敏统一「姓氏 + **」，展示上限 20 人，超出显示「等 N 人」，由服务端 group_members 返回时脱敏 --></div>
+        </div>
+
+        <div class="notice-inline">人数、金额、名额与状态一律取服务端返回值，端侧不缓存、不推算（FR-M7-05、5.5）；本页仅提供查询与定时任务补跑入口，不提供后台补位凑人数、模拟成团、虚构团员或手工改单能力（D-07、AC-F04）。</div>
+      </div>
+
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <div class="admin-toolbar">
+          <select><option>状态：全部</option></select>
+          <select><option>课程：全部</option></select>
+          <select><option>到期追踪：全部</option></select>
+          <button class="btn plain sm" disabled>查询</button>
+        </div>
+        <div class="admin-card"><div class="ac-bd">
+          <div class="sk line" style="height:34px;width:100%;"></div>
+          <div class="sk line" style="height:46px;width:100%;"></div>
+          <div class="sk line" style="height:46px;width:100%;"></div>
+          <div class="sk line mid" style="height:46px;"></div>
+          <div class="sk line short" style="height:46px;"></div>
+        </div></div>
+        <div class="admin-card"><div class="ac-bd">
+          <div class="sk line" style="height:20px;width:26%;"></div>
+          <div class="sk line mid"></div>
+          <div class="sk line short"></div>
+        </div></div>
+      </div>
+
+      <!-- ============ 空状态 ============ -->
+      <div class="state-view state-empty">
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">👥</div>
+          <h4>暂无团实例或团课记录</h4>
+          <p>当前机构尚无团课发起记录，或当前状态 / 课程筛选下没有匹配结果。<br>团课记录仅由已成团生成，失败退款的团不生成团课记录。</p>
+          <div class="btn-row" style="margin-top:14px;max-width:360px;">
+            <button class="btn ghost" data-href="op08-dashboard.html" data-name="OP-08 基础看板">返回看板</button>
+            <button class="btn" data-toast="已重置状态 / 课程 / 到期追踪筛选并重新查询 admin.groupList">重置筛选</button>
+          </div>
+        </div></div>
+        <div class="notice-inline">待成团实例可按 expireAt 追踪；到期未满由 fn_timer 扫描并逐笔原路退款，不生成团课记录（FR-M3-05、D-08）。</div>
+      </div>
+
+      <!-- ============ 错误提示：定时任务异常 / 退款失败告警 ============ -->
+      <div class="state-view state-error">
+        <div class="notice-inline err" style="margin-bottom:14px;"><b>定时任务异常告警：</b>fn_timer.timer.scanExpire 最近一次执行失败，部分到期团未完成逐笔原路退款；系统已写 timer_log 并告警。可补跑定时任务由服务端按幂等键重试，严禁后台补位凑人数、模拟成团或虚构团员（FR-M7-03、8.4、D-07）。</div>
+        <div class="admin-card">
+          <div class="ac-hd">异常与退款失败提示 <span class="spacer"></span><span class="badge red">需核查并补跑</span></div>
+          <div class="ac-bd">
+            <div class="kv">
+              <div class="k">定时任务异常</div><div class="v">timer.scanExpire 触发失败 1 次 · 影响到期未满团的失败置态与退款发起</div>
+              <div class="k">退款失败</div><div class="v">RF202609100005 · 关联团 GRP202609100012 · 原路退款回执异常 1 笔（待服务端按 refundNo 幂等复核）</div>
+              <div class="k">幂等保障</div><div class="v">补跑不重复计数、不重复退款；重复回调与重复确认均由服务端状态机去重（FR-M7-02、AC-F04）</div>
+              <div class="k">处理边界</div><div class="v">仅可补跑定时任务与追溯核查 refund_log / timer_log；不提供手动补位、代客支付与手工改单入口</div>
+            </div>
+            <div class="btn-row" style="margin-top:16px;max-width:560px;">
+              <button class="btn ghost" data-href="op08-dashboard.html" data-name="OP-08 基础看板">返回看板</button>
+              <button class="btn plain" data-require-admin="true" data-toast="已提交 fn_timer.timer.scanExpire 补跑；按幂等键逐笔原路退款并写 timer_log">补跑到期扫描</button>
+              <button class="btn" data-toast="已重新请求 admin.groupList 与退款执行状态">重新加载</button>
+            </div>
+          </div>
+        </div>
+        <div class="notice-inline warn">前端按统一错误码映射文案，不展示服务端原始错误；定时任务失败须告警并可补跑（5.5、8.4）。<!-- Q-11 已冻结：补跑仅机构管理员可触发，同一任务 5 分钟内最多 1 次，按幂等键执行并写 timer_log 与 op_logs，告警接收人为机构管理员 + 系统运维 --></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

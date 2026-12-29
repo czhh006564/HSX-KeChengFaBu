@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-11 隐私设置与指引 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p10-user.html" data-name="P-10 我的">返回</span>隐私设置与指引<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：指引版本 + 逐项授权与用途 ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">隐私设置与指引<small>指引版本 v1.3 · 逐项授权项与用途可查</small></div>
+
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:15px;font-weight:800;">小程序用户隐私保护指引</span>
+          <span class="badge blue">v1.3</span>
+        </div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>指引版本号</span><span class="v">v1.3</span></div>
+          <div class="rule-row"><span>更新日期</span><span class="v">2026-12-22</span></div>
+          <div class="rule-row"><span>授权记录</span><span class="v">记录指引版本、逐项授权项、每项使用目的与授权时间（FR-M4-02、privacy_consent）</span></div>
+          <div class="rule-row"><span>最近授权时间</span><span class="v">2026-12-22 10:24（取服务端记录，端侧不推算）</span></div>
+          <div class="rule-row"><span>使用范围</span><span class="v">仅本小程序服务场景内使用</span></div>
+        </div>
+      </div>
+
+      <div class="section-title">逐项授权项与用途 <span class="more">状态取服务端记录</span></div>
+      <div class="card">
+        <div class="row">
+          <div class="grow">
+            <div style="font-size:14px;font-weight:700;">微信手机号 <span class="badge blue">服务必需</span></div>
+            <div class="meta">用途：交易前身份核验与订单/售后联系；仅在用户点击「立即报名 / 发起团课 / 参与团课」触发一键注册时经 getPhoneNumber 主动授权，服务端云调用解密后 AES-256-GCM 信封加密存储、不落明文日志（D-10、D-18、Q-17）</div>
+          </div>
+          <span class="tag gray">不可撤回</span>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div style="font-size:14px;font-weight:700;">昵称 <span class="tag green">已授权</span></div>
+            <div class="meta">用途：本人资料页称呼与团课成员脱敏展示；一键注册时由 input type=nickname 确认，须过内容安全检测</div>
+          </div>
+          <span class="tag line" data-toast="演示：撤回昵称授权；撤回后该功能可跳过，不阻断主流程">撤回</span>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div style="font-size:14px;font-weight:700;">头像 <span class="tag green">已授权</span></div>
+            <div class="meta">用途：本人头像展示；上传须过图片安全检测</div>
+          </div>
+          <span class="tag line" data-toast="演示：撤回头像授权；撤回后展示默认头像，不阻断主流程">撤回</span>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div style="font-size:14px;font-weight:700;">订单与报名信息 <span class="badge blue">服务必需</span></div>
+            <div class="meta">用途：报名与团订单查询、退款与售后处理；不提供撤回入口</div>
+          </div>
+          <span class="tag gray">不可撤回</span>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div style="font-size:14px;font-weight:700;">订阅授权记录 <span class="tag green">已授权</span></div>
+            <div class="meta">用途：notify.subscribe 按 templateId 记录开课/成团提醒的授权次数（subscriptions.remaining）、场景一致性与发送留痕；notify.send / notify.retry 负责发送与有限重试；报名成功、开团成功、参团成功、成团开课、未成团退款五类事件触发发送，校验剩余次数与场景一致后 subscribeMessage.send，成功后扣减并写 notify_log，失败有限重试、不阻断流程（FR-M5-01/02、4.1.4）</div>
+          </div>
+          <span class="tag line" data-toast="演示：撤回订阅授权；撤回后不再下发订阅消息，不影响其他功能">撤回</span>
+        </div>
+      </div>
+
+      <div class="notice"><b>手机号与加密：</b>按指引 v1.3 采集微信手机号用于交易身份核验与订单/售后联系，仅存密文与脱敏展示值，op_logs / notify_log / risk_log 均不记录明文；账号注销时按 6.5 删除或脱敏（8.3、6.5、Q-09）。</div>
+      <div class="notice"><b>授权时机：</b>仅在真正调用敏感接口前才发起授权；非必要授权未授权时可跳过、不阻断浏览与查询；手机号与昵称属交易身份核验必要信息，拒绝则该次交易不发起（D-10、D-18、IX-04、IX-11）。</div>
+      <div class="notice warn"><b>版本更新：</b>指引版本更新时会提示重新授权；非必要授权可由本人撤回，撤回不影响已经完成的服务记录。</div>
+
+      <div class="section-title">账号管理</div>
+      <div class="card">
+        <div class="row" data-href="p12-user-delete.html" data-name="P-12 账号注销">
+          <div class="grow"><div style="font-size:14px;font-weight:700;">账号注销</div><div class="meta">不可逆告知 · 二次确认 · 按 6.5 删除或脱敏</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+
+      <div class="foot-note">授权状态取服务端记录（user.getPrivacySetting），端侧不自行改写（FR-M4-02）。</div>
+    </div>
+
+    <!-- ============ 加载中：读取指引版本与授权状态 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">隐私设置与指引<small>正在加载指引与授权状态…</small></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div><div class="sk line mid"></div></div>
+      <div class="section-title">逐项授权项与用途 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div></div>
+    </div>
+
+    <!-- ============ 空状态：指引未配置 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">隐私设置与指引<small>指引未配置</small></div>
+      <div class="empty">
+        <div class="em-ico">🔒</div>
+        <h4>隐私保护指引暂未配置</h4>
+        <p>机构尚未发布指引版本，暂时无法展示<br>逐项授权项与用途。</p>
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p10-user.html" data-name="P-10 我的">返回我的</button>
+          <button class="btn" data-toast="已重新请求 user.getPrivacySetting">重新加载</button>
+        </div>
+      </div>
+      <div class="notice"><b>说明：</b>指引未配置时不发起敏感接口授权；未授权功能可跳过、不阻断报名与团课流程（D-10）。</div>
+    </div>
+
+    <!-- ============ 错误提示：授权状态读取失败 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">隐私设置与指引<small>加载失败</small></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>指引与授权状态加载失败</h4>
+        <p>网络异常，或隐私保护指引查询暂时不可用。<br>请检查网络后重试，或返回「我的」页面。</p>
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p10-user.html" data-name="P-10 我的">返回我的</button>
+          <button class="btn" data-toast="已重新请求 user.getPrivacySetting">重新加载</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>前端按统一错误码映射为可理解文案，不展示服务端原始错误；读取失败期间不发起任何敏感接口授权（5.5、D-10）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

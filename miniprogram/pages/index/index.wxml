@@ -1,0 +1,15 @@
+<view class="screen">
+  <view class="hd"><view class="hd-title">启航教育培训</view><view class="hd-sub">课程报名与团课推广</view></view>
+  <view class="card card-pad"><view class="hd-line">规则与客服<text class="tag line" bindtap="goRule">查看规则全文 ›</text></view><text class="tag line" bindtap="goService">客服</text></view>
+  <view class="card card-pad" bindtap="goGroupList"><view class="hd-line">已开团<text class="tag green">可参与</text></view></view>
+  <view class="section-title">最新课程<text class="more">按发布时间倒序</text></view>
+  <block wx:if="{{state === 'default'}}">
+    <course-card wx:for="{{courses}}" wx:key="courseId" course-id="{{item.courseId}}" title="{{item.title}}" title-image="{{item.titleImage}}" enroll-price="{{item.enrollPrice}}" group-price="{{item.groupPrice}}" group-enabled="{{item.groupEnabled}}" bind:tapcard="onCardTap" />
+    <view wx:if="{{hasMore}}" class="notice" bindtap="loadMore">加载更多</view>
+  </block>
+  <block wx:elif="{{state === 'loading'}}"><view class="empty"><view class="em-ico">📚</view><view class="em-title">正在加载课程…</view></view></block>
+  <block wx:elif="{{state === 'empty'}}"><view class="empty"><view class="em-ico">📚</view><view class="em-title">暂无已发布课程</view><view class="em-desc" bindtap="loadCourses">刷新</view></view></block>
+  <block wx:else><view class="empty"><view class="em-ico">⚠️</view><view class="em-title">课程加载失败</view></view><view class="notice err" bindtap="loadCourses">点击重试</view></block>
+  <entry-popup config="{{popupConfig}}" visible="{{popupVisible}}" bind:popupclose="onPopupClose" bind:popupclick="onPopupClick" />
+  <tab-bar active="home" modalOpen="{{modalOpen}}" />
+</view>

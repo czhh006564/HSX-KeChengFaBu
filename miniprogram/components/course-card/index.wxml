@@ -1,0 +1,14 @@
+<view class="course-card" data-course-id="{{courseId}}" bindtap="onTap">
+  <view class="cover">
+    <image wx:if="{{titleImage}}" class="cover-img" src="{{titleImage}}" mode="aspectFill" />
+    <view wx:else class="cover-ph">横向标题图</view>
+    <text wx:if="{{statusText}}" class="corner">{{statusText}}</text>
+  </view>
+  <view class="body">
+    <view class="title">{{title}}</view>
+    <view class="bottom">
+      <text class="price-snap">报名价 ¥{{enrollPriceText}}</text>
+      <text wx:if="{{groupEnabled}}" class="tag orange">团购价 ¥{{groupPriceText}}</text>
+    </view>
+  </view>
+</view>

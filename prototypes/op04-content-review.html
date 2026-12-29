@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-04 内容审核工作台 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body" data-role="ops">
+<div class="admin">
+  <aside class="admin-side">
+    <div class="logo"><b>启航教育 · 管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+    <div class="menu">
+      <div class="mt">工作台</div>
+      <a data-href="op08-dashboard.html" data-name="OP-08 基础看板"><span class="ico">📊</span><span>基础看板</span></a>
+      <div class="mt">课程与内容</div>
+      <a data-href="op02-course-list.html" data-name="OP-02 课程列表"><span class="ico">📚</span><span>课程管理</span></a>
+      <a class="active" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台"><span class="ico">✅</span><span>内容审核</span></a>
+      <a data-require-admin="true" data-href="op05-audit-log.html" data-name="OP-05 审核日志"><span class="ico">📜</span><span>审核日志</span></a>
+      <a data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理"><span class="ico">🪟</span><span>弹窗管理</span></a>
+      <div class="mt">交易与团课</div>
+      <a data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理"><span class="ico">🧾</span><span>报名与订单</span></a>
+      <a data-href="op07-group-manage.html" data-name="OP-07 团课管理"><span class="ico">👥</span><span>团课管理</span></a>
+    </div>
+    <div class="side-foot">运营账号：ops_zhang · 角色：运营</div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-top">
+      <span class="crumb">课程与内容 / <b>内容审核</b></span>
+      <span class="spacer"></span>
+      <span class="who"><span class="avatar">张</span> 张运营 · 机构运营</span>
+    </div>
+    <div class="admin-body-inner">
+
+      <div class="admin-page-hd">
+        <div><h1>内容审核工作台</h1><p>检测通过 + 人工复核双通过才可发布；检测不通过不可发布（D-04、AC-T07）</p></div>
+        <div><button class="btn ghost" data-toast="已刷新待审队列（content.checkCallback）">刷新队列</button></div>
+      </div>
+
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="filter-tabs">
+          <div class="ft active" data-filter="all">全部<span class="cnt">4</span></div>
+          <div class="ft" data-filter="pass">检测通过·待复核<span class="cnt">1</span></div>
+          <div class="ft" data-filter="pending">异步检测中<span class="cnt">1</span></div>
+          <div class="ft" data-filter="fail">检测不通过<span class="cnt">1</span></div>
+          <div class="ft" data-filter="published">已发布<span class="cnt">1</span></div>
+        </div>
+
+        <div class="notice-inline">文本 <b>security.msgSecCheck</b>、图片 <b>security.imgSecCheck</b> 与异步回调 <b>security.mediaCheckAsync</b>（由 fn_content 承接）覆盖课程名、详情文案、<b>横向标题图（必填 1 张，列表仅展示该图、详情页置顶）</b>与<b>全部内容长图（最多 6 张、单张 ≤256KB、按上传顺序逐张检测与展示）</b>、分享卡片文案及原价/团购价展示口径；<b>检测通过 + 人工复核通过</b>双通过才可发布，发布仅改变课程内容数据状态，不改变已提审页面结构（D-11、Q-19）。检测、复核、发布、下架全程写 content_audit 与 op_logs。</div>
+
+        <div class="admin-card">
+          <table class="table">
+            <thead>
+              <tr><th>课程</th><th>提交人</th><th>提交时间</th><th>检测结果（文本 / 图片 / 异步回调）</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr data-filter-panel="pass">
+                <td><b>弹窗广告：少儿英语启蒙 · 秋季精品班</b><div class="sub">targetType: popup · targetId: POPUP2026-0006</div></td>
+                <td>ops_zhang</td>
+                <td>2026-09-11 09:40</td>
+                <td>
+                  <div><span class="badge green">文本通过</span> msgSecCheck（标题与文案）</div>
+                  <div style="margin-top:4px;"><span class="badge green">图片通过</span> 弹窗封面 imgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="badge gray">异步回调</span> mediaCheckAsync</div>
+                </td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理" data-toast="人工复核通过；检测 + 复核双通过后方可在 OP-09 发布唯一生效弹窗">复核通过</span>
+                  <span class="link-op" data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理" data-toast="已驳回并返回编辑；写 content_audit 与 op_logs">驳回</span>
+                </div></td>
+              </tr>
+              <tr data-filter-panel="pass">
+                <td><b>少儿英语启蒙 · 秋季精品班</b><div class="sub">targetId: course_en_202609</div></td>
+                <td>ops_zhang</td>
+                <td>2026-09-10 10:12</td>
+                <td>
+                  <div><span class="badge green">文本通过</span> msgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="badge green">图片通过</span> 封面 imgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="badge green">异步回调通过</span> 详情图 mediaCheckAsync</div>
+                </td>
+                <td><div class="ops">
+                  <span class="link-op" data-toast="人工复核通过；检测通过 + 人工复核双通过才可发布">复核通过</span>
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑" data-toast="已驳回并返回编辑；写 content_audit 与 op_logs">驳回</span>
+                  <button class="btn sm" data-href="op05-audit-log.html" data-name="OP-05 审核日志" data-toast="已发布，写 content_audit 与 op_logs；不改变已提审页面结构">发布</button>
+                </div></td>
+              </tr>
+              <tr data-filter-panel="pending">
+                <td><b>小学数学思维提升 · 周末班</b><div class="sub">targetId: course_math_202609</div></td>
+                <td>ops_zhang</td>
+                <td>2026-09-11 15:40</td>
+                <td>
+                  <div><span class="badge green">文本通过</span> msgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="badge green">封面通过</span> imgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="badge orange">异步回调检测中</span> 详情图 mediaCheckAsync</div>
+                </td>
+                <td><div class="ops">
+                  <span class="link-op" data-toast="异步检测回调由 fn_content 承接；回调通过前不可复核与发布">查看回调</span>
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑">驳回</span>
+                  <button class="btn sm disabled" disabled>发布</button>
+                </div></td>
+              </tr>
+              <tr data-filter-panel="fail">
+                <td><b>硬笔书法基础 · 一对一体验课</b><div class="sub">targetId: course_write_202608</div></td>
+                <td>ops_li</td>
+                <td>2026-09-09 09:05</td>
+                <td>
+                  <div><span class="badge red">文本不通过</span> 命中敏感词（msgSecCheck）</div>
+                  <div style="margin-top:4px;"><span class="badge green">图片通过</span> imgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="tag gray">异步回调未发起</span></div>
+                </td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑" data-toast="已驳回，请修改课程内容后重新提审">驳回并修改</span>
+                  <button class="btn sm disabled" disabled>不可发布</button>
+                </div></td>
+              </tr>
+              <tr data-filter-panel="published">
+                <td><b>少儿编程启蒙 · 基础班</b><div class="sub">targetId: course_code_202608</div></td>
+                <td>ops_zhang</td>
+                <td>2026-08-18 14:20</td>
+                <td>
+                  <div><span class="badge green">文本通过</span> msgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="badge green">图片通过</span> imgSecCheck</div>
+                  <div style="margin-top:4px;"><span class="badge green">异步回调通过</span> mediaCheckAsync · 人工复核通过</div>
+                </td>
+                <td><div class="ops">
+                  <span class="link-op danger" data-modal-open="modal-offline-onekey">一键下架</span>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 4 条 · 状态取服务端枚举（content_audit.status）</span>
+            <span class="pg" data-toast="已是第一页">上一页</span>
+            <span>1 / 1</span>
+            <span class="pg" data-toast="已是最后一页">下一页</span>
+          </div>
+        </div>
+
+        <div class="notice-inline warn"><b>硬性规则：</b>检测不通过不可发布；绕过人工复核直接发布被禁止（2.1 角色权限与 D-04）。发布仅更新课程内容数据状态，不改变已提审小程序页面功能、跳转与结构（D-11）；发布后按 4.1.3 图 4-2 终点做<b>提审版本一致性核对</b>，核对结果写 content_audit 与 op_logs。</div>
+        <div class="notice-inline">审核状态取 <code>content_audit.status</code> 服务端枚举：0 检测中 / 1 检测通过 / 2 检测驳回 / 3 复核通过 / 4 复核驳回；同步/异步检测回调（content.checkCallback）写回，运营复核写回并关联 op_logs（表 4-3）。</div>
+        <!-- 按 4.1.3 / 7.3：异步回调由 fn_content 承接，超时给明确文案并可重新获取检测结果 -->
+      </div>
+
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <div class="admin-card"><div class="ac-bd">
+          <div class="sk line" style="height:34px;width:100%;"></div>
+          <div class="sk line" style="height:56px;width:100%;"></div>
+          <div class="sk line" style="height:56px;width:100%;"></div>
+          <div class="sk line mid" style="height:56px;"></div>
+        </div></div>
+        <div class="notice-inline">正在加载待审列表与文本 / 图片 / 异步检测回调结果…</div>
+      </div>
+
+      <!-- ============ 空状态：无待审 ============ -->
+      <div class="state-view state-empty">
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">✅</div>
+          <h4>暂无待审内容</h4>
+          <p>当前没有待复核或检测中的课程内容。<br>可在课程列表新建或编辑课程后提交审核。</p>
+          <button class="btn" data-href="op02-course-list.html" data-name="OP-02 课程列表">返回课程列表</button>
+        </div></div>
+        <div class="notice-inline">已发布课程的审核留痕可在审核日志按 targetId 追溯（仅管理员可见）。</div>
+      </div>
+
+      <!-- ============ 错误提示：检测不通过 ============ -->
+      <div class="state-view state-error">
+        <div class="notice-inline err" style="margin-bottom:14px;"><b>检测不通过，不可发布：</b>内容安全检测未通过时禁止人工放行，须驳回并返回编辑后重新检测（AC-T07）。</div>
+        <div class="admin-card">
+          <div class="ac-hd">检测结果详情 <span class="spacer"></span><span class="badge red">检测驳回</span></div>
+          <div class="ac-bd">
+            <div class="kv">
+              <div class="k">targetId</div><div class="v">course_write_202608 · 硬笔书法基础 · 一对一体验课</div>
+              <div class="k">文本检测</div><div class="v">不通过（msgSecCheck 命中敏感词），须修改课程详情文案与分享卡片文案</div>
+              <div class="k">内容长图检测</div><div class="v">按顺序逐张通过（imgSecCheck，2 / 6 张，单张 ≤256KB）；异步回调由 fn_content 承接</div>
+              <div class="k">发布状态</div><div class="v"><span class="badge red">不可发布</span> 检测通过 + 人工复核双通过才可发布（D-04）</div>
+            </div>
+            <div class="btn-row" style="margin-top:16px;max-width:420px;">
+              <button class="btn ghost" data-toast="已刷新 content.checkCallback 检测结果">重新获取结果</button>
+              <button class="btn" data-href="op03-course-edit.html" data-name="OP-03 课程编辑" data-toast="已驳回并返回编辑；写 content_audit 与 op_logs">驳回并返回编辑</button>
+            </div>
+          </div>
+        </div>
+        <div class="notice-inline err">检测、驳回全程写 content_audit 与 op_logs；前端按统一错误码映射文案，不展示服务端原始错误（5.5）。</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 一键下架二次确认弹窗 -->
+<div class="modal-mask" id="modal-offline-onekey">
+  <div class="modal">
+    <div class="m-hd">确认一键下架</div>
+    <div class="m-bd">下架后该课程在小程序端不可见；操作写 <b>content_audit</b> 与 <b>op_logs</b>，并可按 targetId 追溯（FR-M1-04、8.2）。<br><br>下架不改变已提审小程序页面结构（D-11）；进行中团课的规则快照不被静默改写。</div>
+    <div class="m-ft">
+      <button class="btn ghost sm" data-modal-close>取消</button>
+      <button class="btn danger sm" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台" data-toast="已一键下架，写 content_audit 与 op_logs">确认下架</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

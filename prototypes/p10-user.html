@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-10 我的 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body data-tab="me">
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar">我的<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：未授权头像昵称默认态 + 功能入口 ============ -->
+    <div class="state-view state-default">
+      <div class="hd">
+        <h1>我的</h1>
+        <p>已注册用户展示微信昵称与脱敏手机号 · 头像补充填写可跳过</p>
+      </div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:12px;" data-require-registered="true">
+        <div class="avatar" style="width:56px;height:56px;font-size:22px;">👤</div>
+        <div style="flex:1;">
+          <div style="font-size:16px;font-weight:800;" data-reg-display-nickname>微信昵称</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px;" data-reg-display-phone>已注册 · 手机号 138****5678</div>
+        </div>
+        <button class="btn sm" data-toast="演示：由用户主动 chooseAvatar 选择头像、input type=nickname 补充昵称（原型不跳页）">去补充</button>
+      </div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:12px;" data-require-guest="true">
+        <div class="avatar" style="width:56px;height:56px;font-size:22px;">👤</div>
+        <div style="flex:1;">
+          <div style="font-size:16px;font-weight:800;">点击填写头像昵称</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">未注册默认态 · 点击「立即报名 / 发起团课」时一键注册</div>
+        </div>
+        <button class="btn sm" data-toast="演示：由用户主动 chooseAvatar 选择头像、input type=nickname 填写昵称（原型不跳页）">去填写</button>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label>昵称（可跳过）</label>
+          <!-- 按 FR-M4-01 / IX-04：主动填写 input type="nickname"，原型以静态输入框示意，不静默获取 -->
+          <input type="nickname" placeholder="点击填写昵称（可跳过）">
+          <div class="hint">由本人主动填写，不强制、不静默获取；头像上传须过图片安全检测，昵称文本须过 security.msgSecCheck（FR-M7-04、D-10）</div>
+        </div>
+        <div class="row" data-toast="演示：跳过头像昵称填写，不影响浏览、报名与团课等主流程">
+          <div class="grow" style="font-size:14px;font-weight:700;">跳过填写</div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+
+      <div class="notice"><b>最小必要授权：</b>手机号与微信昵称在交易前一键注册时由本人主动授权（getPhoneNumber / input type=nickname），仅展示脱敏手机号；头像可在「我的」补充填写、可跳过、不强制、不静默获取；未注册不阻断浏览与查询，点击「立即报名 / 发起团课」时按需唤起一键注册（D-10、D-18、IX-04、IX-11）。</div>
+
+      <div class="section-title">我的服务</div>
+      <div class="card">
+        <div class="row" data-href="p06-order-list.html" data-name="P-06 我的订单">
+          <span style="font-size:18px;">📋</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">我的订单</div><div class="meta">本人报名与团订单 · 游标分页</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-href="p09-group-records.html" data-name="P-09 我的团课与团课记录">
+          <span style="font-size:18px;">📚</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">我的团课</div><div class="meta">本人发起与参与的团 · 成团后可见团课记录</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-toast="wx.requestSubscribeMessage：用户点击「开启开课/成团提醒」时调起，结果按 templateId 累计写入 subscriptions；拒绝授权不影响任何后续操作（IX-05、FR-M5-01）">
+          <span style="font-size:18px;">🔔</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">开启开课/成团提醒</div><div class="meta">订阅授权独立入口 · 不阻断流程</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-href="p11-privacy.html" data-name="P-11 隐私设置与指引">
+          <span style="font-size:18px;">🔒</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">隐私设置</div><div class="meta">指引版本 v1.3 · 授权项与用途 · 非必要授权可撤回</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-href="p12-user-delete.html" data-name="P-12 账号注销">
+          <span style="font-size:18px;">🗑️</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">账号注销</div><div class="meta">不可逆告知 · 二次确认 · 未完结业务阻断</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-href="p13-service.html" data-name="P-13 客服与帮助中心">
+          <span style="font-size:18px;">🎧</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">客服与帮助</div><div class="meta">咨询、售后与投诉渠道</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+
+      <div class="foot-note">资料与授权状态取服务端返回值，端侧不静默写入、不推算（FR-M4-01、D-10）。</div>
+    </div>
+
+    <!-- ============ 加载中：读取本人资料与授权状态 ============ -->
+    <div class="state-view state-loading">
+      <div class="hd"><h1>我的</h1><p>正在加载本人资料…</p></div>
+      <div class="skeleton-card" style="display:flex;align-items:center;gap:12px;">
+        <div class="sk" style="width:56px;height:56px;border-radius:50%;flex-shrink:0;"></div>
+        <div style="flex:1;"><div class="sk line"></div><div class="sk line short"></div></div>
+      </div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div></div>
+      <div class="section-title">我的服务 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line"></div><div class="sk line mid"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line"></div></div>
+    </div>
+
+    <!-- ============ 空状态：未登录默认态 ============ -->
+    <div class="state-view state-empty">
+      <div class="hd"><h1>我的</h1><p>未登录默认态</p></div>
+      <div class="card card-pad" style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar" style="width:56px;height:56px;font-size:22px;">👤</div>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:800;">默认头像</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">尚未授权头像昵称，按默认态展示</div>
+        </div>
+      </div>
+      <div class="empty">
+        <div class="em-ico">👤</div>
+        <h4>当前为未登录默认态</h4>
+        <p>浏览课程无需登录；查看本人订单与团课记录<br>请先进入小程序并按需主动填写资料。</p>
+        <button class="btn" data-href="p01-index.html" data-name="P-01 首页">返回首页浏览课程</button>
+      </div>
+      <div class="notice"><b>说明：</b>未注册不阻断浏览、课程详情与规则查看；点击「立即报名 / 发起团课」时按需唤起一键注册获取微信手机号与昵称；头像可跳过，不强制、不静默获取（D-10、D-18、IX-04、IX-11）。</div>
+    </div>
+
+    <!-- ============ 错误提示：资料读取失败 ============ -->
+    <div class="state-view state-error">
+      <div class="hd"><h1>我的</h1><p>资料加载失败</p></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>本人资料加载失败</h4>
+        <p>网络异常或资料查询暂时不可用。<br>请检查网络后重试，或先返回首页浏览课程。</p>
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+          <button class="btn" data-toast="已重新请求 user.getProfile 与 user.getPrivacySetting">重新加载</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>前端按统一错误码映射为可理解文案，不展示服务端原始错误（5.5）。</div>
+    </div>
+
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

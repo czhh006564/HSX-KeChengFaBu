@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP 课程列表 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+  <div class="logo">启航教育 · 管理端</div>
+  <div class="mt">工作台</div>
+  <nav class="menu"><a href="/dashboard">基础看板</a></nav>
+  <div class="mt">课程与内容</div>
+  <nav class="menu">
+    <a href="/course/list" class="active">课程列表</a>
+    <a href="/course/edit">课程编辑</a>
+    <a href="/content/review">内容审核</a>
+    <a href="/content/audit-log" data-require-admin="true">审核日志</a>
+    <a href="/popup/manage">弹窗管理</a>
+  </nav>
+  <div class="mt">交易与团课</div>
+  <nav class="menu">
+    <a href="/order/manage">报名与订单</a>
+    <a href="/group/manage">团课管理</a>
+  </nav>
+  <div class="side-foot">云开发静态网站托管 · V2.0</div>
+</aside>
+    <div class="admin-main">
+      <div class="admin-top"><div class="crumb">课程与内容 / 课程列表</div><div class="spacer"></div><div class="who" id="who">—</div></div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd"><div><h1>课程列表</h1></div></div>
+        <div class="state-view state-default"><div class="admin-toolbar" style="padding:12px 16px;display:flex;gap:8px;align-items:center">
+          <select id="statusFilter" class="btn plain sm" style="padding:8px"><option value="">全部状态</option><option value="0">草稿</option><option value="1">待审核</option><option value="2">已发布</option><option value="3">已下架</option><option value="4">已结束</option></select>
+          <button class="btn sm" id="btnRefresh">刷新</button><span class="spacer" style="flex:1"></span>
+          <a class="btn plain sm" href="/course/edit">新建课程</a></div>
+        <div class="admin-card"><table class="table"><thead><tr><th>课程名称</th><th>报名价</th><th>团购价</th><th>团课</th><th>状态</th><th>操作</th></tr></thead><tbody id="courseRows"></tbody></table><div class="pager" id="pager"></div></div>
+        </div>
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在加载…</div></div></div>
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><div class="em-title">暂无数据</div><p>可调整筛选条件或新建记录</p></div></div></div></div>
+        <div class="state-view state-error"><div class="notice-inline err">加载或操作失败，请稍后重试。</div><div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/page.js"></script>
+  <script>
+    (function () { 'use strict';
+      MPSPage.init({});
+      var cursor = '', filter = document.getElementById('statusFilter');
+      var STATUS = {0:'草稿',1:'待审核',2:'已发布',3:'已下架',4:'已结束'};
+      function yuan(f){ return (Number(f||0)/100).toFixed(2); }
+      async function load(){
+        MPS.setState('loading');
+        var p = {limit:20};
+        if(filter.value!=='') p.status = Number(filter.value);
+        if(cursor) p.cursor = cursor;
+        var d = await MPSPage.call('fn_admin','admin.courseList',p);
+        if(!d) return;
+        if(!d.list.length){ MPS.setState('empty'); return; }
+        cursor = d.nextCursor;
+        MPSPage.renderTable('courseRows',[
+          {key:'title'},{key:'enrollPrice',render:function(r){return '¥'+yuan(r.enrollPrice);}},
+          {key:'groupPrice',render:function(r){return r.groupEnabled?'¥'+yuan(r.groupPrice):'—';}},
+          {key:'groupEnabled',render:function(r){return r.groupEnabled?'开启':'关闭';}},
+          {key:'status',render:function(r){return '<span class="badge '+(r.status===2?'green':'gray')+'">'+(STATUS[r.status]||r.status)+'</span>';}},
+          {key:'_id',render:function(r){return '<a class="btn plain sm" href="/course/edit?id='+r._id+'">编辑</a> '+
+            '<button class="btn sm" data-publish="'+r._id+'">发布</button> <button class="btn danger sm" data-offline="'+r._id+'">下架</button>';}}
+        ],d.list);
+        MPSPage.setPager('pager',d);
+      }
+      document.getElementById('courseRows').addEventListener('click', async function(e){
+        var id = e.target.getAttribute('data-publish') || e.target.getAttribute('data-offline');
+        if(!id) return;
+        var action = e.target.getAttribute('data-publish') ? 'content.publish' : 'content.offline';
+        var r = await MPSPage.call('fn_content',action,{targetType:'course',targetId:id});
+        if(r){ MPSPage.finish(action==='content.publish'?'课程已发布':'课程已下架', { refresh: function(){cursor='';load();} }); }
+      });
+      filter.addEventListener('change',function(){cursor='';load();});
+      document.getElementById('btnRefresh').addEventListener('click',function(){MPS.toast('已刷新课程列表');cursor='';load();});
+      MPSPage.setPager('pager',null);
+      MPSPage.bindRetry('btnRetry',load); load();
+    })();
+  </script>
+</body>
+</html>

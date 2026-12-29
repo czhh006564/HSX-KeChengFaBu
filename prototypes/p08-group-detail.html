@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-08 团详情（参与团课） · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body data-page="group-detail" data-group-enabled="true" data-offline-pay-enabled="true" data-public-join-enabled="true" data-is-leader="true">
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p02-course-detail.html" data-name="P-02 课程详情" data-back-source="true">返回</span>团详情<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：待成团（团课参数取开团服务端快照） ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">团详情<small>课程横向标题图、内容长图、原价与团购价、成团人数与有效时长均取开团时服务端快照</small></div>
+
+      <!-- 横向标题图：详情页置顶，作为第一项内容；团课列表仅展示该图（Q-19） -->
+      <div class="title-banner detail"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+
+      <!-- 课程详情图片：与普通课程详情一致，每张横向铺满容器宽度，按原有顺序纵向依次排列（Q-19） -->
+      <div class="long-img-stack">
+        <div class="long-img"><span class="seq">长图 1</span><span>内容长图 · 课程亮点与学习目标（cloud:// fileID）</span><span class="cap">顺序展示 · 1 / 3</span></div>
+        <div class="long-img g2"><span class="seq">长图 2</span><span>内容长图 · 教学安排与课程大纲（cloud:// fileID）</span><span class="cap">顺序展示 · 2 / 3</span></div>
+        <div class="long-img g5"><span class="seq">长图 3</span><span>内容长图 · 师资介绍与学员收获（cloud:// fileID）</span><span class="cap">顺序展示 · 3 / 3</span></div>
+      </div>
+
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;gap:8px;"><span class="badge orange">待成团</span><span class="tag">团课</span><span class="tag">长图 3 张 · 顺序展示</span></div>
+        <div style="font-size:19px;font-weight:800;margin-top:8px;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">机构：启航教育培训 · 团编号 GRP20260912••••</div>
+        <div class="rule-box" style="margin-top:12px;">
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span><span style="display:block;font-size:11px;color:var(--ink-3);font-weight:400;margin-top:2px;">原价（报名价）删除线 + 团购价；团长与团员同价，各自支付</span></span></div>
+          <div class="rule-row"><span>成团人数</span><span class="v">2 人（含团长，最少 2 人）</span></div>
+          <div class="rule-row"><span>有效时长</span><span class="v">48 小时（开团时快照）</span></div>
+          <div class="rule-row"><span>团状态</span><span class="v"><span class="badge orange">待成团</span></span></div>
+          <div class="rule-row"><span>剩余时间</span><span class="v"><span class="countdown">剩余 <span data-countdown="171036"></span></span></span></div>
+        </div>
+      </div>
+
+      <!-- 团课规则摘要：D-12 字号颜色与正文一致，不折叠、不灰字 -->
+      <div class="section-title">团课规则摘要 <span class="more">全文披露 · 不折叠</span></div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>成团人数</span><span class="v">2 人（含团长，最少 2 人）</span></div>
+          <div class="rule-row"><span>有效时长</span><span class="v">48 小时（自开团服务端时间起算）</span></div>
+          <div class="rule-row"><span>超时处理</span><span class="v">到期未成团，已付款项逐笔原路退款</span></div>
+          <p style="margin-top:10px;">团课价、成团人数与有效时长由机构发布课程时配置并经服务端强校验，开团后以团实例快照为准，不静默改写进行中团课的规则；成团即开课并生成团课记录，到期未成团自动原路退款，无后台补位或模拟成团。</p>
+        </div>
+        <div style="margin-top:10px;" class="clickable" data-href="p03-rule.html" data-name="P-03 规则全文与客服渠道">
+          <span class="tag line">查看规则全文与客服渠道 ›</span>
+        </div>
+      </div>
+
+      <div class="section-title">缴费方式 <span class="more">Q-03 · 由服务端按课程配置返回</span></div>
+      <div class="card" data-choice-group="pay">
+        <div class="choice active" data-choice="wechat">
+          <div class="radio"></div><div class="grow"><div class="title">微信支付</div><div class="desc">按团课价支付，回调验签与金额校验后计入 currentSize</div></div><span class="badge blue">默认</span>
+        </div>
+        <div class="choice" data-choice="offline" data-require-offline="true">
+          <div class="radio"></div><div class="grow"><div class="title">线下缴费</div><div class="desc">生成待确认订单，机构确认收款后才计数；确认时限 48 小时（Q-07）</div></div>
+        </div>
+      </div>
+      <div class="notice">团长在 P-02、团员在本页各自选择缴费方式，不与直接报名共用 P-04 确认页；可选范围由服务端按 offlinePayEnabled 返回，端侧不推算、不提交状态值（FR-M3-07、D-05、Q-03）。</div>
+
+      <div class="section-title">团状态与剩余时间 <span class="more">服务端权威枚举</span></div>
+      <div class="card card-pad">
+        <div class="rule-box">
+          <div class="rule-row"><span>status=0</span><span class="v">待成团（展示服务端剩余时间）</span></div>
+          <div class="rule-row"><span>status=1</span><span class="v">已成团开课（开放团课内容与团课记录）</span></div>
+          <div class="rule-row"><span>status=2</span><span class="v">失败退款（到期未成团逐笔原路退款）</span></div>
+        </div>
+        <div class="notice" style="margin:10px 0 0;"><b>时间说明：</b>剩余时间取服务端 expireAt，页内倒计时仅作展示；状态迁移、成团判定与超时退款均由服务端时间与云函数驱动，端侧不推算、不提交状态值（IX-08、4.3）。</div>
+      </div>
+
+      <!-- 团进度：currentSize / groupSize + 进度条 + 成员脱敏列表 -->
+      <div class="section-title">团进度 <span class="more">currentSize / groupSize</span></div>
+      <div class="group-progress">
+        <div class="top"><span class="num">1<small> / 2 人</small></span><span class="badge orange">待成团</span></div>
+        <div class="progress" style="margin-top:10px;"><i style="width:50%;"></i></div>
+        <div class="member-list">
+          <div class="member-chip leader"><span class="avatar">张</span>团长 张**</div>
+          <div class="member-chip empty-slot"><span class="avatar">+</span>待加入</div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:10px;line-height:1.6;">成员列表仅展示服务端 group_members 返回的真实记录并做脱敏（统一「姓氏 + **」，展示上限 20 人，超出显示「等 N 人」，Q-14）；空位表示待加入席位，不预置或虚构成员名单。</div>
+      </div>
+
+      <!-- 成团后条件渲染示意：满员成员脱敏列表 -->
+      <!-- Q-14 已冻结：脱敏统一「姓氏 + **」，展示上限 20 人，超出显示「等 N 人」 -->
+      <div class="section-title">成团后成员列表示意 <span class="more">条件渲染 · 非当前团数据</span></div>
+      <div class="group-progress" style="margin-top:0;">
+        <div class="top"><span class="num">2<small> / 2 人</small></span><span class="badge green">已成团开课</span></div>
+        <div class="progress" style="margin-top:10px;"><i style="width:100%;"></i></div>
+        <div class="member-list">
+          <div class="member-chip leader"><span class="avatar">张</span>团长 张**</div>
+          <div class="member-chip"><span class="avatar">李</span>团员 李**</div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:10px;line-height:1.6;">满员成团后服务端生成团课记录，展示真实成员脱敏列表并开放团课内容；以上为状态示意，实际名单以服务端返回为准。</div>
+      </div>
+
+      <div class="section-title">团课内容与课程入口 <span class="more">成团后开放</span></div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <h3>「查看团课内容」入口</h3>
+          <p>成团开课并生成团课记录后向团成员开放；未成团时禁用并说明原因。</p>
+        </div>
+        <button class="btn ghost block disabled" disabled style="margin-top:8px;">查看团课内容（未成团暂不可见）</button>
+        <div style="margin-top:8px;" class="clickable" data-href="p09-group-records.html" data-name="P-09 我的团课与团课记录">
+          <span class="tag line">成团后入口示意：查看团课内容 ›</span>
+        </div>
+        <div class="rule-full" style="margin-top:10px;">
+          <h3>课程入口</h3>
+          <p>查看课程详情、课程内容与上课安排；本页上方课程详情图片与普通课程详情展示方式一致，每张横向铺满容器宽度并按原顺序纵向依次排列。浏览课程不以分享为前置条件。</p>
+        </div>
+        <div style="margin-top:8px;" class="clickable" data-href="p02-course-detail.html" data-name="P-02 课程详情">
+          <span class="tag line">查看课程详情 ›</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" data-href="p07-order-detail.html" data-name="P-07 订单详情">
+          <div class="grow"><div style="font-size:14px;font-weight:700;">从订单详情进入</div><div class="meta">返回来源示意：P-07 订单详情</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-href="p09-group-records.html" data-name="P-09 我的团课与团课记录">
+          <div class="grow"><div style="font-size:14px;font-weight:700;">从我的团课进入</div><div class="meta">返回来源示意：P-09 我的团课与团课记录</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+      <div class="notice"><b>返回来源：</b>本页可由 P-02 课程详情、P-07 订单详情、P-09 我的团课、P-15 已开团列表或分享卡片/朋友圈/群/小程序码短码解析进入；返回按钮按实际进入路径返回对应页面。</div>
+
+      <div class="notice warn"><b>转发与参团说明：</b>「转发给好友」仅团长支付成功后在固定位置展示，通过 onShareAppMessage 转发团课卡片给微信好友，并支持 onShareTimeline 分享朋友圈与群分享；卡片含课程横向标题图、原价 ¥1280.00（删除线）与团购价 ¥980.00、成团人数 2 人与有效时间 48 小时，以短码 scene 定位团实例（<!-- Q-05 已冻结：scene 由 scene.create 生成 16 位随机字母数字，仅用于业务对象定位 -->）。不含奖励类话术、不计奖归因、不绑定发起人收益、不设分级收益；无红点、角标与动态催促文案。「参与团课」调用 order.joinGroup 按团课价支付，好友与非好友复用同一流程，回调验签与团员去重后 currentSize +1，满员成团后进入团课记录；线下缴费须机构确认收款后才计数（FR-M3-02/03/07/08、IX-01、D-19）。</div>
+      <div class="notice"><b>规则边界：</b>进度仅反映真实 currentSize / groupSize，不使用拉新进度或奖励话术；不进行后台补位或模拟成团；不展示虚构成员名单；非好友经公开入口参与不改变成团、支付与退款口径（D-09、D-19、IX-07、5.4）。</div>
+      <div class="notice"><b>交易前身份验证：</b>「参与团课」复用 `user.identityCheck` 门禁；未注册时弹出一键注册浮层，授权微信手机号与微信昵称后自动恢复参团，拒绝授权不创建用户、不发起交易（D-18、IX-11、FR-M4-04）。</div>
+      <div class="foot-note">价格、人数、剩余时间与状态均由服务端返回，端侧不推算（D-01、4.3）。</div>
+    </div>
+
+    <!-- ============ 加载中：获取团实例快照 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">团详情<small>正在获取团课快照与成员列表…</small></div>
+      <div class="sk img-sk" style="height:210px;border-radius:0;"></div>
+      <div class="sk img-sk" style="height:210px;border-radius:0;"></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line"></div></div>
+      <div class="section-title">团进度 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div></div>
+    </div>
+
+    <!-- ============ 空状态：团不存在 / 已失效 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">团详情<small>未查询到有效团实例</small></div>
+      <div class="empty">
+        <div class="em-ico">📕</div>
+        <h4>团不存在或已失效</h4>
+        <p>该团课可能已结束、已失效，或短码未匹配到有效团实例。<br>可返回首页浏览已发布课程，或联系客服咨询。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p13-service.html" data-name="P-13 客服与帮助中心">咨询客服</button>
+          <button class="btn" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+        </div>
+      </div>
+      <div class="notice"><b>说明：</b>失效团不展示报名与参团入口；如已支付，请前往订单详情查看退款状态（5.5）。</div>
+    </div>
+
+    <!-- ============ 错误提示：重复参团 / 团已到期未成团已退款 / 线下缴费待确认 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">团详情<small>当前无法参与该团</small></div>
+      <div class="empty" style="padding-top:24px;">
+        <div class="em-ico">⚠️</div>
+        <h4>当前无法参与团课</h4>
+        <p>可能原因：您已参与该团（去重后返回已有记录）、<br>团已到期未成团并已逐笔原路退款，<br>或线下缴费订单待机构确认收款。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p07-order-detail.html" data-name="P-07 订单详情">查看订单</button>
+          <button class="btn" data-toast="已重新请求 group.detail 获取团最新状态">刷新团状态</button>
+        </div>
+      </div>
+      <div class="notice warn"><b>线下缴费待确认：</b>选择线下缴费时生成待确认订单，机构确认收款后才按与支付回调等效的服务端权威路径计入 currentSize 与成团判定；未确认前不计入团人数，超时未确认的订单不计数、不产生退款（FR-M3-07）。</div>
+      <div class="notice err"><b>状态说明：</b>重复参团由服务端按 groupId + openid 去重，不重复计数；团到期未成团时由定时任务原路退款，不生成团课记录；前端按统一错误码映射为可理解文案，不展示服务端原始错误（4.3、5.5）。</div>
+      <div class="btn-row" style="margin:0 12px 12px;">
+        <button class="btn ghost" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+        <button class="btn ghost" data-href="p13-service.html" data-name="P-13 客服与帮助中心">客服</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- P-08/E09 团详情底部固定悬浮操作栏（参考 P-02：滚动时悬浮固定于手机框底部，位于 TabBar 之上） -->
+  <div class="buy-bar floating-bar" id="groupActionBar" role="toolbar" aria-label="团课操作">
+    <div class="mini" data-href="p13-service.html" data-name="P-13 客服与帮助中心"><span class="ico">🎧</span><span>客服</span></div>
+    <button class="btn" data-identity-gate data-toast="order.joinGroup：好友与非好友复用同一流程，按团购价 ¥980.00（原价 ¥1280.00）支付，回调验签与金额校验、团员去重后 currentSize +1；未满员留页等待，满员成团后进入 P-09 团课记录（4.1.2、FR-M3-08）">参与团课</button>
+    <button class="btn ghost" data-require-leader="true" data-toast="onShareAppMessage 转发团课卡片给微信好友，并支持 onShareTimeline 分享朋友圈与群分享；卡片含课程横向标题图、原价 ¥1280.00（删除线）与团购价 ¥980.00、成团人数 2 人与有效时间 48 小时，以短码 scene 定位团实例；分享不计奖">转发给好友</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

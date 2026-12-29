@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-15 已开团列表 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body data-tab="group">
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p01-index.html" data-name="P-01 首页">返回</span>参团 · 团课<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：待成团公开团列表 ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">参团 · 已开团<small>课程开启公开参团（publicJoinEnabled=true）的待成团团课 · 好友与非好友均可参与</small></div>
+
+      <div class="notice">本页为底部「参团」Tab 的团课入口，仅展示服务端筛选的<b>待成团（status=0）、未过期、课程在售</b>且开启公开参团的团，按剩余时间升序；状态、人数、原价（报名价）、团购价（团课价）与横向标题图均取服务端快照，端侧不推算、不缓存。本页为课程展示列表，每个团课仅展示 1 张横向标题图（内容长图仅在课程详情页按顺序展示），同时展示「原价（删除线）+ 团购价」；公开参团不改变成团、支付与退款口径，分享不计奖、无助力与佣金（FR-M3-08、D-19、IX-13、Q-19）。</div>
+
+      <div class="section-title">可参与的团 <span class="more">按剩余时间升序 · 游标分页</span></div>
+
+      <!-- 公开团卡片 1 -->
+      <div class="card card-pad" data-href="p08-group-detail.html" data-name="P-08 团详情">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+          <span class="badge orange">待成团</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag green">公开参团</span><span class="tag" style="margin-left:4px;">横向标题图 1 张</span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>已成人数</span><span class="v">1 / 2 人（含团长）</span></div>
+          <div class="rule-row"><span>剩余时间</span><span class="v"><span class="countdown">剩余 <span data-countdown="171036"></span></span></span></div>
+          <div class="rule-row"><span>成团人数</span><span class="v">2 人（含团长，最少 2 人）</span></div>
+        </div>
+        <div style="font-size:11px;color:var(--ink-3);margin-top:8px;">团长与团员各自按团课价支付，各自支付后计入人数</div>
+        <button type="button" class="btn-join" data-href="p08-group-detail.html" data-name="P-08 团详情">查看并参与 ›</button>
+      </div>
+
+      <!-- 公开团卡片 2 -->
+      <div class="card card-pad" data-href="p08-group-detail.html" data-name="P-08 团详情">
+        <div class="title-banner g2"><span class="tb-tag">横向标题图</span><span>小学数学思维提升 · 周末班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">小学数学思维提升 · 周末班</div>
+          <span class="badge orange">待成团</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag green">公开参团</span><span class="tag" style="margin-left:4px;">横向标题图 1 张</span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥980.00</span><span class="price sm"><span class="cur">¥</span><span class="int">780</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>已成人数</span><span class="v">2 / 3 人（含团长）</span></div>
+          <div class="rule-row"><span>剩余时间</span><span class="v"><span class="countdown">剩余 <span data-countdown="86400"></span></span></span></div>
+          <div class="rule-row"><span>成团人数</span><span class="v">3 人（含团长）</span></div>
+        </div>
+        <div style="font-size:11px;color:var(--ink-3);margin-top:8px;">成员名单仅展示真实脱敏记录</div>
+        <button type="button" class="btn-join" data-href="p08-group-detail.html" data-name="P-08 团详情">查看并参与 ›</button>
+      </div>
+
+      <div class="notice">排序与时限说明：剩余时间取服务端 expireAt（开团时间 + 有效时长），页内倒计时仅作展示；到期未成团由定时任务逐笔原路退款、不生成团课记录，无后台补位（IX-08）。</div>
+
+      <div class="section-title">规则与客服 <span class="more">D-12、D-15</span></div>
+      <div class="card" style="display:flex;align-items:center;gap:10px;padding:12px;">
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;">团课规则与退款说明</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">团课价、成团人数、有效时长与客服投诉渠道</div>
+        </div>
+        <span class="tag line" data-href="p03-rule.html" data-name="P-03 规则全文与客服渠道">查看规则全文 ›</span>
+        <span class="tag line" data-href="p13-service.html" data-name="P-13 客服与帮助中心">客服</span>
+      </div>
+
+      <div class="foot-note">— 启航教育培训 · 已开团（公开参团）—</div>
+    </div>
+
+    <!-- ============ 加载中 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">已开团<small>正在获取可参与的公开团…</small></div>
+      <div class="skeleton-card"><div class="sk" style="height:132px;border-radius:0;"></div><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div></div>
+      <div class="skeleton-card"><div class="sk" style="height:132px;border-radius:0;"></div><div class="sk line"></div><div class="sk line mid"></div></div>
+    </div>
+
+    <!-- ============ 空状态：暂无公开团 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">已开团<small>暂无可参与的公开团</small></div>
+      <div class="empty">
+        <div class="em-ico">👥</div>
+        <h4>暂无可参与的公开团</h4>
+        <p>当前没有正在招募的公开团课。<br>可浏览最新课程，或从课程详情发起自己的团课。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p02-course-detail.html" data-name="P-02 课程详情">发起团课</button>
+          <button class="btn" data-href="p01-index.html" data-name="P-01 首页">浏览课程</button>
+        </div>
+      </div>
+      <div class="notice">空态文案中性，不出现「邀请好友得奖」类引导；课程未开启公开参团或团已成团/到期时均不在此列表（D-19、IX-13）。</div>
+    </div>
+
+    <!-- ============ 错误提示：网络失败 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">已开团<small>列表加载失败</small></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>已开团列表加载失败</h4>
+        <p>网络异常，请检查网络后重试。<br>错误详情已记录，不会展示原始错误信息。</p>
+        <button class="btn" data-toast="重新请求 group.publicList">重新加载</button>
+      </div>
+      <div class="notice err"><b>说明：</b>前端按统一错误码映射为可理解文案，不把服务端原始错误直接展示给用户（5.5）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP 内容审核工作台 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+  <div class="logo">启航教育 · 管理端</div>
+  <div class="mt">工作台</div>
+  <nav class="menu"><a href="/dashboard">基础看板</a></nav>
+  <div class="mt">课程与内容</div>
+  <nav class="menu">
+    <a href="/course/list">课程列表</a>
+    <a href="/course/edit">课程编辑</a>
+    <a href="/content/review" class="active">内容审核</a>
+    <a href="/content/audit-log" data-require-admin="true">审核日志</a>
+    <a href="/popup/manage">弹窗管理</a>
+  </nav>
+  <div class="mt">交易与团课</div>
+  <nav class="menu">
+    <a href="/order/manage">报名与订单</a>
+    <a href="/group/manage">团课管理</a>
+  </nav>
+  <div class="side-foot">云开发静态网站托管 · V2.0</div>
+</aside>
+    <div class="admin-main">
+      <div class="admin-top"><div class="crumb">课程与内容 / 内容审核</div><div class="spacer"></div><div class="who" id="who">—</div></div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd"><div><h1>内容审核工作台</h1></div></div>
+        <div class="state-view state-default">
+        <div class="admin-card"><div class="ac-hd">待审核课程</div><table class="table"><thead><tr><th>课程名称</th><th>状态</th><th>操作</th></tr></thead><tbody id="reviewRows"></tbody></table></div>
+        <div class="admin-card"><div class="ac-hd">待审核弹窗配置</div><table class="table"><thead><tr><th>配置编号</th><th>弹窗标题</th><th>状态</th><th>操作</th></tr></thead><tbody id="popupRows"></tbody></table></div>
+        <a class="btn plain sm" href="/content/audit-log">查看审核日志（仅管理员）</a></div>
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在加载…</div></div></div>
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><div class="em-title">暂无数据</div><p>可调整筛选条件或新建记录</p></div></div></div></div>
+        <div class="state-view state-error"><div class="notice-inline err">加载或操作失败，请稍后重试。</div><div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/page.js"></script>
+  <script>
+    (function () { 'use strict';
+      MPSPage.init({});
+      async function load(){
+        MPS.setState('loading');
+        var c = await MPSPage.call('fn_admin','admin.courseList',{limit:20});
+        var p = await MPSPage.call('fn_admin','admin.popupList',{limit:20});
+        if(!c) return;
+        var courses=(c.list||[]).filter(function(x){return x.status===0||x.status===1;});
+        MPSPage.renderTable('reviewRows',[{key:'title'},{key:'status',render:function(r){return r.status===1?'待审核':'草稿';}},
+          {key:'_id',render:function(r){return '<button class="btn sm" data-review="'+r._id+'" data-type="course">复核通过</button> '+
+            '<button class="btn plain sm" data-reject="'+r._id+'" data-type="course">驳回</button> '+
+            '<button class="btn ghost sm" data-publish="'+r._id+'" data-type="course">发布</button>';}}],courses,'暂无待审核课程');
+        MPSPage.renderTable('popupRows',[{key:'configId'},{key:'title'},{key:'status',render:function(r){return r.status===2?'生效':'草稿/待审核';}},
+          {key:'configId',render:function(r){return '<button class="btn sm" data-review="'+r.configId+'" data-type="popup">复核通过</button> '+
+            '<button class="btn ghost sm" data-publish="'+r.configId+'" data-type="popup">唯一生效发布</button>';}}],
+          p?(p.list||[]).filter(function(x){return x.status===0||x.status===1;}):[],'暂无待审核弹窗');
+        MPS.setState('default');
+      }
+      document.addEventListener('click',async function(e){
+        var id=e.target.getAttribute('data-review')||e.target.getAttribute('data-reject')||e.target.getAttribute('data-publish');
+        if(!id) return;
+        var type=e.target.getAttribute('data-type');
+        if(e.target.hasAttribute('data-review')||e.target.hasAttribute('data-reject')){
+          var r=await MPSPage.call('fn_content','content.review',{targetType:type,targetId:id,approved:e.target.hasAttribute('data-review')});
+          if(r) MPSPage.finish(e.target.hasAttribute('data-review')?'复核通过':'复核驳回', { refresh: load });
+        } else if(e.target.hasAttribute('data-publish')){
+          var fn=type==='popup'?'fn_admin':'fn_content';
+          var action=type==='popup'?'admin.popupPublish':'content.publish';
+          var p={targetType:type,targetId:id}; if(type==='popup'){p.configId=id;p.idempotencyKey='IDK'+Date.now()+id.slice(-6);}
+          var d=await MPSPage.call(fn,action,p); if(d) MPSPage.finish('发布成功', { refresh: load });
+        } else return;
+      });
+      MPSPage.bindRetry('btnRetry',load); load();
+    })();
+  </script>
+</body>
+</html>

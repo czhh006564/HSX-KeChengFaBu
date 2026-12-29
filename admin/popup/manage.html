@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-09 弹窗管理 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+      <div class="logo">启航教育 · 管理端</div>
+      <div class="mt">工作台</div>
+      <nav class="menu">
+        <a href="/dashboard">基础看板</a>
+      </nav>
+      <div class="mt">课程与内容</div>
+      <nav class="menu">
+        <a href="/course/list">课程列表</a>
+        <a href="/course/edit">课程编辑</a>
+        <a href="/content/review">内容审核</a>
+        <a href="/content/audit-log" data-require-admin="true">审核日志</a>
+        <a href="/popup/manage" class="active">弹窗管理</a>
+      </nav>
+      <div class="mt">交易与团课</div>
+      <nav class="menu">
+        <a href="/order/manage">报名与订单</a>
+        <a href="/group/manage">团课管理</a>
+      </nav>
+      <div class="side-foot">云开发静态网站托管 · V2.0</div>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-top">
+        <div class="crumb">课程与内容 / 弹窗管理</div>
+        <div class="spacer"></div>
+        <div class="who" id="who">—</div>
+      </div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd">
+          <div>
+            <h1>弹窗管理</h1>
+          </div>
+          <button class="btn" id="btnCreate">新建弹窗配置</button>
+        </div>
+
+        <!-- ============ 默认状态 ============ -->
+        <div class="state-view state-default">
+          <div class="admin-card">
+            <div class="ac-hd">当前生效弹窗 <span class="badge green">唯一生效 · status=2</span><span class="spacer"></span>
+              <button class="btn ghost sm" id="btnPreview">生效预览</button>
+              <button class="btn danger sm" id="btnOffline">一键下架</button>
+            </div>
+            <div class="ac-bd">
+              <div class="kv" id="activeKv"><div class="k">加载中</div><div class="v">正在读取服务端唯一生效配置…</div></div>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="ac-hd">弹窗配置列表 <span class="badge gray">同一时间仅一条生效</span></div>
+            <table class="table">
+              <thead><tr><th>配置编号</th><th>绑定课程</th><th>弹窗标题</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="configRows"><tr><td colspan="5">正在加载…</td></tr></tbody>
+            </table>
+            <div class="pager" id="pager"></div>
+          </div>
+        </div>
+
+        <!-- ============ 加载中 ============ -->
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在读取弹窗配置…</div></div></div>
+        <!-- ============ 空状态 ============ -->
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><h4>暂无弹窗配置</h4><p>点击「新建弹窗配置」开始</p></div></div></div></div>
+        <!-- ============ 错误提示 ============ -->
+        <div class="state-view state-error">
+          <div class="notice-inline err">加载或操作失败，请稍后重试。</div>
+          <div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div>
+        </div>
+
+        <!-- 新建弹窗配置 -->
+        <div class="modal-mask" id="createModal">
+          <div class="modal">
+            <div class="m-hd">新建弹窗配置</div>
+            <div class="field"><label>绑定已发布课程 <span class="req">*</span></label><select id="courseId"><option value="">请选择已发布课程</option></select></div>
+            <div class="field"><label>横向标题图（必填 1 张，≤256KB）</label><input type="file" id="titleImage" accept="image/*" /><div id="titlePreview" style="margin-top:8px"></div><div class="err" id="titleErr"></div></div>
+            <div class="field"><label>弹窗标题 <span class="req">*</span></label><input id="title" /></div>
+            <div class="field"><label>广告文案与规则摘要 <span class="req">*</span></label><textarea id="rule" rows="4" placeholder="原价（报名价）；团购价（团课价）、成团人数、有效时长、到期未成团原路退款"></textarea></div>
+            <div class="field"><label>展示窗口起</label><input id="startTime" type="datetime-local" /></div>
+            <div class="field"><label>展示窗口止</label><input id="endTime" type="datetime-local" /></div>
+            <div class="m-ft"><button class="btn plain" data-close="createModal">取消</button><button class="btn" id="btnSaveDraft">保存草稿</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="../assets/image.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/page.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var STATUS = { 0: '草稿', 1: '待审核', 2: '生效', 3: '已下架', 4: '已结束' };
+      var activeConfigId = '', cursor = '', hasMore = false, titleUpload = null, popupRows = [];
+      MPSPage.init({});
+
+      function resetTitleImage() {
+        titleUpload = null;
+        document.getElementById('titleImage').value = '';
+        document.getElementById('titlePreview').innerHTML = '';
+        document.getElementById('titleErr').textContent = '';
+      }
+      document.getElementById('titleImage').addEventListener('change', async function (e) {
+        var file = (e.target.files || [])[0];
+        document.getElementById('titleErr').textContent = '';
+        if (!file) return;
+        try {
+          var uploaded = await MPS.uploadImage(file, 'popup');
+          titleUpload = uploaded;
+          MPSPage.showImagePreview('titlePreview', uploaded);
+        } catch (err) {
+          titleUpload = null;
+          document.getElementById('titlePreview').innerHTML = '';
+          document.getElementById('titleErr').textContent = '标题图上传失败：' + (err.message || '请重试');
+        }
+      });
+
+      function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+      document.querySelectorAll('[data-close]').forEach(function (b) {
+        b.addEventListener('click', function () { closeModal(b.getAttribute('data-close')); });
+      });
+      document.getElementById('btnCreate').addEventListener('click', function () {
+        document.getElementById('editConfigId').value = '';
+        resetTitleImage();
+        document.getElementById('createModal').classList.add('show');
+      });
+      var hidden = document.createElement('input');
+      hidden.type = 'hidden'; hidden.id = 'editConfigId';
+      document.getElementById('createModal').querySelector('.modal').appendChild(hidden);
+
+      /** 仅绑定已发布课程（D-17、A-09） */
+      async function loadCourses() {
+        var d = await MPSPage.call('fn_admin', 'admin.courseList', { status: 2, limit: 100 });
+        var sel = document.getElementById('courseId');
+        if (!d) return;
+        sel.innerHTML = '<option value="">请选择已发布课程</option>' + (d.list || []).map(function (c) {
+          return '<option value="' + c._id + '">' + MPSPage.escapeHtml(c.title) + '</option>';
+        }).join('');
+      }
+
+      async function load() {
+        MPS.setState('loading');
+        var p = { limit: 20 };
+        if (cursor) p.cursor = cursor;
+        var d = await MPSPage.call('fn_admin', 'admin.popupList', p);
+        if (!d) return;
+        var list = d.list || [];
+        popupRows = list;
+        cursor = d.nextCursor; hasMore = d.hasMore;
+        if (!list.length) { MPS.setState('empty'); return; }
+        var active = list.filter(function (x) { return x.status === 2; })[0];
+        activeConfigId = active ? active.configId : '';
+        var kv = document.getElementById('activeKv');
+        kv.innerHTML = active
+          ? '<div class="k">配置编号</div><div class="v">' + active.configId + '</div>' +
+            '<div class="k">绑定课程</div><div class="v">' + active.courseId + '<span class="tag green">弹窗课程</span></div>' +
+            '<div class="k">弹窗标题</div><div class="v">' + MPSPage.escapeHtml(active.title || '') + '</div>' +
+            '<div class="k">广告文案</div><div class="v">' + MPSPage.escapeHtml(active.rule || '') + '</div>' +
+            '<div class="k">检测与复核</div><div class="v"><span class="badge green">双通过</span></div>'
+          : '<div class="k">当前状态</div><div class="v">暂无生效弹窗</div>';
+        document.getElementById('configRows').innerHTML = list.map(function (c) {
+          var docId = c._id || c.configId;
+          var ops = c.status === 2
+            ? '<button class="btn danger sm" data-offline-row="' + docId + '">下架</button>'
+            : c.status === 3 || c.status === 4
+              ? '<button class="btn plain sm" data-edit="' + docId + '">编辑并重新提审</button>'
+              : '<button class="btn plain sm" data-edit="' + docId + '">编辑</button> ' +
+                '<button class="btn sm" data-review="' + docId + '">去复核</button> ' +
+                '<button class="btn ghost sm" data-publish="' + docId + '">复核通过并发布</button>';
+          return '<tr><td>' + (c.configId || docId) + '</td><td>' + (c.courseId || '') + '</td><td>' + MPSPage.escapeHtml(c.title || '') +
+            '</td><td><span class="badge ' + (c.status === 2 ? 'green' : 'gray') + '">' + (STATUS[c.status] || c.status) +
+            '</span></td><td>' + ops + '</td></tr>';
+        }).join('');
+        document.getElementById('pager').innerHTML = '共 ' + list.length + ' 条' +
+          (hasMore ? ' <button class="btn plain sm" id="btnNext">下一页</button>' : '');
+        var next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', load);
+      }
+
+      document.getElementById('configRows').addEventListener('click', async function (e) {
+        var id = e.target.getAttribute('data-review') || e.target.getAttribute('data-publish') ||
+                 e.target.getAttribute('data-offline-row') || e.target.getAttribute('data-edit');
+        if (!id) return;
+        if (e.target.hasAttribute('data-edit')) {
+          var cfg = popupRows.filter(function (x) { return x.configId === id || x._id === id; })[0];
+          document.getElementById('editConfigId').value = cfg ? (cfg._id || cfg.configId) : id;
+          resetTitleImage();
+          if (cfg) {
+            ['courseId', 'title', 'rule'].forEach(function (k) {
+              document.getElementById(k).value = cfg[k] || '';
+            });
+            document.getElementById('startTime').value = (cfg.startTime || '').slice(0, 16);
+            document.getElementById('endTime').value = (cfg.endTime || '').slice(0, 16);
+            if (cfg.titleImage && /^cloud:\/\//.test(cfg.titleImage)) {
+              titleUpload = { fileID: cfg.titleImage, size: cfg.titleImageSize || 0, name: '已上传标题图', previewUrl: '' };
+              document.getElementById('titlePreview').innerHTML = '<div class="tag">已上传标题图</div>';
+            } else {
+              MPS.toast('原标题图非云存储地址，请重新上传');
+            }
+          }
+          document.getElementById('createModal').classList.add('show');
+          return;
+        }
+        var refreshList = function () { cursor = ''; load(); };
+        if (e.target.hasAttribute('data-offline-row')) {
+          if (await MPSPage.call('fn_admin', 'admin.popupOffline', { configId: id })) {
+            MPSPage.finish('弹窗已下架', { refresh: refreshList });
+          }
+          return;
+        }
+        var reviewRes = await MPS.call('fn_content', 'content.review', { targetType: 'popup', targetId: id, approved: true });
+        if (reviewRes.code === 'CONTENT_REJECTED') {
+          MPS.toast('尚无检测通过记录，请先「编辑」重新上传标题图并保存草稿');
+          return;
+        }
+        if (reviewRes.code !== 'OK') {
+          MPS.toast(MPSPage.MESSAGES[reviewRes.code] || MPSPage.MESSAGES.INTERNAL_ERROR);
+          return;
+        }
+        if (e.target.hasAttribute('data-publish')) {
+          var d = await MPSPage.call('fn_admin', 'admin.popupPublish', {
+            configId: id, idempotencyKey: 'IDK' + Date.now() + id.slice(-6)
+          });
+          if (d) MPSPage.finish('唯一生效发布成功（旧配置已下架）', { refresh: refreshList });
+        } else { MPSPage.finish('复核通过，可发布', { refresh: refreshList }); }
+      });
+
+      document.getElementById('btnSaveDraft').addEventListener('click', async function () {
+        var payload = {
+          courseId: document.getElementById('courseId').value,
+          titleImage: titleUpload ? titleUpload.fileID : '',
+          titleImageSize: titleUpload ? titleUpload.size : 0,
+          title: document.getElementById('title').value,
+          rule: document.getElementById('rule').value,
+          startTime: document.getElementById('startTime').value,
+          endTime: document.getElementById('endTime').value
+        };
+        if (document.getElementById('editConfigId').value) payload.configId = document.getElementById('editConfigId').value;
+        if (!payload.courseId || !payload.title || !payload.rule || !titleUpload) { MPS.toast('请填写必填内容并上传标题图'); return; }
+        var d = await MPSPage.call('fn_admin', 'admin.popupUpsert', payload);
+        if (d) { closeModal('createModal'); MPSPage.finish('已保存草稿并提审', { refresh: function () { cursor = ''; load(); } }); }
+      });
+      document.getElementById('btnOffline').addEventListener('click', async function () {
+        if (!activeConfigId) { MPS.toast('暂无生效弹窗'); return; }
+        if (await MPSPage.call('fn_admin', 'admin.popupOffline', { configId: activeConfigId })) {
+          MPSPage.finish('生效弹窗已下架', { refresh: function () { cursor = ''; load(); } });
+        }
+      });
+      /** 生效预览：调用访客可读的 course.popup，仅展示服务端快照 */
+      document.getElementById('btnPreview').addEventListener('click', async function () {
+        var d = await MPSPage.call('fn_course', 'course.popup', {});
+        var box = document.getElementById('previewModal');
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'modal-mask'; box.id = 'previewModal';
+          box.innerHTML = '<div class="modal"><div class="m-hd">生效预览 · 客户端首页弹窗</div><div id="previewBody"></div>' +
+            '<div class="m-ft"><button class="btn plain" data-close="previewModal">关闭</button></div></div>';
+          document.body.appendChild(box);
+          box.querySelector('[data-close]').addEventListener('click', function () { box.classList.remove('show'); });
+          box.addEventListener('click', function (ev) { if (ev.target === box) box.classList.remove('show'); });
+        }
+        document.getElementById('previewBody').innerHTML = d
+          ? '<div class="field"><label>' + MPSPage.escapeHtml(d.title || '') + '</label><div class="hint">' +
+            MPSPage.escapeHtml(d.rule || '') + '</div></div><div class="rule-full">报名价 ¥' + (d.priceInt || '') +
+            (d.priceDec || '') + ' · 团购价 ¥' + (d.groupPrice || '') + '</div>'
+          : '<div class="notice-inline">暂无生效弹窗</div>';
+        box.classList.add('show');
+      });
+      MPSPage.bindRetry('btnRetry', function () { cursor = ''; load(); });
+      loadCourses(); load();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "openapi": [
+      "phonenumber.getPhoneNumber",
+      "security.msgSecCheck"
+    ]
+  },
+  "triggers": [],
+  "timeout": 20
+}

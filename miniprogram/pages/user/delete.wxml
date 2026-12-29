@@ -1,0 +1,5 @@
+<view class="screen">
+  <block wx:if="{{!done}}"><view class="notice err">账号注销不可逆：将删除用户资料、隐私授权、订阅与通知记录及团成员个人标识；资金相关记录脱敏留存。存在未完结订单或进行中团时阻断。</view><view class="card card-pad"><checkbox-group bindchange="onCheck"><label><checkbox value="confirm" /> 我已阅读并确认不可逆后果（二次确认）</label></checkbox-group></view><button class="btn danger" style="margin:12px" disabled="{{!confirmed}}" bindtap="onDelete">确认注销</button></block>
+  <block wx:else><view class="empty"><view class="em-title">注销申请已提交</view><view class="em-desc">7 个自然日内完成，进度可查</view></view><button class="btn plain" style="margin:12px" bindtap="goHome">返回首页</button></block>
+  <tab-bar active="" />
+</view>

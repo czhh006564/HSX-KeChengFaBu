@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP 审核日志 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+  <div class="logo">启航教育 · 管理端</div>
+  <div class="mt">工作台</div>
+  <nav class="menu"><a href="/dashboard">基础看板</a></nav>
+  <div class="mt">课程与内容</div>
+  <nav class="menu">
+    <a href="/course/list">课程列表</a>
+    <a href="/course/edit">课程编辑</a>
+    <a href="/content/review">内容审核</a>
+    <a href="/content/audit-log" data-require-admin="true" class="active">审核日志</a>
+    <a href="/popup/manage">弹窗管理</a>
+  </nav>
+  <div class="mt">交易与团课</div>
+  <nav class="menu">
+    <a href="/order/manage">报名与订单</a>
+    <a href="/group/manage">团课管理</a>
+  </nav>
+  <div class="side-foot">云开发静态网站托管 · V2.0</div>
+</aside>
+    <div class="admin-main">
+      <div class="admin-top"><div class="crumb">课程与内容 / 审核日志</div><div class="spacer"></div><div class="who" id="who">—</div></div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd"><div><h1>审核日志</h1></div></div>
+        <div class="state-view state-default">
+        <div class="admin-toolbar" style="padding:12px 16px;display:flex;gap:8px"><select id="typeFilter" class="btn plain sm" style="padding:8px"><option value="">全部对象</option><option value="course">课程</option><option value="popup">弹窗</option></select><button class="btn sm" id="btnRefresh">刷新</button></div>
+        <div class="admin-card"><table class="table"><thead><tr><th>对象类型</th><th>对象 ID</th><th>状态</th><th>检测类型</th><th>时间</th></tr></thead><tbody id="auditRows"></tbody></table><div class="pager" id="pager"></div></div>
+        <div class="admin-card" id="rerunCard"><div class="ac-hd">管理员补跑与降级</div><div class="ac-bd"><div class="btn-row"><button class="btn sm" id="btnRerunExpire">补跑到期团扫描</button><button class="btn plain sm" id="btnRerunActivity">补跑状态迁移扫描</button></div><div id="rerunResult" style="margin-top:10px">未执行</div></div></div></div>
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在加载…</div></div></div>
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><div class="em-title">暂无数据</div><p>可调整筛选条件或新建记录</p></div></div></div></div>
+        <div class="state-view state-error"><div class="notice-inline err">加载或操作失败，请稍后重试。</div><div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/page.js"></script>
+  <script>
+    (function () { 'use strict';
+      MPSPage.init({role:'admin'});
+      var S={0:'检测中',1:'检测通过',2:'检测驳回',3:'复核通过',4:'复核驳回'};
+      async function load(){
+        MPS.setState('loading');
+        var p={limit:20}; if(document.getElementById('typeFilter').value) p.targetType=document.getElementById('typeFilter').value;
+        var d=await MPSPage.call('fn_content','content.auditLog',p);
+        if(!d) return;
+        if(!d.list.length){MPS.setState('empty');return;}
+        MPSPage.renderTable('auditRows',[{key:'targetType'},{key:'targetId'},
+          {key:'status',render:function(r){return '<span class="badge '+(r.status===3||r.status===1?'green':'gray')+'">'+(S[r.status]||r.status)+'</span>';}},
+          {key:'checkType'},{key:'createdAt',render:function(r){return r.createdAt?String(r.createdAt).slice(0,19).replace('T',' '):'';}}],d.list);
+        MPSPage.setPager('pager',d);
+      }
+      document.getElementById('btnRefresh').addEventListener('click',function(){MPS.toast('已刷新审核日志');load();});
+      document.getElementById('typeFilter').addEventListener('change',load);
+      /** 管理员补跑：force=true 跳过 5 分钟窗口但留痕告警（S3.3、Q-11） */
+      async function rerun(action){
+        var d = await MPSPage.call('fn_timer', action, {force:true});
+        if(!d){
+          document.getElementById('rerunResult').textContent = '补跑失败，请检查权限或稍后重试';
+          return;
+        }
+        document.getElementById('rerunResult').textContent = '补跑完成：' + JSON.stringify(d);
+        MPSPage.finish('补跑完成', { refresh: load });
+      }
+      document.getElementById('btnRerunExpire').addEventListener('click',function(){rerun('timer.scanExpire');});
+      document.getElementById('btnRerunActivity').addEventListener('click',function(){rerun('timer.scanActivity');});
+      MPSPage.bindRetry('btnRetry',load); load();
+    })();
+  </script>
+</body>
+</html>

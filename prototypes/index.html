@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教培机构报名与团课推广小程序 · V2.0 高保真原型目录</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #1f2937; line-height: 1.6; }
+  .hero { background: linear-gradient(135deg, #2f6bff, #1e4fd8 65%, #12389e); color: #fff; padding: 40px 20px 36px; text-align: center; }
+  .hero h1 { font-size: 26px; font-weight: 800; }
+  .hero p { font-size: 14px; opacity: .92; margin-top: 8px; }
+  .hero .stats { display: flex; justify-content: center; gap: 30px; margin-top: 20px; flex-wrap: wrap; font-size: 13px; }
+  .hero .stats b { font-size: 22px; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px 60px; }
+  .mod { margin-top: 34px; }
+  .mod-hd { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .mod-hd::before { content: ''; width: 5px; height: 22px; border-radius: 3px; background: #2f6bff; }
+  .mod-hd .sub { font-size: 12px; font-weight: 500; color: #6b7280; margin-left: auto; }
+  .mod-desc { font-size: 13px; color: #6b7280; margin: 6px 0 14px 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 12px; }
+  .nav-card { display: flex; flex-direction: column; gap: 5px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; cursor: pointer; box-shadow: 0 3px 12px rgba(31,41,55,.05); transition: transform .12s, box-shadow .12s; }
+  .nav-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(47,107,255,.16); border-color: #bfd3ff; }
+  .nav-card .top { display: flex; align-items: center; justify-content: space-between; }
+  .nav-card .code { font-size: 11px; font-weight: 800; color: #2f6bff; background: #eaf1ff; border-radius: 5px; padding: 2px 7px; }
+  .nav-card .name { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .nav-card .file { font-size: 11px; color: #9ca3af; word-break: break-all; }
+  .nav-card .fr { font-size: 11px; color: #6b7280; }
+  .nav-card.op .code { color: #0f766e; background: #e6f7f4; }
+  .nav-card.op:hover { box-shadow: 0 10px 22px rgba(15,118,110,.18); border-color: #a7ded6; }
+  .hint-box { background: #fff; border: 1px solid #d8e6ff; border-radius: 12px; padding: 16px 18px; margin-top: 14px; font-size: 13px; color: #4b5563; }
+  .hint-box b { color: #1e4fd8; }
+  .flow { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 12px; }
+  .flow h4 { font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; margin: 8px 0; }
+  .chip { background: #f4f8ff; border: 1px solid #d8e6ff; border-radius: 7px; padding: 5px 9px; color: #1e4fd8; font-weight: 700; }
+  .chip.op { background: #eefaf8; border-color: #bfe9e2; color: #0f766e; }
+  .chip.gray { background: #f3f4f6; border-color: #e5e7eb; color: #6b7280; }
+  .arr { color: #9ca3af; font-weight: 700; }
+  .note { font-size: 12px; color: #6b7280; margin-top: 10px; line-height: 1.7; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: 12.5px; box-shadow: 0 3px 12px rgba(31,41,55,.05); }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f1f3f6; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 800; color: #374151; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td .lbl { font-weight: 800; color: #1e4fd8; white-space: nowrap; }
+  td .lbl.warn { color: #b45309; }
+  td .lbl.red { color: #e5484d; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #6b7280; margin-top: 10px; }
+  .foot { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 44px; }
+  @media (max-width: 640px) { .hero h1 { font-size: 20px; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .hero .stats { gap: 18px; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>教培机构课程报名与团课推广小程序</h1>
+  <p>V2.0 高保真静态原型 · 依据《系统功能开发需求设计文档》与《页面交互梳理》</p>
+  <div class="stats">
+    <span><b>15</b>小程序端页面</span>
+    <span><b>9</b>机构管理端页面</span>
+    <span><b>24</b>原型页面总数</span>
+    <span><b>4</b>关键状态/页</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hint-box">
+    <b>使用说明：</b>直接点击卡片打开对应页面（同目录，无需服务器）。每个页面右上角有「状态演示」浮层，可切换 <b>默认 / 加载中 / 空状态 / 错误提示</b> 四种状态；也可用地址参数 <code>?state=loading</code>、<code>?state=empty</code>、<code>?state=error</code> 直接打开。页面间的跳转按钮会用轻提示标出目标页面，再执行跳转；演示性动作（支付、订阅、转发、确认收款等）以轻提示呈现，不产生真实数据。<br>
+    <b>版本口径：</b>本原型对应 V2.0 交付基线，阶段零决策（DEC-1 ~ DEC-4）与 Q-01 ~ Q-16 口径已冻结，详见下方清单与《页面交互梳理》第 7 章、需求文档 10.4。
+    <div class="legend">
+      <span>■ 蓝：小程序端页面</span><span>■ 青：机构管理端 HTML 页面</span><span>■ 状态切换器：右上角浮层</span>
+    </div>
+  </div>
+
+  <!-- 新增交互功能 -->
+  <div class="mod">
+    <div class="mod-hd">V2.0 客户端交互与配置功能 <span class="sub">阶段零口径已冻结 · D-16/D-17/D-18、FR-M1-05/FR-M4-04/FR-M6-06、IX-09~IX-11、OP-09</span></div>
+    <div class="mod-desc">仅「首页进入即弹的最新课程广告」属 V2.0 基线，已由 D-16/D-17、FR-M1-05/FR-M6-06、DG-06、A-09、AC-F08/AC-C07/AC-T08、popup_config、OP-09 与 course.popup / admin.popup* 完整定义并落地；进入弹窗之外的语音播报能力见下方 V2.1 候选说明。</div>
+    <div class="flow">
+      <h4>① 首页弹窗：最新课程广告（配置驱动，仅 P-01）</h4>
+      <div class="flow-row"><span class="chip gray">进入首页 P-01（仅首页）</span><span class="arr">→ course.popup 返回唯一生效配置 →</span><span class="chip">最新课程广告弹窗</span><span class="arr">→ 点击「查看课程详情」→</span><span class="chip">P-02 课程详情</span></div>
+      <div class="flow-row"><span class="chip op">OP-09 弹窗管理</span><span class="arr">→ 绑定已发布课程 + 配置素材 → 内容检测 + 人工复核 →</span><span class="chip op">唯一生效发布</span><span class="arr">→ 客户端读取 →</span><span class="chip">首页弹窗</span></div>
+      <div class="note">
+        口径：<b>仅在进入首页 P-01 时弹出，其余 14 个客户端页面（含 P-05 支付/报名结果页）均不弹</b>（D-15、D-16、IX-06、IX-09）；可通过 ×、「暂不查看」、遮罩或 Esc <b>关闭</b>，关闭不阻断主流程；点击主按钮固定直达弹窗绑定课程详情，后台不可配置页面、跳转、触发时机与频次（D-11、D-16）。<br>
+        后台由独立 <code>OP-09</code> 管理：绑定已发布课程、封面/标题/文案/价格规则摘要，检测 + 人工复核双通过才可发布；popup_config 唯一生效（activeKey 稀疏唯一索引 + 事务），课程下架联动下架，course.popup 访客可读（D-17、FR-M1-05、FR-M6-06）。<br>
+        原型中弹窗内容由 <code>js/common.js</code> 的 <code>POPUP_CONFIG</code> 模拟 <code>course.popup</code> 服务端返回，对应 OP-09 当前生效配置 POPUP2026-0007；同一时间仅一条生效，含绑定课程状态、展示窗口（服务器时间判定）与价格/规则快照，人数、金额、名额不缓存。点击主按钮固定直达绑定课程详情；目标课程已下架时提示并返回首页；关闭与点击按 <code>openid + popup + 时间窗</code> 写 <code>risk_log</code> 留痕，不纳入 D-14 限流，调整频次须走新版本提审（4.1.6、D-16、D-17、IX-09）。改弹窗内容请先到 OP-09 修改配置，再同步此处模拟值。
+      </div>
+    </div>
+    <div class="flow">
+      <h4>② 交易前身份验证与一键注册（微信手机号 + 微信昵称，浮层承载）</h4>
+      <div class="flow-row"><span class="chip gray">点击「立即报名」/「发起团课」/「参与团课」</span><span class="arr">→ user.identityCheck →</span><span class="chip">已注册：直接续行原交易</span></div>
+      <div class="flow-row"><span class="chip gray">未注册</span><span class="arr">→ 一键注册浮层：getPhoneNumber + input type=nickname →</span><span class="chip">user.quickRegister 加密存储</span><span class="arr">→</span><span class="chip">自动恢复原动作</span></div>
+      <div class="note">
+        口径：P-02/E05「立即报名」、P-02/E06「发起团课」及复用 P-08/E05「参与团课」须先经身份验证（D-10、D-18、IX-11、FR-M4-04、Q-17）；仅用户主动点击交易入口后按需索取微信手机号与微信昵称，先完成隐私授权前置，服务端云调用 <code>phonenumber.getPhoneNumber</code> 解密并以 AES-256-GCM 信封加密存储，<code>phoneHash</code> 唯一索引防重复建号，昵称过 <code>security.msgSecCheck</code>，同事务写 <code>users</code> 与 <code>privacy_consent</code>（指引 v1.3）。拒绝授权或失败不创建用户、不发起交易，不影响浏览与查询；不新增客户端页面，须走新版本提审（D-11）。<br>
+        原型交互：在 P-02、P-08 点击上述按钮时由 <code>js/common.js</code> 弹出一键注册浮层；点击「授权手机号」并填入微信昵称后提交，即可观察自动恢复原动作；点击「拒绝授权」查看失败分支。注册态在本次会话内有效，刷新页面可重新演示。
+      </div>
+    </div>
+    <div class="flow">
+      <h4>③ V2.1 候选：课程详情规则语音播报（未纳入 V2.0 基线）</h4>
+      <div class="note">
+        按阶段零决策 DEC-1 与需求文档 10.4.1，语音播报不在本期范围、无 FR / D / A / AC / DG 编号、无音频素材检测范围与 <code>content_audit</code> 的 <code>targetType</code>，已移出提审内容与交付清单，相关实现代码、样式与页面元素从 V2.0 基线移除；不新增页面结构与跳转链路（D-11）。<br>
+        后续若纳入，须单独立变更单：补齐编号、检测与人工复核、7.3 云存储音频、9.4 前置检查与 9.5 交付物，并走新版本提审与合规自审签字。正文规则仍按 D-12 / Q-01 以 14px、常规墨色完整披露，不折叠、不隐藏。
+      </div>
+    </div>
+  </div>
+
+  <!-- 小程序端 -->
+  <div class="mod">
+    <div class="mod-hd">小程序端页面 <span class="sub">P-01 ~ P-15 · 全部用户展示端</span></div>
+    <div class="mod-desc">按《页面交互梳理》0.4.1 编号；访客可浏览首页、已发布课程详情、规则全文、团详情、已开团列表与客服，其余页面需用户身份。</div>
+    <div class="grid">
+      <div class="nav-card" onclick="location.href='p01-index.html'"><div class="top"><span class="code">P-01</span></div><div class="name">首页（最新课程）</div><div class="fr">FR-M1-02 · course.list</div><div class="file">p01-index.html</div></div>
+      <div class="nav-card" onclick="location.href='p02-course-detail.html'"><div class="top"><span class="code">P-02</span></div><div class="name">课程详情</div><div class="fr">FR-M1-02 / M2-01 / M3-01</div><div class="file">p02-course-detail.html</div></div>
+      <div class="nav-card" onclick="location.href='p03-rule.html'"><div class="top"><span class="code">P-03</span></div><div class="name">规则全文与客服渠道</div><div class="fr">FR-M1-02 · D-12</div><div class="file">p03-rule.html</div></div>
+      <div class="nav-card" onclick="location.href='p04-enroll-confirm.html'"><div class="top"><span class="code">P-04</span></div><div class="name">报名确认</div><div class="fr">FR-M2-01/03</div><div class="file">p04-enroll-confirm.html</div></div>
+      <div class="nav-card" onclick="location.href='p05-order-result.html'"><div class="top"><span class="code">P-05</span></div><div class="name">支付/报名结果页</div><div class="fr">FR-M2-02 · FR-M5-01</div><div class="file">p05-order-result.html</div></div>
+      <div class="nav-card" onclick="location.href='p06-order-list.html'"><div class="top"><span class="code">P-06</span></div><div class="name">我的订单</div><div class="fr">FR-M2-04 · FR-M3-06</div><div class="file">p06-order-list.html</div></div>
+      <div class="nav-card" onclick="location.href='p07-order-detail.html'"><div class="top"><span class="code">P-07</span></div><div class="name">订单详情</div><div class="fr">FR-M2-04 · FR-M3-05</div><div class="file">p07-order-detail.html</div></div>
+      <div class="nav-card" onclick="location.href='p08-group-detail.html'"><div class="top"><span class="code">P-08</span></div><div class="name">团详情（参与团课）</div><div class="fr">FR-M3-02/03/06 · 重点页</div><div class="file">p08-group-detail.html</div></div>
+      <div class="nav-card" onclick="location.href='p09-group-records.html'"><div class="top"><span class="code">P-09</span></div><div class="name">我的团课与团课记录</div><div class="fr">FR-M3-04/06</div><div class="file">p09-group-records.html</div></div>
+      <div class="nav-card" onclick="location.href='p10-user.html'"><div class="top"><span class="code">P-10</span></div><div class="name">我的</div><div class="fr">FR-M4-01</div><div class="file">p10-user.html</div></div>
+      <div class="nav-card" onclick="location.href='p11-privacy.html'"><div class="top"><span class="code">P-11</span></div><div class="name">隐私设置与指引</div><div class="fr">FR-M4-02 · D-10</div><div class="file">p11-privacy.html</div></div>
+      <div class="nav-card" onclick="location.href='p12-user-delete.html'"><div class="top"><span class="code">P-12</span></div><div class="name">账号注销</div><div class="fr">FR-M4-03 · 6.5</div><div class="file">p12-user-delete.html</div></div>
+      <div class="nav-card" onclick="location.href='p13-service.html'"><div class="top"><span class="code">P-13</span></div><div class="name">客服与帮助中心</div><div class="fr">D-15</div><div class="file">p13-service.html</div></div>
+      <div class="nav-card" onclick="location.href='p14-code-landing.html'"><div class="top"><span class="code">P-14</span></div><div class="name">小程序码承载页</div><div class="fr">FR-M7-01 · D-13</div><div class="file">p14-code-landing.html</div></div>
+      <div class="nav-card" onclick="location.href='p15-group-list.html'"><div class="top"><span class="code">P-15</span></div><div class="name">已开团列表</div><div class="fr">FR-M3-08 · D-19 · 新增</div><div class="file">p15-group-list.html</div></div>
+    </div>
+  </div>
+
+  <!-- 管理端 -->
+  <div class="mod">
+    <div class="mod-hd">机构管理端 HTML <span class="sub">OP-01 ~ OP-09 · 云开发静态网站托管</span></div>
+    <div class="mod-desc">桌面端布局；运营账号 token 与角色由 fn_admin 校验，页面不额外部署。侧边栏在 OP-02 ~ OP-08 保持一致。</div>
+    <div class="grid">
+      <div class="nav-card op" onclick="location.href='op01-login.html'"><div class="top"><span class="code">OP-01</span></div><div class="name">登录</div><div class="fr">FR-M6-01</div><div class="file">op01-login.html</div></div>
+      <div class="nav-card op" onclick="location.href='op02-course-list.html'"><div class="top"><span class="code">OP-02</span></div><div class="name">课程列表</div><div class="fr">FR-M6-02 / M1-01/04</div><div class="file">op02-course-list.html</div></div>
+      <div class="nav-card op" onclick="location.href='op03-course-edit.html'"><div class="top"><span class="code">OP-03</span></div><div class="name">课程编辑</div><div class="fr">FR-M6-02 / M1-01/03</div><div class="file">op03-course-edit.html</div></div>
+      <div class="nav-card op" onclick="location.href='op04-content-review.html'"><div class="top"><span class="code">OP-04</span></div><div class="name">内容审核工作台</div><div class="fr">FR-M1-03 / M6-03</div><div class="file">op04-content-review.html</div></div>
+      <div class="nav-card op" onclick="location.href='op05-audit-log.html'"><div class="top"><span class="code">OP-05</span></div><div class="name">审核日志</div><div class="fr">仅管理员 · FR-M1-03</div><div class="file">op05-audit-log.html</div></div>
+      <div class="nav-card op" onclick="location.href='op06-order-manage.html'"><div class="top"><span class="code">OP-06</span></div><div class="name">报名与订单管理</div><div class="fr">FR-M2-03/04 · M6-04</div><div class="file">op06-order-manage.html</div></div>
+      <div class="nav-card op" onclick="location.href='op07-group-manage.html'"><div class="top"><span class="code">OP-07</span></div><div class="name">团课管理</div><div class="fr">FR-M3-04~06 · M6-04</div><div class="file">op07-group-manage.html</div></div>
+      <div class="nav-card op" onclick="location.href='op08-dashboard.html'"><div class="top"><span class="code">OP-08</span></div><div class="name">基础看板</div><div class="fr">FR-M6-05 · 登录后落地页</div><div class="file">op08-dashboard.html</div></div>
+      <div class="nav-card op" onclick="location.href='op09-popup-manage.html'"><div class="top"><span class="code">OP-09</span></div><div class="name">弹窗管理</div><div class="fr">FR-M6-06 / M1-05 · 独立配置页</div><div class="file">op09-popup-manage.html</div></div>
+    </div>
+  </div>
+
+  <!-- 跳转关系 -->
+  <div class="mod">
+    <div class="mod-hd">页面跳转关系与导航逻辑 <span class="sub">对应《页面交互梳理》第 3 章</span></div>
+    <div class="mod-desc">下列路径均已落到原型按钮的 data-href；分享、支付、订阅、确认收款等演示动作以轻提示呈现。</div>
+
+    <div class="flow">
+      <h4>① 直接报名闭环</h4>
+      <div class="flow-row"><span class="chip">P-01 首页</span><span class="arr">→ 课程卡片 →</span><span class="chip">P-02 课程详情</span><span class="arr">→ 查看规则全文 →</span><span class="chip">P-03 规则全文</span><span class="arr">→ 返回 →</span><span class="chip">P-02</span></div>
+      <div class="flow-row"><span class="chip">P-02</span><span class="arr">→ 立即报名 →</span><span class="chip">P-04 报名确认</span><span class="arr">→ 微信支付 →</span><span class="chip">P-05 结果页</span><span class="arr">→ 查看订单 →</span><span class="chip">P-07 订单详情</span></div>
+      <div class="flow-row"><span class="chip">P-04</span><span class="arr">→ 线下缴费 →</span><span class="chip">P-07（待确认）</span><span class="arr">；支付失败/取消 →</span><span class="chip">P-02</span><span class="arr">；支付处理中 → 查询 →</span><span class="chip">P-07</span></div>
+      <div class="note">结果页仅展示必要服务动作（开启提醒、查看订单、客服、返回首页），不跳营销页或站外链接。</div>
+    </div>
+
+    <div class="flow">
+      <h4>② 团课推广闭环（D-06 ~ D-09、D-19）</h4>
+      <div class="flow-row"><span class="chip">P-02（groupEnabled=true）</span><span class="arr">→ 发起团课·事务建团与团长订单 →</span><span class="chip">P-08 团详情</span><span class="arr">→ 团长支付成功 →</span><span class="chip">P-05（可直达 P-08）</span></div>
+      <div class="flow-row"><span class="chip">P-08</span><span class="arr">→ 转发给好友（onShareAppMessage）/ 朋友圈（onShareTimeline）/ 群 / 小程序码 →</span><span class="chip gray">好友或非好友点击 →</span><span class="chip">P-08</span></div>
+      <div class="flow-row"><span class="chip">全局「参团」Tab（所有页面底部常驻）</span><span class="arr">→ P-15 团课/参团列表（group.publicList 服务端筛选公开待成团） →</span><span class="chip">点击团卡片 →</span><span class="chip">P-08</span></div>
+      <div class="flow-row"><span class="chip">P-08</span><span class="arr">→ 参与团课·好友与非好友复用同一流程·按团课价支付 →</span><span class="chip">P-08（未满留页）</span><span class="arr">→ currentSize 达标 → 成团开课 →</span><span class="chip">P-09 团课记录</span></div>
+      <div class="flow-row"><span class="chip">P-08</span><span class="arr">→ 到期未成团 → 逐笔原路退款 →</span><span class="chip">P-07（退款状态）</span><span class="arr">；无后台补位、无助力/奖励/计奖话术</span></div>
+    </div>
+
+    <div class="flow">
+      <h4>③ 个人中心与账号</h4>
+      <div class="flow-row"><span class="chip">P-01「我的」Tab</span><span class="arr">→</span><span class="chip">P-10 我的</span><span class="arr">→</span><span class="chip">P-06 我的订单</span><span class="arr">→</span><span class="chip">P-07 订单详情</span></div>
+      <div class="flow-row"><span class="chip">P-10</span><span class="arr">→</span><span class="chip">P-09 我的团课</span><span class="arr">→</span><span class="chip">P-08 团详情 / P-02 课程内容</span></div>
+      <div class="flow-row"><span class="chip">P-10</span><span class="arr">→</span><span class="chip">P-11 隐私设置</span><span class="arr">→</span><span class="chip">P-12 账号注销</span><span class="arr">→ 成功 →</span><span class="chip">P-01</span><span class="arr">；未完结业务阻断 → P-06 / P-09</span></div>
+      <div class="flow-row"><span class="chip">P-01 / P-03 / P-05 / P-07 / P-10</span><span class="arr">→ 客服 →</span><span class="chip">P-13 客服与帮助</span></div>
+    </div>
+
+    <div class="flow">
+      <h4>④ 小程序码承载与机构管理端</h4>
+      <div class="flow-row"><span class="chip gray">扫码</span><span class="arr">→</span><span class="chip">P-14 码承载页</span><span class="arr">→ 解析为课程 →</span><span class="chip">P-02</span><span class="arr">；解析为团 →</span><span class="chip">P-08</span><span class="arr">；无效/过期 →</span><span class="chip">P-01</span></div>
+      <div class="flow-row"><span class="chip op">OP-01 登录</span><span class="arr">→ 成功 →</span><span class="chip op">OP-08 基础看板</span><span class="arr">→</span><span class="chip op">OP-02 课程列表</span><span class="arr">→</span><span class="chip op">OP-03 课程编辑</span></div>
+      <div class="flow-row"><span class="chip op">OP-02/OP-03</span><span class="arr">→ 提交审核 →</span><span class="chip op">OP-04 审核工作台</span><span class="arr">→ 检测+复核通过发布 →</span><span class="chip op">OP-05 审核日志</span><span class="arr">；驳回 → OP-03</span></div>
+      <div class="flow-row"><span class="chip op">OP-08</span><span class="arr">→</span><span class="chip op">OP-06 订单管理</span><span class="arr">→ 确认线下收款·成团 →</span><span class="chip op">OP-07 团课管理</span></div>
+      <div class="flow-row"><span class="chip op">OP-08</span><span class="arr">→</span><span class="chip op">OP-09 弹窗管理</span><span class="arr">→ 提交审核 →</span><span class="chip op">OP-04 内容审核</span><span class="arr">→ 检测+复核通过 → 唯一生效发布 →</span><span class="chip op">OP-05 审核日志</span></div>
+    </div>
+  </div>
+
+  <!-- 阶段零口径冻结与销项 -->
+  <div class="mod">
+    <div class="mod-hd">阶段零口径冻结与销项清单 <span class="sub">DEC-1 ~ DEC-4 已确定 · Q-01 ~ Q-19</span></div>
+    <div class="mod-desc">原「与文档不符 / 待确认」清单已按阶段零决策逐项冻结；定值同步写入《页面交互梳理》7.3 与需求文档 10.4，页面内注释与文案按定值回填。</div>
+
+    <table>
+      <thead><tr><th style="width:46px;">编号</th><th style="width:88px;">性质</th><th style="width:190px;">事项</th><th>说明与原型处理</th><th style="width:140px;">影响页面</th></tr></thead>
+      <tbody>
+        <tr><td>Q-01</td><td><span class="lbl">已冻结</span></td><td>视觉风格与规则文字样式</td><td>教育蓝（#2F6BFF）+ 中性灰为 V2.0 视觉基线；规则文字统一 14px / --ink-2 #4B5563，与正文一致、不折叠、不隐藏（D-12）。弹窗规则与说明文字已按此对齐。</td><td>全部 24 页</td></tr>
+        <tr><td>Q-02</td><td><span class="lbl">已更新</span></td><td>TabBar 数量与栏目</td><td>3 个 Tab（首页 P-01 / 参团 P-15 / 我的 P-10），在小程序端所有页面底部常驻，方便快速进入；「参团」直达 P-15 团课/参团列表，我的团课仍由 P-10/E03 → P-09。</td><td>P-01 ~ P-15</td></tr>
+        <tr><td>Q-03</td><td><span class="lbl">已冻结</span></td><td>团课缴费方式选择入口</td><td>团长在 P-02、团员在 P-08 各自用缴费方式单选承载，不与直接报名共用 P-04 确认页，不新增团课确认页（表 5-1）。</td><td>P-02、P-08</td></tr>
+        <tr><td>Q-04</td><td><span class="lbl warn">决策门</span></td><td>成团后开课内容载体（DG-04）</td><td>冻结为复用 P-02 课程详情「课程内容 / 上课安排」区域，P-09/E03 指向该区域；不新增内容模块与页面。节点：阶段三开工前，责任：机构 + 产品。</td><td>P-08、P-09、P-02</td></tr>
+        <tr><td>Q-05</td><td><span class="lbl">已冻结</span></td><td>短码 scene 与各类编号格式</td><td>scene 由 scene.create 生成 16 位随机字母数字（≤32 可见字符、不含中文、不可枚举）；展示格式 ENR/GRP/REC/RF + YYYYMMDD + 4 位序列，由 id_seq 原子自增生成，实际以服务端为准。</td><td>P-05/06/07/08/09/12/14、OP-06/07</td></tr>
+        <tr><td>Q-06</td><td><span class="lbl">已冻结</span></td><td>退款到账时限</td><td>不承诺具体天数，统一「原路退款由支付渠道处理，到账时间以支付渠道实际处理为准」；结果以 payStatus=2 与 refund_log 为准。</td><td>P-03、P-06、P-07</td></tr>
+        <tr><td>Q-07</td><td><span class="lbl">已冻结</span></td><td>线下缴费确认时限</td><td>48 小时，由 timer.scanExpire 复用 5 分钟扫描；超时未确认置 payStatus=3 已关闭，不计数、不产生退款、不写 enrollments / group_members。</td><td>P-04、P-06、P-07、P-08、OP-06</td></tr>
+        <tr><td>Q-08</td><td><span class="lbl">已冻结</span></td><td>客服联系方式与服务时间</td><td>P-13 客服会话组件为唯一入口，售后/投诉在会话内提交并记录，不写死电话/微信；服务时间每日 09:00–21:00，非服务时间留言在下一个服务时间内回复。</td><td>P-03、P-13</td></tr>
+        <tr><td>Q-09</td><td><span class="lbl">已冻结</span></td><td>op_logs 留存期与脱敏字段清单</td><td>留存 180 天；账号中间字符掩码（ops_z***）、openid 不落明文（u_3f***a9）、不记录学员姓名/手机号；notify_log / risk_log 同等规则；资金相关记录脱敏留存而非硬删；不提供导出入口。</td><td>OP-05、P-12</td></tr>
+        <tr><td>Q-10</td><td><span class="lbl">已冻结</span></td><td>看板统计口径与时间窗</td><td>报名数含团课订单；成团率分母为团课发起数；统计时间窗默认累计，V2.0 不实现今日/近 7 日切换；手动刷新 + 服务端实时统计，人数金额名额绝不缓存。</td><td>OP-08</td></tr>
+        <tr><td>Q-11</td><td><span class="lbl">已冻结</span></td><td>定时任务补跑规则</td><td>补跑与分享入口降级仅机构管理员可触发（表 2-2 M7）；同一任务 5 分钟内最多 1 次，按 refundNo / idempotencyKey 幂等执行，写 timer_log 与 op_logs；告警接收人为机构管理员 + 系统运维。</td><td>OP-07、OP-08</td></tr>
+        <tr><td>Q-12</td><td><span class="lbl">已修复</span></td><td>审核日志菜单的角色可见性</td><td>共享侧边栏按 fn_admin 返回角色隐藏「审核日志」（仅管理员可见），运营角色点击给无权限提示；与需求 5.2、交互文档 0.4.2 一致。</td><td>OP-01 ~ OP-09 侧边栏</td></tr>
+        <tr><td>Q-13</td><td><span class="lbl">已修复</span></td><td>客服页返回来源</td><td>P-13 返回按钮携来源参数返回 P-01 / P-03 / P-05 / P-07 / P-10，不固定返回 P-10。</td><td>P-13</td></tr>
+        <tr><td>Q-14</td><td><span class="lbl">已冻结</span></td><td>成员脱敏格式</td><td>统一「姓氏 + **」，成员列表展示上限 20 人，超出显示「等 N 人」；服务端 group_members 返回时脱敏，端侧不推算。</td><td>P-08、P-09、OP-07</td></tr>
+        <tr><td>Q-15</td><td><span class="lbl">已冻结</span></td><td>账号注销处理时限</td><td>删除/脱敏任务 7 个自然日内完成，进度与结果可查询；存在未完结订单或进行中团时阻断注销。</td><td>P-12</td></tr>
+        <tr><td>Q-16</td><td><span class="lbl red">范围决策</span></td><td>进入弹窗广告与语音播报</td><td>仅首页 P-01 进入即弹的最新课程广告属 V2.0 基线（D-16/D-17、FR-M1-05/FR-M6-06、DG-06、A-09、AC-F08/AC-C07/AC-T08、IX-09/IX-10、popup_config、OP-09、course.popup 与 admin.popup*）；仅首页 P-01 弹出，其余 14 个客户端页面（含 P-05）均不弹，唯一生效由 activeKey 稀疏唯一索引 + 事务保证，频次不纳入 D-14 限流、仅写 risk_log 留痕，调整频次须走新版本提审。<b>课程详情规则语音播报不属于 V2.0 基线</b>，按 DEC-1 / 需求文档 10.4.1 移出提审内容与交付清单，降级为 V2.1 候选，相关实现代码、样式与页面元素已从基线移除。</td><td>P-01、OP-09</td></tr>
+        <tr><td>Q-17</td><td><span class="lbl">新增口径</span></td><td>交易前身份验证与一键注册</td><td>触发点 P-02/E05「立即报名」与 P-02/E06「发起团课」（复用 P-08/E05「参与团课」）；采集微信手机号 + 微信昵称；未注册判定 <code>user.identityCheck.registered=false</code>；手机号 AES-256-GCM 信封加密 + HMAC-SHA256 摘要唯一索引、日志不落明文；隐私保护指引版本 v1.3；浮层承载、不新增页面（D-10、D-18、FR-M4-04、IX-11、DG-07、A-10、AC-F09/AC-C08/AC-T09）。</td><td>P-02、P-08、P-10、P-11</td></tr>
+        <tr><td>Q-18</td><td><span class="lbl">新增口径</span></td><td>公开参团与「已开团」入口</td><td>课程级开关 <code>publicJoinEnabled</code> 默认关闭，仅 <code>groupEnabled=true</code> 时可开启，随课程检测复核并快照到团实例；开启后待成团团课进入首页「已开团」列表（P-15），由 <code>group.publicList</code> 服务端筛选待成团、未过期、课程在售的团并按剩余时间升序游标分页；非好友可经列表/转发/朋友圈/群/小程序码进入 P-08，与好友复用身份核验与参团流程、同价支付；分享不计奖、不绑定发起人收益；开关变更不改写进行中团课快照（D-09、D-19、FR-M1-07、FR-M3-08、IX-13、DG-08、A-11、AC-F11/AC-C09）。</td><td>P-01、P-08、P-15、OP-03</td></tr>
+        <tr><td>Q-19</td><td><span class="lbl">本次新增</span></td><td>横向标题图、内容长图与原价/团购价展示</td><td>所有课程（含团课）必填 <b>1 张横向标题图</b>（<code>courses.titleImage</code>）：首页、弹窗等课程展示列表<b>仅展示该标题图</b>；课程详情页将其置于页面最上方作为第一项内容，其下再按上传顺序展示内容长图。内容长图<b>最多上传 6 张、单张最大 256KB、顺序展示</b>（<code>courses.images</code> 有序数组，逐张经内容安全检测与人工复核）；所有团课展示统一「原价（课程报名价，删除线）+ 团购价（团课价）」，原价在前、团购价在后，金额均取服务端快照。</td><td>P-01 ~ P-09、P-15、OP-02/03/04/07/09</td></tr>
+      </tbody>
+    </table>
+
+    <div class="hint-box" style="margin-top:14px;">
+      <b>核查结论：</b>24 个页面的四状态块、CSS/JS 引用与内部链接已自动校验通过（0 处断链）。页面内已逐项落实 5.4 禁止清单：无助力/邀请奖励、无朋友圈计奖、无后台补位与虚构团员、无小微或灰色规则文字、无个人微信二维码与站外支付、无动态页面结构配置、无独立服务器入口；分享仅作邀请传播、不计奖、不绑定发起人收益。<br>
+      <b>本次更新：</b>①底部 TabBar 由 2 项调整为 3 项「首页 / 参团 / 我的」，由公共脚本统一注入小程序端全部 15 个页面底部常驻，「参团」直达 P-15 团课列表（Q-02）；②所有团课展示统一「原价（报名价，删除线）+ 团购价（团课价）」（Q-19）；③所有课程（含团课）必填 1 张横向标题图：首页、弹窗等课程展示列表仅展示该标题图，课程详情页将其置于最上方作为第一项内容；内容长图最多上传 6 张、单张 ≤256KB、按上传顺序展示，OP-03 增加标题图配置与长图上传校验、预览，OP-04 逐张审核（Q-19）。此前已补齐订阅消息发送/扣减/重试链路、报名凭证、code.get、OP-09 唯一生效发布、弹窗下架失败分支与条件渲染，语音播报移出 V2.0 基线，弹窗范围收窄为仅首页 P-01，新增交易前一键注册与公开参团入口。改动依据见《页面交互梳理》第 7 章、需求文档 10.4。
+    </div>
+  </div>
+
+  <div class="foot">教培机构报名与团课推广小程序 · V2.0 高保真原型 · 共 24 页 · 生成于 2026-12-23</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

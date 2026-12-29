@@ -1,0 +1,28 @@
+<view wx:if="{{visible}}" class="modal-mask kb-open-allowed" catchtap="noop">
+  <view class="modal reg-modal" catchtap="noop">
+    <view class="m-hd">交易前身份验证<text class="reg-x" bindtap="onDeny">×</text></view>
+    <view class="m-bd">
+      <view class="reg-lead">报名、发起团课与参与团课需核验手机号与昵称，拒绝不影响浏览与查询。</view>
+      <view wx:if="{{!manualMode}}" class="reg-item">
+        <text class="reg-txt">微信手机号</text>
+        <button class="btn sm {{phoneAuthorized ? 'success' : ''}}" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">
+          {{phoneAuthorized ? '已授权' : '授权手机号'}}
+        </button>
+      </view>
+      <block wx:if="{{manualMode}}">
+        <view wx:if="{{manualTip}}" class="reg-notice">{{manualTip}}</view>
+        <view class="reg-item">
+          <text class="reg-txt">手机号</text>
+          <input class="reg-input" type="number" maxlength="11" placeholder="请输入11位手机号" value="{{manualPhone}}" bindinput="onManualPhone" />
+        </view>
+      </block>
+      <view class="reg-item"><input class="reg-input" type="nickname" placeholder="微信昵称" value="{{nickname}}" bindinput="onNickname" /></view>
+      <view wx:if="{{errorText || localError}}" class="reg-err">{{errorText || localError}}</view>
+      <view class="reg-actions">
+        <button class="btn plain sm" bindtap="onDeny">取消</button>
+        <button class="btn sm" disabled="{{!canSubmit}}" bindtap="onSubmit">{{manualMode ? '填写并继续' : '一键注册并继续'}}</button>
+      </view>
+      <view wx:if="{{!manualMode}}" class="reg-switch" bindtap="onUseManual">无法获取微信手机号？手动填写</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "课程详情",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index",
+    "rule-disclosure": "../../components/rule-disclosure/index",
+    "quick-register": "../../components/quick-register/index"
+  }
+}

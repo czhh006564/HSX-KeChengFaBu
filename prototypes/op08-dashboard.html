@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-08 基础看板 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body" data-role="ops">
+<div class="admin">
+  <aside class="admin-side">
+    <div class="logo"><b>启航教育 · 管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+    <div class="menu">
+      <div class="mt">工作台</div>
+      <a class="active" data-href="op08-dashboard.html" data-name="OP-08 基础看板"><span class="ico">📊</span><span>基础看板</span></a>
+      <div class="mt">课程与内容</div>
+      <a data-href="op02-course-list.html" data-name="OP-02 课程列表"><span class="ico">📚</span><span>课程管理</span></a>
+      <a data-href="op04-content-review.html" data-name="OP-04 内容审核工作台"><span class="ico">✅</span><span>内容审核</span></a>
+      <a data-require-admin="true" data-href="op05-audit-log.html" data-name="OP-05 审核日志"><span class="ico">📜</span><span>审核日志</span></a>
+      <a data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理"><span class="ico">🪟</span><span>弹窗管理</span></a>
+      <div class="mt">交易与团课</div>
+      <a data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理"><span class="ico">🧾</span><span>报名与订单</span></a>
+      <a data-href="op07-group-manage.html" data-name="OP-07 团课管理"><span class="ico">👥</span><span>团课管理</span></a>
+    </div>
+    <div class="side-foot">运营账号：ops_zhang · 角色：运营</div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-top">
+      <span class="crumb">工作台 / <b>基础看板</b></span>
+      <span class="spacer"></span>
+      <span class="who"><span class="avatar">张</span> 张运营 · 机构运营</span>
+    </div>
+    <div class="admin-body-inner">
+
+      <div class="admin-page-hd">
+        <div><h1>基础看板</h1><p>登录后落地页 · 指标取服务端统计（admin.dashboard），人数、金额、名额绝不缓存（FR-M6-05、FR-M7-05、8.4）</p></div>
+        <div><button class="btn ghost" data-toast="已向服务端重新拉取 admin.dashboard 实时统计，端侧不缓存人数与金额">刷新指标</button></div>
+      </div>
+
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="notice-inline warn" style="margin-bottom:14px;"><b>异常告警（限流命中 / 定时任务失败 / 对账差异）：</b>近期出现限流命中、到期扫描失败与日切对账差异，已按 8.4 留痕告警；支持分享入口降级与定时任务补跑，详见下方「异常与风控处置」。</div>
+
+        <!-- 课程与报名指标 -->
+        <div class="stat-grid">
+          <div class="stat primary">
+            <div class="label">课程浏览数</div>
+            <div class="value">12,846</div>
+            <div class="delta">服务端统计 · 不缓存人数与金额</div>
+          </div>
+          <div class="stat primary">
+            <div class="label">报名数</div>
+            <div class="value">1,024</div>
+            <div class="delta">报名数含团课订单（Q-10），以服务端 enrollments 与订单一致口径为准（FR-M7-05）</div>
+          </div>
+          <div class="stat">
+            <div class="label">报名订单状态分布</div>
+            <div class="value" style="font-size:18px;">已支付 962 · 待支付 36</div>
+            <div class="delta">已退款 12 · 已关闭 24 · 均以服务端订单状态为准</div>
+          </div>
+          <div class="stat green">
+            <div class="label">已发布课程数</div>
+            <div class="value">18</div>
+            <div class="delta">待审核 3 · 检测与人工复核双通过才可发布</div>
+          </div>
+        </div>
+
+        <!-- 团课指标 -->
+        <div class="stat-grid">
+          <div class="stat primary">
+            <div class="label">团课发起数</div>
+            <div class="value">146</div>
+            <div class="delta">按服务端 pg_groups 实例统计</div>
+          </div>
+          <div class="stat green">
+            <div class="label">成团数</div>
+            <div class="value">118</div>
+            <div class="delta">已成团开课并生成团课记录（FR-M3-04）</div>
+          </div>
+          <div class="stat green">
+            <div class="label">成团率</div>
+            <div class="value">80.8%</div>
+            <div class="delta">由服务端按成团数 / 发起数计算，端侧不推算</div>
+          </div>
+          <div class="stat red">
+            <div class="label">退款数</div>
+            <div class="value">28</div>
+            <div class="delta">到期未成团逐笔原路退款，以 refund_log 为准（D-08）</div>
+          </div>
+        </div>
+
+        <!-- 异常与风控指标 -->
+        <div class="stat-grid">
+          <div class="stat orange">
+            <div class="label">限流命中次数</div>
+            <div class="value">7</div>
+            <div class="delta">risk_log · 按 openid + 业务 + 时间窗（FR-M7-04、D-14）</div>
+          </div>
+          <div class="stat red">
+            <div class="label">定时任务异常</div>
+            <div class="value">1</div>
+            <div class="delta">fn_timer.timer.scanExpire 失败 1 次 · 可补跑（FR-M7-03）</div>
+          </div>
+          <div class="stat red">
+            <div class="label">对账差异</div>
+            <div class="value">2</div>
+            <div class="delta">日切 order.reconcile 输出 · 待核查，不手工改单</div>
+          </div>
+          <div class="stat orange">
+            <div class="label">分享入口降级状态</div>
+            <div class="value" style="font-size:18px;"><span class="badge green">当前正常</span></div>
+            <div class="delta">异常时可降级并告警，保留浏览与直接报名（D-14、8.4）</div>
+          </div>
+          <div class="stat">
+            <div class="label">订阅消息发送 / 重试</div>
+            <div class="value">1,024</div>
+            <div class="delta">notify.send / notify.retry 写入 notify_log 留痕；五类事件触发，校验剩余次数与场景一致性后 subscribeMessage.send、成功后扣减，失败有限重试、不阻断流程（FR-M5-01/02、4.1.4）</div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat primary">
+            <div class="label">弹窗展示数</div>
+            <div class="value">8,412</div>
+            <div class="delta">course.popup 返回生效配置次数 · 仅 P-01 弹</div>
+          </div>
+          <div class="stat green">
+            <div class="label">弹窗点击数</div>
+            <div class="value">1,736</div>
+            <div class="delta">点击主按钮固定直达绑定课程详情 P-02</div>
+          </div>
+          <div class="stat">
+            <div class="label">弹窗关闭数</div>
+            <div class="value">6,676</div>
+            <div class="delta">× / 暂不查看 / 遮罩 / Esc，关闭不阻断主流程</div>
+          </div>
+          <div class="stat orange">
+            <div class="label">当前生效弹窗</div>
+            <div class="value" style="font-size:18px;">POPUP2026-0007</div>
+            <div class="delta">同一时间仅一条生效，可在 OP-09 查看与下架</div>
+          </div>
+        </div>
+
+        <!-- 异常与降级处置 -->
+        <div class="admin-card">
+          <div class="ac-hd">异常与风控处置 <span class="spacer"></span><span class="badge red">告警待处理</span></div>
+          <div class="ac-bd">
+            <div class="kv">
+              <div class="k">限流命中</div><div class="v">近 24 小时 7 次（发起 / 参团 / 分享），risk_log 已留痕；异常时可对分享入口降级并告警（FR-M7-04、D-14）</div>
+              <div class="k">定时任务异常</div><div class="v">fn_timer.timer.scanExpire 执行失败，影响到期未满团的失败置态与逐笔原路退款；已写 timer_log 并可补跑（FR-M7-03、8.4）</div>
+              <div class="k">对账差异</div><div class="v">日切 order.reconcile 输出 2 条待核查（支付 / 退款与订单状态不一致）；仅追溯核查与服务端幂等复核，不手工改单</div>
+              <div class="k">处置边界</div><div class="v">降级与补跑均由服务端执行并留痕；严禁后台补位凑人数、模拟成团、虚构团员（D-07、AC-F04）</div>
+            </div>
+            <div class="btn-row" style="margin-top:16px;max-width:640px;">
+              <button class="btn ghost sm" data-require-admin="true" data-toast="已按 D-14 触发分享入口降级并告警；课程浏览与直接报名不受影响，risk_log 留痕">分享入口降级</button>
+              <button class="btn plain sm" data-require-admin="true" data-toast="已提交 fn_timer.timer.scanExpire 补跑；按幂等键逐笔原路退款并写 timer_log">补跑到期扫描</button>
+              <button class="btn plain sm" data-require-admin="true" data-toast="已提交 fn_order.order.reconcile 补跑；输出差异清单，不手工改单">补跑日切对账</button>
+              <button class="btn sm" data-href="op07-group-manage.html" data-name="OP-07 团课管理">查看团课管理</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模块入口菜单 -->
+        <div class="admin-card">
+          <div class="ac-hd">模块入口菜单 <span class="spacer"></span><span class="badge gray">按角色展示可见菜单（OP-08/E04）</span></div>
+          <div class="ac-bd">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;">
+              <a data-href="op02-course-list.html" data-name="OP-02 课程列表" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">📚 课程管理</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">课程内容配置、团课参数与提审 · OP-02</div>
+              </a>
+              <a data-href="op04-content-review.html" data-name="OP-04 内容审核工作台" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">✅ 内容审核</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">检测结果查看与人工复核 · OP-04</div>
+              </a>
+              <a data-require-admin="true" data-href="op05-audit-log.html" data-name="OP-05 审核日志" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">📜 审核日志（管理员）</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">检测、复核、发布与下架全链路留痕 · OP-05</div>
+                <div style="margin-top:6px;"><span class="badge gray">仅管理员角色可见</span></div>
+              </a>
+              <a data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">🧾 报名与订单管理</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">报名与团订单查询、线下收款确认、退款查询 · OP-06</div>
+              </a>
+              <a data-href="op07-group-manage.html" data-name="OP-07 团课管理" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">👥 团课管理</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">团实例、团课记录与到期追踪 · OP-07</div>
+              </a>
+              <a data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">🪟 弹窗管理</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">最新课程广告配置、检测复核与唯一生效 · OP-09</div>
+              </a>
+              <a data-require-admin="true" data-toast="权限管理（机构管理员）：运营账号与角色分配由 fn_admin 校验并写 op_logs；不新增页面，保持 5.2 的 9 个管理端页面清单（2.1、2.2、D-11）" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">🔑 权限管理（管理员）</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">运营账号与角色边界 · 仅机构管理员可见</div>
+                <div style="margin-top:6px;"><span class="badge gray">仅管理员角色可见</span></div>
+              </a>
+              <a data-require-admin="true" data-toast="配置回滚（机构管理员）：按 content_audit 与 op_logs 追溯后由服务端回滚课程内容配置，不改变已提审页面结构与跳转（2.1、D-11）" style="display:block;border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;cursor:pointer;">
+                <div style="font-size:14px;font-weight:800;">↩️ 配置回滚（管理员）</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">按审核与操作日志追溯回滚课程内容 · 仅机构管理员可见</div>
+                <div style="margin-top:6px;"><span class="badge gray">仅管理员角色可见</span></div>
+              </a>
+            </div>
+            <!-- Q-12 已冻结：审核日志菜单按 fn_admin 返回角色隐藏，运营角色点击给无权限提示 -->
+          </div>
+        </div>
+
+        <div class="notice-inline">指标取服务端统计（admin.dashboard）；仅配置类数据可短 TTL 缓存并带版本号，人数、金额、名额绝不缓存（FR-M7-05）。前端按统一错误码映射文案，不展示服务端原始错误（5.5）。<!-- Q-10 已冻结：统计时间窗默认累计，V2.0 不实现今日/近 7 日切换；手动刷新 + 服务端实时统计，人数金额名额绝不缓存 --></div>
+      </div>
+
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <div class="stat-grid">
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:50%;"></div><div class="sk line mid"></div></div>
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:50%;"></div><div class="sk line mid"></div></div>
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:70%;"></div><div class="sk line mid"></div></div>
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:50%;"></div><div class="sk line mid"></div></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:50%;"></div><div class="sk line mid"></div></div>
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:50%;"></div><div class="sk line mid"></div></div>
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:50%;"></div><div class="sk line mid"></div></div>
+          <div class="stat"><div class="sk line short"></div><div class="sk line" style="height:28px;width:50%;"></div><div class="sk line mid"></div></div>
+        </div>
+        <div class="admin-card"><div class="ac-bd">
+          <div class="sk line" style="height:20px;width:24%;"></div>
+          <div class="sk line" style="height:32px;width:100%;"></div>
+          <div class="sk line mid" style="height:32px;"></div>
+        </div></div>
+      </div>
+
+      <!-- ============ 空状态：无数据 ============ -->
+      <div class="state-view state-empty">
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">📊</div>
+          <h4>暂无看板数据</h4>
+          <p>当前机构尚无课程浏览、报名与团课统计，定时任务与对账也暂无记录。<br>可先配置课程内容并提交审核，指标将由服务端统计后展示。</p>
+          <div class="btn-row" style="margin-top:14px;max-width:380px;">
+            <button class="btn ghost" data-toast="已向服务端重新拉取 admin.dashboard 实时统计">刷新指标</button>
+            <button class="btn" data-href="op02-course-list.html" data-name="OP-02 课程列表">进入课程管理</button>
+          </div>
+        </div></div>
+        <div class="notice-inline">无数据时模块入口菜单仍按角色展示；人数、金额、名额取服务端返回值，不做端侧缓存或推算（FR-M7-05）。</div>
+      </div>
+
+      <!-- ============ 错误提示：指标加载失败 ============ -->
+      <div class="state-view state-error">
+        <div class="notice-inline err" style="margin-bottom:14px;"><b>指标加载失败：</b>admin.dashboard 暂时无法返回统计，请稍后重试或重新校验登录态。人数、金额与名额绝不缓存，端侧不推算（FR-M7-05、5.5）。</div>
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">⚠️</div>
+          <h4>基础看板指标加载失败</h4>
+          <p>网络异常，或当前账号 token / 角色校验未通过。<br>角色与 token 由 fn_admin 校验，前端仅展示统一错误码映射文案。</p>
+          <div class="btn-row" style="margin-top:14px;max-width:380px;">
+            <button class="btn ghost" data-href="op01-login.html" data-name="OP-01 登录">重新登录</button>
+            <button class="btn" data-toast="已重新请求 admin.dashboard 服务端统计">重新加载</button>
+          </div>
+        </div></div>
+        <div class="notice-inline warn">若同时出现限流命中、定时任务失败或对账差异，系统仍按 8.4 告警并支持分享入口降级与定时任务补跑；补跑由服务端按幂等键执行，严禁后台补位凑人数（D-14、D-07）。</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

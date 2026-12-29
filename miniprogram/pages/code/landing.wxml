@@ -1,0 +1,37 @@
+<view class="screen">
+  <!-- 默认状态：解析结果 -->
+  <block wx:if="{{state === 'default'}}">
+    <view class="sub-hd">小程序码承载页<text class="sub-small">短码仅用于业务对象定位</text></view>
+    <view class="card card-pad">
+      <view class="lbl">场景短码 scene</view>
+      <view class="scene-code">{{scene}}</view>
+      <view class="rule-box">
+        <view class="rule-row"><text>字符规则</text><text class="v">≤32 可见字符 · 不含中文</text></view>
+        <view class="rule-row"><text>用途</text><text class="v">定位课程或团实例</text></view>
+        <view class="rule-row"><text>归属与有效期</text><text class="v">由服务端校验可见范围与有效期</text></view>
+      </view>
+    </view>
+    <view class="section-title">解析结果</view>
+    <view class="card card-pad">
+      <view class="rule-full">业务类型：{{result.bizType}}；业务对象：{{result.bizId}}；状态：{{result.status}}</view>
+    </view>
+    <button class="btn plain block" bindtap="goHome">返回首页</button>
+  </block>
+
+  <!-- 加载中 -->
+  <block wx:elif="{{state === 'loading'}}">
+    <view class="empty"><view class="em-ico">🪟</view><view class="em-title">正在解析短码…</view></view>
+  </block>
+  <!-- 空状态 -->
+  <block wx:elif="{{state === 'empty'}}">
+    <view class="empty"><view class="em-ico">📛</view><view class="em-title">该短码已不可用</view><view class="em-desc">短码不存在、已过期或无权访问</view></view>
+    <button class="btn plain block" bindtap="goHome">返回首页</button>
+  </block>
+  <!-- 错误提示 -->
+  <block wx:else>
+    <view class="empty"><view class="em-ico">⚠️</view><view class="em-title">短码解析失败</view><view class="em-desc">{{errorText}}</view></view>
+    <view class="btn-row"><button class="btn plain" bindtap="goHome">返回首页</button><button class="btn" bindtap="onRetry">重新解析</button></view>
+  </block>
+
+  <tab-bar active="" />
+</view>

@@ -1,0 +1,7 @@
+<view class="screen">
+  <view class="section-title">客服与帮助中心</view>
+  <view class="card card-pad"><view class="rule-full"><view class="rule-title">服务时间</view>09:00–21:00；非服务时间留言将在下一个服务时间内回复。<view class="rule-title">售后与投诉</view>在客服会话内提交，不在页面内收集个人联系方式。</view></view>
+  <view class="card card-pad"><button class="btn" open-type="contact" bindcontact="noop">进入客服会话</button><view class="notice">{{inService ? '当前在服务时间内' : '当前非服务时间，可留言'}}</view></view>
+  <button class="btn plain" style="margin:12px" bindtap="goHome">返回首页</button>
+  <tab-bar active="" />
+</view>

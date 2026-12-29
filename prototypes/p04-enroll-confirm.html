@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-04 报名确认 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body data-offline-pay-enabled="true">
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p02-course-detail.html" data-name="P-02 课程详情">返回</span>报名确认<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态 ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">确认报名信息<small>请核对课程、名额与金额快照后提交</small></div>
+
+      <div class="card card-pad">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+        <div style="font-size:16px;font-weight:800;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">机构：启航教育培训 · 报名中</div>
+        <div class="rule-box" style="margin-top:12px;">
+          <div class="rule-row"><span>报名价快照</span><span class="v"><span class="price sm"><span class="cur">¥</span><span class="int">1280</span><span class="dec">.00</span></span></span></div>
+          <div class="rule-row"><span>剩余名额</span><span class="v">12 人</span></div>
+          <div class="rule-row"><span>报名时段</span><span class="v">09-01 至 10-15</span></div>
+          <div class="rule-row"><span>上课安排</span><span class="v">每周六 10:00-11:30</span></div>
+        </div>
+      </div>
+
+      <div class="notice ok"><b>金额说明：</b>报名价以服务端返回的快照为准，端侧不计算金额、不推算名额与状态；订单号与快照时间由服务端生成。</div>
+
+      <div class="section-title">缴费方式 <span class="more">按课程配置可选</span></div>
+      <!-- 单选：data-choice-group 置于容器，data-choice 置于各选项，确保互斥 -->
+      <div class="card" data-choice-group="pay">
+        <div class="choice active" data-choice="wechat">
+          <div class="radio"></div><div class="grow"><div class="title">微信支付</div><div class="desc">在线支付，支付回调验签与金额校验通过后计入报名成功</div></div><span class="badge blue">默认</span>
+        </div>
+        <div class="choice" data-choice="offline" data-require-offline="true">
+          <div class="radio"></div><div class="grow"><div class="title">线下缴费</div><div class="desc">生成待确认订单，机构确认收款后才计入报名成功</div></div>
+        </div>
+      </div>
+      <div class="notice"><b>说明：</b>缴费方式可选范围由服务端按 offlinePayEnabled 返回；线下缴费确认时限 48 小时，超时未确认订单自动关闭，不计数、不产生退款、不写 enrollments（Q-07、FR-M3-07）。手机号已由交易前一键注册按指引 v1.3 加密采集，本页不重复索取（8.3、D-18）。</div>
+
+      <div class="foot-note">取消不产生报名记录；提交后由服务端事务校验并下单（FR-M2-01/03）。</div>
+    </div>
+
+    <!-- ============ 加载中：获取课程快照 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">确认报名信息<small>正在获取课程快照…</small></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line"></div></div>
+      <div class="section-title">缴费方式 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line"></div></div>
+    </div>
+
+    <!-- ============ 空状态：课程下架 / 名额不足 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">确认报名信息<small>当前无法提交报名</small></div>
+      <div class="empty">
+        <div class="em-ico">📕</div>
+        <h4>课程下架或名额不足</h4>
+        <p>该课程已下架，或剩余名额不足。<br>报名入口已关闭，事务不会生成订单。</p>
+        <button class="btn" data-href="p02-course-detail.html" data-name="P-02 课程详情">返回课程详情</button>
+      </div>
+      <div class="notice"><b>说明：</b>课程下架 / 名额不足时事务回滚并返回失败，不产生半成品订单（FR-M2-01、4.3）。</div>
+    </div>
+
+    <!-- ============ 错误提示：支付超时 / 重复提交 / 回调延迟 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">确认报名信息<small>支付结果待确认</small></div>
+      <div class="empty">
+        <div class="em-ico">⏳</div>
+        <h4>支付处理中</h4>
+        <p>支付回调可能延迟，或重复提交已由幂等键去重。<br>请勿重复下单，可前往订单详情查询最新状态。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p02-course-detail.html" data-name="P-02 课程详情">返回课程详情</button>
+          <button class="btn" data-href="p07-order-detail.html" data-name="P-07 订单详情">查询订单</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b><!-- 按 4.1.1 / 表 4-3：支付超时阈值由服务端配置，超时订单置 payStatus=3 已关闭 -->支付超时阈值以服务端配置为准；回调延迟仅展示「支付处理中」，不重复下单（5.5）。</div>
+    </div>
+
+  </div>
+
+  <div class="buy-bar">
+    <div class="mini" data-href="p02-course-detail.html" data-name="P-02 课程详情"><span class="ico">✕</span><span>取消</span></div>
+    <button class="btn ghost" data-href="p07-order-detail.html" data-name="P-07 订单详情" data-toast="order.createEnroll 事务下单成功，生成线下缴费待确认订单，等待机构确认收款">提交线下缴费订单</button>
+    <button class="btn" data-href="p05-order-result.html" data-name="P-05 支付/报名结果页" data-toast="order.createEnroll 事务下单并拉起 wx.requestPayment">提交订单并支付</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

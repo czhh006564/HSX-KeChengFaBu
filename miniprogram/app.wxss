@@ -1,0 +1,11 @@
+/* 全局样式入口（S1.1）：对齐 prototypes/css/common.css */
+@import "styles/variables.wxss";
+@import "styles/common.wxss";
+
+page {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}

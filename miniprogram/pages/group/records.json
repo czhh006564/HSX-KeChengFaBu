@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的团课与团课记录",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index"
+  }
+}

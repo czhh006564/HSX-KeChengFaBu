@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP 团课管理 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+  <div class="logo">启航教育 · 管理端</div>
+  <div class="mt">工作台</div>
+  <nav class="menu"><a href="/dashboard">基础看板</a></nav>
+  <div class="mt">课程与内容</div>
+  <nav class="menu">
+    <a href="/course/list">课程列表</a>
+    <a href="/course/edit">课程编辑</a>
+    <a href="/content/review">内容审核</a>
+    <a href="/content/audit-log" data-require-admin="true">审核日志</a>
+    <a href="/popup/manage">弹窗管理</a>
+  </nav>
+  <div class="mt">交易与团课</div>
+  <nav class="menu">
+    <a href="/order/manage">报名与订单</a>
+    <a href="/group/manage" class="active">团课管理</a>
+  </nav>
+  <div class="side-foot">云开发静态网站托管 · V2.0</div>
+</aside>
+    <div class="admin-main">
+      <div class="admin-top"><div class="crumb">交易与团课 / 团课管理</div><div class="spacer"></div><div class="who" id="who">—</div></div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd"><div><h1>团课管理</h1></div></div>
+        <div class="state-view state-default">
+        <div class="admin-toolbar" style="padding:12px 16px;display:flex;gap:8px"><label class="btn plain sm" style="padding:8px"><input type="checkbox" id="recordsChk" /> 查看团课记录</label><button class="btn sm" id="btnRefresh">刷新</button></div>
+        <div class="admin-card"><div class="ac-hd">团实例 / 团课记录</div><table class="table"><thead><tr><th>团 / 记录编号</th><th>课程</th><th>人数</th><th>状态</th><th>到期时间</th></tr></thead><tbody id="groupRows"></tbody></table><div class="pager" id="pager"></div></div></div>
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在加载…</div></div></div>
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><div class="em-title">暂无数据</div><p>可调整筛选条件或新建记录</p></div></div></div></div>
+        <div class="state-view state-error"><div class="notice-inline err">加载或操作失败，请稍后重试。</div><div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/page.js"></script>
+  <script>
+    (function () { 'use strict';
+      MPSPage.init({});
+      async function load(){
+        MPS.setState('loading');
+        var p={limit:20,records:document.getElementById('recordsChk').checked};
+        var d=await MPSPage.call('fn_admin','admin.groupList',p); if(!d) return;
+        if(!d.list.length){MPS.setState('empty');return;}
+        MPSPage.renderTable('groupRows',[
+          {key:'_id',render:function(r){return r.recordNo||r._id;}},
+          {key:'courseId'},{key:'currentSize',render:function(r){return r.currentSize+' / '+(r.groupSize||'—');}},
+          {key:'status',render:function(r){return '<span class="badge '+(r.status===1?'green':'gray')+'">'+(r.status===0?'待成团':r.status===1?'已成团开课':r.status===2?'失败退款':'已失效')+'</span>';}},
+          {key:'expireAt',render:function(r){return r.expireAt?String(r.expireAt).slice(0,19).replace('T',' '):'—';}}],d.list);
+        MPSPage.setPager('pager',d);
+      }
+      document.getElementById('btnRefresh').addEventListener('click',function(){MPS.toast('已刷新团课列表');load();});
+      document.getElementById('recordsChk').addEventListener('change',load);
+      MPSPage.bindRetry('btnRetry',load); load();
+    })();
+  </script>
+</body>
+</html>

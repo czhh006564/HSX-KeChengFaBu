@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-02 课程列表 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body" data-role="ops">
+<div class="admin">
+  <aside class="admin-side">
+    <div class="logo"><b>启航教育 · 管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+    <div class="menu">
+      <div class="mt">工作台</div>
+      <a data-href="op08-dashboard.html" data-name="OP-08 基础看板"><span class="ico">📊</span><span>基础看板</span></a>
+      <div class="mt">课程与内容</div>
+      <a class="active" data-href="op02-course-list.html" data-name="OP-02 课程列表"><span class="ico">📚</span><span>课程管理</span></a>
+      <a data-href="op04-content-review.html" data-name="OP-04 内容审核工作台"><span class="ico">✅</span><span>内容审核</span></a>
+      <a data-require-admin="true" data-href="op05-audit-log.html" data-name="OP-05 审核日志"><span class="ico">📜</span><span>审核日志</span></a>
+      <a data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理"><span class="ico">🪟</span><span>弹窗管理</span></a>
+      <div class="mt">交易与团课</div>
+      <a data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理"><span class="ico">🧾</span><span>报名与订单</span></a>
+      <a data-href="op07-group-manage.html" data-name="OP-07 团课管理"><span class="ico">👥</span><span>团课管理</span></a>
+    </div>
+    <div class="side-foot">运营账号：ops_zhang · 角色：运营</div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-top">
+      <span class="crumb">课程管理 / <b>课程列表</b></span>
+      <span class="spacer"></span>
+      <span class="who"><span class="avatar">张</span> 张运营 · 机构运营</span>
+    </div>
+    <div class="admin-body-inner">
+
+      <div class="admin-page-hd">
+        <div><h1>课程列表</h1><p>配置对象仅含课程内容数据，不含页面结构与跳转配置（D-11、AC-C05）</p></div>
+        <div><button class="btn" data-href="op03-course-edit.html" data-name="OP-03 课程编辑">新建课程</button></div>
+      </div>
+
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="admin-toolbar">
+          <input placeholder="搜索课程名称" value="">
+          <select><option>全部状态</option><option>草稿</option><option>待审核</option><option>已发布</option><option>已下架</option><option>已结束</option></select>
+          <select><option>团课开关：全部</option><option>支持团课</option><option>不支持团课</option></select>
+          <button class="btn plain sm" data-toast="按课程名称 / 状态 / 团课开关查询 admin.courseList">查询</button>
+          <span class="spacer"></span>
+          <button class="btn sm" data-href="op03-course-edit.html" data-name="OP-03 课程编辑">新建课程</button>
+        </div>
+
+        <div class="notice-inline">配置对象仅包含课程内容数据（名称、横向标题图、内容长图、上课安排、原价（报名价）、名额、团课开关与团购价参数、缴费方式），<b>不含页面结构、跳转链路或未提审功能入口配置</b>；不改变已审核小程序页面的功能与结构（D-11）。每门课程必填 1 张横向标题图（列表仅展示该图，详情页置顶），内容长图最多 6 张、单张 ≤256KB、按上传顺序展示；支持团课的课程展示「原价（删除线）+ 团购价」（Q-19）。状态取自服务端枚举（表 4-3）。</div>
+
+        <div class="admin-card">
+          <table class="table">
+            <thead>
+              <tr><th>课程名称</th><th>是否支持团课</th><th>原价 / 团购价</th><th>状态</th><th>审核状态</th><th>发布时间</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>少儿英语启蒙 · 秋季精品班</b><div class="sub">course_en_202609</div><span class="tag green" style="margin-top:5px;">当前弹窗课程</span></td>
+                <td><span class="badge blue">支持</span></td>
+                <td><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm">¥980.00</span></span></td>
+                <td><span class="badge gray">草稿</span></td>
+                <td><span class="tag gray">未提审</span></td>
+                <td>—</td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑">编辑</span>
+                  <span class="link-op" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台" data-toast="已提交审核，进入 OP-04 审核队列；不直接发布">提交审核</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td><b>小学数学思维提升 · 周末班</b><div class="sub">course_math_202609</div></td>
+                <td><span class="badge blue">支持</span></td>
+                <td><span class="price-pair"><span class="price-old">¥980.00</span><span class="price sm">¥780.00</span></span></td>
+                <td><span class="badge orange">待审核</span></td>
+                <td><span class="tag orange">检测通过·待人工复核</span></td>
+                <td>—</td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑" data-toast="仅可修改课程内容数据">编辑</span>
+                  <span class="link-op" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台">查看审核</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td><b>少儿编程启蒙 · 基础班</b><div class="sub">course_code_202608</div></td>
+                <td><span class="badge blue">支持</span></td>
+                <td><span class="price-pair"><span class="price-old">¥1480.00</span><span class="price sm">¥1180.00</span></span></td>
+                <td><span class="badge green">已发布</span></td>
+                <td><span class="tag green">检测+复核通过</span></td>
+                <td>2026-08-18 14:20</td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑" data-toast="团课参数变更须重新检测与复核（FR-M1-04）">编辑</span>
+                  <span class="link-op danger" data-modal-open="modal-offline">下架</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td><b>硬笔书法基础 · 一对一体验课</b><div class="sub">course_write_202608</div></td>
+                <td><span class="badge gray">不支持</span></td>
+                <td>—</td>
+                <td><span class="badge gray">已下架</span></td>
+                <td><span class="tag green">检测+复核通过</span></td>
+                <td>2026-08-05 09:30</td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑">编辑</span>
+                  <span class="link-op" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台" data-toast="重新提审须再次检测与人工复核">提交审核</span>
+                </div></td>
+              </tr>
+              <tr>
+                <td><b>少儿美术创想 · 暑期班</b><div class="sub">course_art_202607</div></td>
+                <td><span class="badge blue">支持</span></td>
+                <td><span class="price-pair"><span class="price-old">¥1090.00</span><span class="price sm">¥890.00</span></span></td>
+                <td><span class="badge gray">已结束</span></td>
+                <td><span class="tag red">复核驳回</span></td>
+                <td>2026-07-12 16:08</td>
+                <td><div class="ops">
+                  <span class="link-op" data-href="op03-course-edit.html" data-name="OP-03 课程编辑">编辑</span>
+                  <span class="link-op" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台">查看审核</span>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 5 条 · 服务端游标分页（limit ≤100）</span>
+            <span class="pg" data-toast="已是第一页">上一页</span>
+            <span>1 / 1</span>
+            <span class="pg" data-toast="已是最后一页">下一页</span>
+          </div>
+        </div>
+
+        <div class="notice-inline warn">已发布课程的团课参数变更须重新检测与人工复核，不静默改写进行中团课的规则快照（FR-M1-04）；不允许从列表直接发布（FR-M6-02）。</div>
+        <!-- 按 8.1 / 4.3：单页取服务端游标分页 limit ≤100（默认 20）；下架二次确认并写 content_audit 与 op_logs -->
+      </div>
+
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <div class="admin-toolbar">
+          <input placeholder="搜索课程名称" value="">
+          <select><option>全部状态</option></select>
+          <button class="btn plain sm" disabled>查询</button>
+        </div>
+        <div class="admin-card"><div class="ac-bd">
+          <div class="sk line" style="height:34px;width:100%;"></div>
+          <div class="sk line" style="height:42px;width:100%;"></div>
+          <div class="sk line" style="height:42px;width:100%;"></div>
+          <div class="sk line" style="height:42px;width:100%;"></div>
+          <div class="sk line mid" style="height:42px;"></div>
+        </div></div>
+      </div>
+
+      <!-- ============ 空状态：暂无课程 ============ -->
+      <div class="state-view state-empty">
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">📚</div>
+          <h4>暂无课程数据</h4>
+          <p>当前机构尚未配置课程，或筛选条件下没有匹配结果。<br>可新建课程内容并提交审核。</p>
+          <button class="btn" data-href="op03-course-edit.html" data-name="OP-03 课程编辑">新建课程</button>
+        </div></div>
+        <div class="notice-inline">新建课程仅写入课程内容数据，不含页面结构或跳转配置（D-11）。</div>
+      </div>
+
+      <!-- ============ 错误提示：列表查询失败 ============ -->
+      <div class="state-view state-error">
+        <div class="notice-inline err" style="margin-bottom:14px;"><b>查询失败：</b>课程列表暂时无法加载，请稍后重试或返回基础看板。前端按统一错误码映射文案，不展示服务端原始错误（5.5）。</div>
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">⚠️</div>
+          <h4>课程列表加载失败</h4>
+          <p>网络异常，或当前账号角色无课程管理权限。<br>角色与 token 由 fn_admin 校验，权限不足不展示对应菜单。</p>
+          <div class="btn-row" style="margin-top:14px;max-width:360px;">
+            <button class="btn ghost" data-href="op08-dashboard.html" data-name="OP-08 基础看板">返回看板</button>
+            <button class="btn" data-toast="已重新请求 admin.courseList">重新加载</button>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 下架二次确认弹窗 -->
+<div class="modal-mask" id="modal-offline">
+  <div class="modal">
+    <div class="m-hd">确认下架课程</div>
+    <div class="m-bd">下架后课程在小程序端不可见；操作将写 <b>content_audit</b> 与 <b>op_logs</b>，可按 targetId 追溯（D-04、8.2）。<br><br>已发布课程的团课参数变更须重新检测与复核，不静默改写进行中团课的规则快照（FR-M1-04）。</div>
+    <div class="m-ft">
+      <button class="btn ghost sm" data-modal-close>取消</button>
+      <button class="btn danger sm" data-href="op02-course-list.html" data-name="OP-02 课程列表" data-toast="已下架，写 content_audit 与 op_logs">确认下架</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

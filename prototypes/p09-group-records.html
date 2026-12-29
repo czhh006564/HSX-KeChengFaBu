@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-09 我的团课与团课记录 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p10-user.html" data-name="P-10 我的">返回</span>我的团课<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：我的团 + 团课记录 ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">我的团课与团课记录<small>本人发起与参与的团 · 游标分页（limit ≤100）</small></div>
+
+      <div class="section-title">我的团 <span class="more">仅本人 · 状态取服务端枚举</span></div>
+
+      <!-- 我发起 · 待成团 -->
+      <div class="card card-pad" data-href="p08-group-detail.html" data-name="P-08 团详情">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+          <span class="badge orange">待成团</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag">我发起 · 团长</span><span class="price-pair" style="margin-left:6px;"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>已成人数</span><span class="v">1 / 2 人（含团长）</span></div>
+          <div class="rule-row"><span>剩余时间</span><span class="v"><span class="countdown">剩余 <span data-countdown="171036"></span></span></span></div>
+          <div class="rule-row"><span>团状态</span><span class="v">待成团（status=0）</span></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+          <span style="font-size:11px;color:var(--ink-3);">成员名单仅展示真实脱敏记录</span>
+          <span style="font-size:12px;color:var(--primary);font-weight:700;">查看团详情 ›</span>
+        </div>
+      </div>
+
+      <!-- 我参与 · 已成团开课 -->
+      <div class="card card-pad" data-href="p08-group-detail.html" data-name="P-08 团详情">
+        <div class="title-banner g2"><span class="tb-tag">横向标题图</span><span>小学数学思维提升 · 周末班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">小学数学思维提升 · 周末班</div>
+          <span class="badge green">已成团开课</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag line">我参与 · 团员</span><span class="price-pair" style="margin-left:6px;"><span class="price-old">¥980.00</span><span class="price sm"><span class="cur">¥</span><span class="int">780</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>已成人数</span><span class="v">2 / 2 人（含团长）</span></div>
+          <div class="rule-row"><span>开课时间</span><span class="v">2026-09-12 10:00</span></div>
+          <div class="rule-row"><span>团状态</span><span class="v">已成团开课（status=1）</span></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+          <span style="font-size:11px;color:var(--ink-3);">成团后已生成团课记录</span>
+          <span style="font-size:12px;color:var(--primary);font-weight:700;">查看团详情 ›</span>
+        </div>
+      </div>
+
+      <!-- 我发起 · 失败退款（展示退款结果与原因，不显示团课记录） -->
+      <div class="card card-pad" data-href="p08-group-detail.html" data-name="P-08 团详情">
+        <div class="title-banner g4"><span class="tb-tag">横向标题图</span><span>硬笔书法基础 · 一对一体验课（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">硬笔书法基础 · 一对一体验课</div>
+          <span class="badge red">失败退款</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag">我发起 · 团长</span><span class="price-pair" style="margin-left:6px;"><span class="price-old">¥299.00</span><span class="price sm"><span class="cur">¥</span><span class="int">199</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span><span class="tag red" style="margin-left:6px;">不生成团课记录</span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>已成人数</span><span class="v">1 / 2 人（含团长）</span></div>
+          <div class="rule-row"><span>团状态</span><span class="v">失败退款（status=2）</span></div>
+          <div class="rule-row"><span>退款原因</span><span class="v">有效时长 48 小时到期未成团</span></div>
+          <div class="rule-row"><span>退款结果</span><span class="v">已按原支付渠道逐笔原路退款成功（幂等）</span></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;line-height:1.6;">团失败退款不生成团课记录，本团不展示团课记录与团课内容入口；退款时间与结果以订单详情及服务端记录为准。</div>
+      </div>
+
+      <div class="section-title">团课记录 <span class="more">仅已成团生成</span></div>
+
+      <div class="card card-pad">
+        <div class="title-banner g2"><span class="tb-tag">横向标题图</span><span>小学数学思维提升 · 周末班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span class="badge green">已开课</span><span class="tag">团课记录</span></div>
+        <div style="font-size:16px;font-weight:800;margin-top:8px;">小学数学思维提升 · 周末班</div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>记录编号</span><span class="v"><!-- Q-05 已冻结：REC + YYYYMMDD + 4 位序列 -->REC20260912••••</span></div>
+          <div class="rule-row"><span>课程</span><span class="v">小学数学思维提升 · 周末班</span></div>
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥980.00</span><span class="price sm"><span class="cur">¥</span><span class="int">780</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>开课时间</span><span class="v">2026-09-12 10:00</span></div>
+          <div class="rule-row"><span>记录状态</span><span class="v">已开课（status=0）</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:700;margin-top:12px;">成员脱敏列表</div>
+        <div class="member-list">
+          <div class="member-chip leader"><span class="avatar">张</span>团长 张**</div>
+          <div class="member-chip"><span class="avatar">李</span>团员 李**</div>
+        </div>
+        <div class="notice ok" style="margin:12px 0 0;"><b>团课相关内容：</b>成团后向团成员开放，入口指向课程详情内「课程内容 / 上课安排」区域，不臆造额外内容模块。</div>
+        <div style="margin-top:8px;" class="clickable" data-href="p02-course-detail.html" data-name="P-02 课程详情（课程内容/上课安排）">
+          <span class="tag line">查看团课相关内容（课程内容/上课安排） ›</span>
+        </div>
+      </div>
+
+      <div class="notice"><b>分页与隐私：</b>「我的团」与「团课记录」均为本人数据，按 createdAt / _id 游标分页，单次 limit ≤100；成员列表仅展示脱敏姓名，不展示他人完整个人资料（D-02、4.3、FR-M3-06）。</div>
+      <div class="notice"><b>状态口径：</b>团状态取 pg_groups.status（0 待成团 / 1 已成团开课 / 2 失败退款），记录状态取 group_records.status（0 已开课 / 1 已失效，课程下架时标记）；团失败不生成团课记录，未成团不展示团课内容（表 4-3、D-08）。成员脱敏统一「姓氏 + **」，列表展示上限 20 人，超出显示「等 N 人」（Q-14）；成团后开课内容载体按 DG-04 冻结为复用 P-02 课程内容 / 上课安排区域，不新增内容模块与页面。</div>
+      <div class="foot-note">状态、人数、时间与成员信息均由服务端返回，端侧不推算（5.5）。</div>
+    </div>
+
+    <!-- ============ 加载中：查询本人团与团课记录 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">我的团课与团课记录<small>正在加载本人团与团课记录…</small></div>
+      <div class="section-title">我的团 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+      <div class="section-title">团课记录 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+    </div>
+
+    <!-- ============ 空状态：无团与团课记录 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">我的团课与团课记录<small>暂无本人团与团课记录</small></div>
+      <div class="empty">
+        <div class="em-ico">📚</div>
+        <h4>还没有团课记录</h4>
+        <p>您尚未发起或参与团课，<br>或当前没有已成团生成的团课记录。<br>可浏览课程了解报名与团课规则。</p>
+        <button class="btn" data-href="p01-index.html" data-name="P-01 首页">去浏览课程</button>
+      </div>
+      <div class="notice"><b>说明：</b>未成团时不会生成团课记录，也不展示团课内容；浏览课程与直接报名均不以分享为前置条件（D-08、IX-02）。</div>
+    </div>
+
+    <!-- ============ 错误提示：查询失败 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">我的团课与团课记录<small>加载失败</small></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>我的团课加载失败</h4>
+        <p>网络异常，或团与团课记录查询暂时不可用。<br>请检查网络后重试，或返回「我的」页面。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p10-user.html" data-name="P-10 我的">返回我的</button>
+          <button class="btn" data-toast="已重新请求 group.myList 与 group.records">重新加载</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>前端按统一错误码映射为可理解文案，不展示服务端原始错误；未成团不展示团课内容与记录，失败退款团仅展示退款结果与原因（5.5）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

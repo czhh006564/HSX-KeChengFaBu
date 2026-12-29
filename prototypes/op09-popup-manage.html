@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-09 弹窗管理 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body" data-role="ops">
+<div class="admin">
+  <aside class="admin-side">
+    <div class="logo"><b>启航教育 · 管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+    <div class="menu">
+      <div class="mt">工作台</div>
+      <a data-href="op08-dashboard.html" data-name="OP-08 基础看板"><span class="ico">📊</span><span>基础看板</span></a>
+      <div class="mt">课程与内容</div>
+      <a data-href="op02-course-list.html" data-name="OP-02 课程列表"><span class="ico">📚</span><span>课程管理</span></a>
+      <a data-href="op03-course-edit.html" data-name="OP-03 课程编辑"><span class="ico">✏️</span><span>课程编辑</span></a>
+      <a data-href="op04-content-review.html" data-name="OP-04 内容审核工作台"><span class="ico">✅</span><span>内容审核</span></a>
+      <a data-require-admin="true" data-href="op05-audit-log.html" data-name="OP-05 审核日志"><span class="ico">📜</span><span>审核日志</span></a>
+      <a class="active" data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理"><span class="ico">🪟</span><span>弹窗管理</span></a>
+      <div class="mt">交易与团课</div>
+      <a data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理"><span class="ico">🧾</span><span>报名与订单</span></a>
+      <a data-href="op07-group-manage.html" data-name="OP-07 团课管理"><span class="ico">👥</span><span>团课管理</span></a>
+    </div>
+    <div class="side-foot">运营账号：ops_zhang · 角色：运营</div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-top">
+      <span class="crumb">课程与内容 / <b>弹窗管理</b></span>
+      <span class="spacer"></span>
+      <span class="who"><span class="avatar">张</span> 张运营 · 机构运营</span>
+    </div>
+    <div class="admin-body-inner">
+
+      <div class="admin-page-hd">
+        <div><h1>弹窗管理</h1><p>独立管理客户端「首页进入即弹」的最新课程广告；仅配置课程内容数据，不配置页面结构、跳转链路、触发时机与频次（D-16、D-17）</p></div>
+        <div><button class="btn" data-modal-open="popupCreateModal">新建弹窗配置</button></div>
+      </div>
+
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="notice-inline">客户端固定逻辑：<b>仅进入首页 P-01 时弹出</b>（其余客户端页面均不弹，含 P-05 支付/报名结果页）、可关闭（× / 暂不查看 / 遮罩 / Esc）、点击主按钮固定直达绑定课程详情。以上为已提审版本逻辑，后台不可改（D-11、IX-09）。</div>
+
+        <div class="admin-card" style="margin-top:14px;">
+          <div class="ac-hd">当前生效弹窗 <span class="spacer"></span><span class="badge green">唯一生效 · status=2</span></div>
+          <div class="ac-bd">
+            <div class="kv">
+              <div class="k">配置编号</div><div class="v">POPUP2026-0007</div>
+              <div class="k">绑定课程</div><div class="v">少儿英语启蒙 · 秋季精品班（已发布）<span class="tag green" style="margin-left:8px;">弹窗课程</span></div>
+              <div class="k">弹窗标题</div><div class="v">少儿英语启蒙 · 秋季精品班</div>
+              <div class="k">广告文案</div><div class="v">原价（报名价）<span class="price-old">¥1280.00</span>；团购价（团课价）¥980.00，2 人成团（含团长），48 小时有效；到期未成团原路退款。课程展示列表仅展示 1 张横向标题图。</div>
+              <div class="k">检测与复核</div><div class="v"><span class="badge green">文本通过</span> <span class="badge green">图片通过</span> <span class="badge green">运营复核通过</span></div>
+              <div class="k">发布时间</div><div class="v">2026-09-12 10:24 · 复核人 张运营</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button class="btn ghost sm" data-modal-open="popupPreviewModal">生效预览</button>
+              <button class="btn ghost sm" data-href="op05-audit-log.html" data-name="OP-05 审核日志">查看审核日志</button>
+              <button class="btn danger sm" data-modal-open="popupOfflineModal">一键下架</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="ac-hd">弹窗配置列表 <span class="spacer"></span><span class="badge gray">同一时间仅一条生效</span></div>
+          <div class="ac-bd" style="padding:0;">
+            <div class="admin-toolbar" style="padding:12px 16px;margin:0;">
+              <input placeholder="搜索配置编号 / 课程名称" style="width:230px;">
+              <select><option>全部状态</option><option>草稿</option><option>待审核</option><option>已发布（生效）</option><option>已下架</option><option>已结束</option></select>
+              <select><option>绑定课程：全部</option><option>少儿英语启蒙 · 秋季精品班</option><option>小学数学思维提升 · 周末班</option><option>硬笔书法基础 · 一对一体验课</option></select>
+              <button class="btn plain sm" data-toast="admin.popupList：按配置状态与绑定课程筛选（服务端枚举）">筛选</button>
+              <span class="spacer"></span>
+              <button class="btn sm" data-modal-open="popupCreateModal">新建配置</button>
+            </div>
+            <table class="table">
+              <thead><tr><th>配置编号</th><th>绑定课程</th><th>标题 / 文案摘要</th><th>状态</th><th>检测结果</th><th>发布时间</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>POPUP2026-0007</td><td>少儿英语启蒙 · 秋季精品班<div class="sub">courseId: C-1001</div></td>
+                  <td>秋季精品班报名中<div class="sub"><span class="price-old">¥1280</span> ¥980（团购价） · 横向标题图 1 张 · 2 人成团 · 48 小时</div></td>
+                  <td><span class="badge green">已发布（生效）</span></td><td><span class="badge green">通过</span></td><td>2026-09-12</td>
+                  <td><div class="ops"><span class="link-op" data-modal-open="popupPreviewModal">预览</span><span class="link-op danger" data-modal-open="popupOfflineModal">下架</span></div></td>
+                </tr>
+                <tr>
+                  <td>POPUP2026-0006</td><td>小学数学思维提升 · 周末班<div class="sub">courseId: C-1002</div></td>
+                  <td>周末思维课，团课立减</td>
+                  <td><span class="badge orange">待审核</span></td><td><span class="badge green">检测通过</span></td><td>—</td>
+                  <td><div class="ops"><span class="link-op" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台">去复核</span><span class="link-op" data-toast="检测 + 人工复核双通过后发布：content.publish / admin.popupPublish 在同一事务内将旧生效配置置 3 并清空 activeKey，本配置置 2 并写 activeKey=active；并发冲突返回明确错误，不产生多条生效；发布成功后页内状态更新为「生效」，其余配置置「已下架」">复核通过并发布</span><span class="link-op" data-modal-open="popupEditModal">编辑</span></div></td>
+                </tr>
+                <tr>
+                  <td>POPUP2026-0005</td><td>硬笔书法基础 · 一对一体验课<div class="sub">courseId: C-1003</div></td>
+                  <td>限时体验价，报名从速</td>
+                  <td><span class="badge red">检测驳回</span></td><td><span class="badge red">文本不通过</span></td><td>—</td>
+                  <td><div class="ops"><span class="link-op" data-modal-open="popupEditModal">修改</span><span class="link-op" data-href="op05-audit-log.html" data-name="OP-05 审核日志">日志</span></div></td>
+                </tr>
+                <tr>
+                  <td>POPUP2026-0004</td><td>少儿英语启蒙 · 秋季精品班<div class="sub">courseId: C-1001</div></td>
+                  <td>秋季班早鸟报名</td>
+                  <td><span class="badge gray">已下架</span></td><td><span class="badge green">通过</span></td><td>2026-08-20</td>
+                  <td><div class="ops"><span class="link-op" data-toast="重新发布将把当前生效配置置为已下架，保证唯一生效">重新发布</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager"><span>共 4 条 · 游标分页</span><span class="pg">上一页</span><span class="pg">下一页</span></div>
+          </div>
+        </div>
+
+        <div class="notice-inline warn">已生效配置修改任何素材（封面、标题、文案、价格与规则摘要）须重新检测与人工复核，不静默改写线上弹窗；绑定课程下架或结束时弹窗同步下架并写 content_audit 与 op_logs（D-17、4.1.6）。</div>
+        <div class="notice-inline"><b>唯一生效与管理端接口（4.1.6 步骤 3、6.4、IX-10）：</b><code>admin.popupList</code> / <code>admin.popupUpsert</code> / <code>admin.popupPublish</code> / <code>admin.popupOffline</code> 均校验运营 token 与角色并写 op_logs；<code>content.publish</code> 在事务内将旧生效配置置 3 并清空 <code>activeKey</code>，新配置置 2 并写 <code>activeKey='active'</code>，配合稀疏唯一索引保证并发下仅一条生效。展示与点击按 <code>openid + popup + 时间窗</code> 写 <code>risk_log</code> 留痕（仅监控与异常告警，不纳入 D-14 限流、不以限流作为业务合规依据）；调整频次须走新版本提审。客户端进入弹窗由 <code>course.popup</code> 返回服务端快照，展示窗口由服务器时间判定（Q-16、D-16、D-17）。</div>
+      </div>
+
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <div class="admin-card"><div class="ac-bd"><div class="sk line" style="height:20px;width:26%;"></div><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div></div></div>
+        <div class="admin-card"><div class="ac-bd"><div class="sk line" style="height:20px;width:18%;"></div><div class="sk line"></div><div class="sk line"></div><div class="sk line mid"></div><div class="sk line"></div></div></div>
+      </div>
+
+      <!-- ============ 空状态 ============ -->
+      <div class="state-view state-empty">
+        <div class="admin-card"><div class="empty"><div class="em-ico">🪟</div><h4>暂无弹窗配置</h4><p>新建配置并绑定一门已发布课程，经内容检测与人工复核后即可生效。</p><button class="btn" data-modal-open="popupCreateModal">新建弹窗配置</button></div></div>
+      </div>
+
+      <!-- ============ 错误提示 ============ -->
+      <div class="state-view state-error">
+        <div class="notice-inline err" style="margin-bottom:14px;"><b>操作失败：</b>请按下列原因修正后重试；前端按统一错误码映射文案，不展示服务端原始错误（5.5）。</div>
+        <div class="admin-card">
+          <div class="ac-hd">错误情形</div>
+          <div class="ac-bd">
+            <div class="kv">
+              <div class="k">检测不通过</div><div class="v">文案命中敏感词（文本检测结果不通过），不可发布；须修改后重新提交检测。</div>
+              <div class="k">并发冲突</div><div class="v">已有其他弹窗配置生效，本次发布被拒绝；请先将旧配置下架后再发布，不产生多条生效。</div>
+              <div class="k">课程已下架</div><div class="v">绑定的课程已下架或已结束，弹窗已同步下架，不可再次发布。</div>
+              <div class="k">非法字段</div><div class="v">提交包含 page / 跳转链路 / 触发时机 / 频次 / 计奖字段，服务端拒绝（D-16）。</div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="ac-hd">配置校验示例</div>
+          <div class="ac-bd admin-form">
+            <div class="af-item invalid"><label>弹窗标题 <span class="req">*</span></label><input value=""><div class="err">标题不能为空，且须通过文本安全检测</div></div>
+            <div class="af-item invalid"><label>绑定课程 <span class="req">*</span></label><select><option>请选择已发布课程</option></select><div class="err">仅可绑定状态为「已发布」的课程</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 新建 / 编辑弹窗配置 -->
+<div class="modal-mask" id="popupCreateModal">
+  <div class="modal" style="width:560px;">
+    <div class="m-hd">新建弹窗配置 <span class="spacer"></span><span class="badge gray" style="margin-left:8px;">仅课程内容数据</span></div>
+    <div class="m-bd">
+      <div class="admin-form">
+        <div class="af-item"><label>绑定已发布课程 <span class="req">*</span></label><select><option>少儿英语启蒙 · 秋季精品班（已发布）</option><option>小学数学思维提升 · 周末班（已发布）</option></select><div class="hint">仅可绑定 status=2 课程；点击弹窗固定直达该课程详情，不可配置页面与跳转</div></div>
+        <div class="af-item"><label>弹窗横向标题图（cloud:// fileID） <span class="req">*</span></label><input value="cloud://edu-xxx/popup/title-banner.jpg"><div class="hint">仅 1 张横向标题图，弹窗等课程展示列表仅展示该图；须通过 security.imgSecCheck / mediaCheckAsync（Q-19）</div></div>
+        <div class="af-item"><label>弹窗标题 <span class="req">*</span></label><input value="少儿英语启蒙 · 秋季精品班"></div>
+        <div class="af-item"><label>广告文案与规则摘要 <span class="req">*</span></label><textarea>原价（报名价）¥1280.00（删除线）；团购价（团课价）¥980.00，2 人成团（含团长），48 小时有效；到期未成团原路退款。</textarea><div class="hint">字号颜色与正文一致、不折叠；不含助力/邀请奖励、个人二维码与站外链接</div></div>
+        <div class="af-item"><label>展示窗口（可选）</label><input value="2026-09-01 00:00 ~ 2026-10-15 23:59"><div class="hint">服务器时间判定，到期由定时任务置为已结束</div></div>
+      </div>
+      <div class="notice-inline">提交后进入内容安全检测与人工复核；检测通过 + 复核通过才可发布生效。后台不含触发时机、弹窗频次、目标页面与计奖配置。</div>
+    </div>
+    <div class="m-ft">
+      <button class="btn ghost sm" data-modal-close>取消</button>
+      <button class="btn ghost sm" data-toast="草稿已保存">保存草稿</button>
+      <button class="btn sm" data-modal-close data-toast="已提交审核，进入 OP-04 队列（targetType=popup）">提交审核</button>
+    </div>
+  </div>
+</div>
+
+<!-- 编辑弹窗配置 -->
+<div class="modal-mask" id="popupEditModal">
+  <div class="modal" style="width:560px;">
+    <div class="m-hd">编辑弹窗配置 · POPUP2026-0006</div>
+    <div class="m-bd">
+      <div class="admin-form">
+        <div class="af-item"><label>弹窗标题</label><input value="周末思维课，团课立减"></div>
+        <div class="af-item"><label>广告文案与规则摘要</label><textarea>原价（报名价）¥980.00（删除线）；团购价（团课价）¥760.00，2 人成团，48 小时有效，到期未成团原路退款。</textarea></div>
+      </div>
+      <div class="notice-inline warn">修改已生效配置须重新检测与人工复核；本配置为待审核状态，修改后需重新提交。</div>
+    </div>
+    <div class="m-ft"><button class="btn ghost sm" data-modal-close>取消</button><button class="btn sm" data-modal-close data-toast="已保存并重新提交检测">保存并重新检测</button></div>
+  </div>
+</div>
+
+<!-- 下架二次确认 -->
+<div class="modal-mask" id="popupOfflineModal">
+  <div class="modal">
+    <div class="m-hd">确认下架当前生效弹窗</div>
+    <div class="m-bd">下架后客户端将不再弹出该广告，且写 content_audit 与 op_logs。可再发布其他配置，同一时间仅一条生效。</div>
+    <div class="m-ft"><button class="btn ghost sm" data-modal-close>取消</button><button class="btn danger sm" data-modal-close data-toast="已下架，activeKey 清空，op_logs 已记录">确认下架</button></div>
+  </div>
+</div>
+
+<!-- 生效预览 -->
+<div class="modal-mask" id="popupPreviewModal">
+  <div class="modal">
+    <div class="m-hd">生效预览 · 客户端首页弹窗</div>
+    <div class="m-bd">
+      <div style="border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+        <div style="padding:12px;">
+          <div style="font-size:15px;font-weight:800;">少儿英语启蒙 · 秋季精品班</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:4px;"><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm">¥980.00</span></span> 团购价 · 2 人成团 · 48 小时有效</div>
+          <button class="btn block sm" style="margin-top:10px;" data-toast="预览：固定直达 P-02 课程详情，后台不可修改跳转">查看课程详情</button>
+        </div>
+      </div>
+      <div class="notice-inline" style="margin-top:10px;">预览仅展示已审核通过的生效内容。关闭（× / 暂不查看 / 遮罩 / Esc）不阻断主流程；仅首页 P-01 弹窗，其余客户端页面（含 P-05 支付/报名结果页）均不弹。</div>
+    </div>
+    <div class="m-ft"><button class="btn ghost sm" data-modal-close>关闭预览</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

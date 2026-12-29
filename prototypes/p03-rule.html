@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-03 规则全文与客服渠道 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p02-course-detail.html" data-name="P-02 课程详情">返回</span>规则全文<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：规则全文（D-12 完整披露 / 字号颜色与正文一致） ============ -->
+    <div class="state-view state-default">
+      <div class="hd"><h1>规则全文</h1><p>报名、团课与退款规则 · 课程全生命周期保持一致</p></div>
+
+      <div class="section-title">报名与团课规则 <span class="more">全文披露 · 不折叠</span></div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <h3>一、报名规则</h3>
+          <p>用户可在课程详情点击「立即报名」，按服务端返回的报名价快照提交订单并完成缴费。报名价、名额、报名时段与上课安排均由服务端返回，端侧不计算金额、不推算名额。</p>
+          <p>课程未发布、已下架或名额不足时，报名入口关闭；提交订单由服务端在同一事务内校验课程状态、名额与幂等键，事务失败整体回滚，不产生半成品订单。支付失败或超时的订单置已关闭（payStatus=3），可重新发起；线下缴费确认时限 48 小时，超时未确认自动关闭且不计入报名成功（4.1.1 步骤 3a/3b、Q-07、表 4-3）。</p>
+
+          <h3>二、团课价与成团人数</h3>
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>原价口径</span><span class="v">原价即课程报名价（¥1280.00，删除线展示）；团购价即团课价（Q-19）</span></div>
+          <div class="rule-row"><span>成团人数</span><span class="v">≥2 人（含团长，默认 2 人）</span></div>
+          <div class="rule-row"><span>有效时长</span><span class="v">48 小时（默认，由服务端返回）</span></div>
+          <p>团课价、成团人数与有效时长由机构在发布课程时配置并经服务端强校验；成团人数最少 2 人且包含团长。规则在课程全生命周期保持一致，文案变更须重新检测与复核，不静默改写进行中团课的规则快照。</p>
+
+          <h3>三、参与步骤</h3>
+          <ol>
+            <li>在课程详情查看团课规则，点击「发起团课」并按团课价完成支付，成为团长。</li>
+            <li>团长支付成功后，可将团课卡片转发给微信好友；好友点击卡片进入团详情。</li>
+            <li>好友在团详情查看规则、已成人数与剩余时间，选择参与并按团课价支付。</li>
+            <li>已成人数达到成团人数时由服务端判定成团、生成团课记录并开放团课内容；订阅消息用于提醒，不阻断流程。</li>
+          </ol>
+
+          <h3>四、超时未成团退款</h3>
+          <p>有效时长到期仍未成团时，由定时任务判定团失败，对团长与已支付团员订单逐笔原路退款（幂等），并写入退款记录；不生成团课记录，不进行后台补位或模拟成团。</p>
+          <p>退款按原支付渠道退回：<!-- Q-06 已冻结：不承诺具体天数，以支付渠道实际处理为准 -->退款到账时间以支付渠道实际处理为准。</p>
+
+          <h3>五、退款渠道与报名退款规则</h3>
+          <p>微信支付订单按原路退回微信支付账户；线下缴费订单的退款由机构按原收款渠道处理（<!-- Q-06 已冻结 -->线下缴费订单按原收款渠道处理，到账时间以支付渠道实际处理为准）。</p>
+          <p>报名后如需退款，可通过客服与帮助中心提交申请，处理结果以服务端状态为准。</p>
+
+          <h3>六、客服与投诉渠道</h3>
+          <p>咨询、售后与投诉请进入客服与帮助中心提交（P-13 客服会话组件为唯一入口），不写死电话与微信；服务时间每日 09:00–21:00，非服务时间可留言，留言在下一个服务时间内回复（Q-08）。订阅消息仅用于提醒，不阻断报名与团课流程；发送失败有限重试并写 notify_log 留痕，不重复下发（FR-M5-02、4.1.4、D-10）。</p>
+        </div>
+      </div>
+
+      <div class="notice"><b>说明：</b>上述规则文字字号与颜色与正文一致（14px、常规墨色），不折叠、不隐藏。退款到账时限（Q-06）、客服与服务时间（Q-08）与线下退款处理方式均已按阶段零决策冻结。</div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🎧</span>
+        <div style="flex:1;font-size:13px;">咨询、售后与投诉渠道</div>
+        <span class="tag line" data-href="p13-service.html" data-name="P-13 客服与帮助中心">进入客服中心 ›</span>
+      </div>
+
+      <div class="card">
+        <div class="row" data-href="p02-course-detail.html" data-name="P-02 课程详情">
+          <div class="grow" style="font-size:14px;font-weight:700;">返回课程详情</div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+
+      <div class="foot-note">规则与参数均由服务端返回，端侧不推算、不改写（D-12、FR-M1-02）。</div>
+    </div>
+
+    <!-- ============ 加载中：骨架屏 ============ -->
+    <div class="state-view state-loading">
+      <div class="hd"><h1>规则全文</h1><p>规则加载中…</p></div>
+      <div class="section-title">报名与团课规则 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line"></div><div class="sk line short"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div></div>
+    </div>
+
+    <!-- ============ 空状态：规则未配置 ============ -->
+    <div class="state-view state-empty">
+      <div class="hd"><h1>规则全文</h1><p>报名、团课与退款规则</p></div>
+      <div class="empty">
+        <div class="em-ico">📄</div>
+        <h4>规则未配置</h4>
+        <p>该课程尚未配置规则全文，或规则正在审核中。<br>可返回课程详情查看规则摘要，或联系客服咨询。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p13-service.html" data-name="P-13 客服与帮助中心">咨询客服</button>
+          <button class="btn" data-href="p02-course-detail.html" data-name="P-02 课程详情">返回课程详情</button>
+        </div>
+      </div>
+      <div class="notice"><b>说明：</b>规则未配置时不展示空白规则块，提供明确返回路径（5.5）。</div>
+    </div>
+
+    <!-- ============ 错误提示：接口失败（含返回路径） ============ -->
+    <div class="state-view state-error">
+      <div class="hd"><h1>规则全文</h1><p>报名、团课与退款规则</p></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>规则加载失败</h4>
+        <p>网络异常或接口暂时不可用，规则未能加载。<br>请检查网络后重试，或返回课程详情。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p02-course-detail.html" data-name="P-02 课程详情">返回课程详情</button>
+          <button class="btn" data-toast="已重新请求 course.rule">重新加载</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>前端按统一错误码映射为可理解文案，不展示服务端原始错误；错误详情已记录（5.5）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<view class="screen">
+  <view class="result"><view class="result-icon ok">✓</view><view class="result-title">{{offline ? '报名已提交，待机构确认收款' : '报名成功'}}</view><view class="result-sub">订单号 {{orderNo}}</view></view>
+  <view class="card card-pad"><view class="rule-full">线下缴费 48 小时内由机构确认收款后生效。</view></view>
+  <button class="btn plain" bindtap="onEnableReminder">开启开课 / 成团提醒</button>
+  <view wx:if="{{subscribed}}" class="notice ok">已开启提醒</view>
+  <view class="btn-row" style="margin:12px"><button class="btn plain" bindtap="goOrderList">查看我的订单</button><button class="btn" bindtap="goHome">返回首页</button></view>
+  <tab-bar active="" />
+</view>

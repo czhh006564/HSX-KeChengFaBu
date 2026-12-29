@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-06 报名与订单管理 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body" data-role="ops">
+<div class="admin">
+  <aside class="admin-side">
+    <div class="logo"><b>启航教育 · 管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+    <div class="menu">
+      <div class="mt">工作台</div>
+      <a data-href="op08-dashboard.html" data-name="OP-08 基础看板"><span class="ico">📊</span><span>基础看板</span></a>
+      <div class="mt">课程与内容</div>
+      <a data-href="op02-course-list.html" data-name="OP-02 课程列表"><span class="ico">📚</span><span>课程管理</span></a>
+      <a data-href="op04-content-review.html" data-name="OP-04 内容审核工作台"><span class="ico">✅</span><span>内容审核</span></a>
+      <a data-require-admin="true" data-href="op05-audit-log.html" data-name="OP-05 审核日志"><span class="ico">📜</span><span>审核日志</span></a>
+      <a data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理"><span class="ico">🪟</span><span>弹窗管理</span></a>
+      <div class="mt">交易与团课</div>
+      <a class="active" data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理"><span class="ico">🧾</span><span>报名与订单</span></a>
+      <a data-href="op07-group-manage.html" data-name="OP-07 团课管理"><span class="ico">👥</span><span>团课管理</span></a>
+    </div>
+    <div class="side-foot">运营账号：ops_zhang · 角色：运营</div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-top">
+      <span class="crumb">交易与团课 / <b>报名与订单</b></span>
+      <span class="spacer"></span>
+      <span class="who"><span class="avatar">张</span> 张运营 · 机构运营</span>
+    </div>
+    <div class="admin-body-inner">
+
+      <div class="admin-page-hd">
+        <div><h1>报名与订单管理</h1><p>线下收款确认幂等且与支付回调等效驱动团人数与成团判定；禁止后台补位（FR-M2-03、FR-M3-07、D-07）</p></div>
+        <div><button class="btn ghost" data-href="op07-group-manage.html" data-name="OP-07 团课管理">团课管理</button></div>
+      </div>
+
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="admin-toolbar">
+          <select><option>支付状态：全部</option><option>待支付</option><option>已支付</option><option>已退款</option><option>已关闭</option></select>
+          <select><option>缴费方式：全部</option><option>微信支付</option><option>线下缴费</option></select>
+          <input placeholder="订单号 / 课程名称" value="">
+          <button class="btn plain sm" data-toast="按支付状态 / 缴费方式查询 admin.orderList">查询</button>
+          <span class="spacer"></span>
+          <span style="font-size:12px;color:var(--ink-3);">状态与金额取服务端快照（分），端侧不推算</span>
+        </div>
+
+        <div class="admin-card">
+          <div class="ac-hd">订单列表 <span class="spacer"></span><span class="badge blue">仅经云函数查询（D-02）</span></div>
+          <table class="table">
+            <thead>
+              <tr><th>订单号</th><th>课程</th><th>用户脱敏标识</th><th>金额</th><th>缴费方式</th><th>支付状态</th><th>时间</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ENR202609120001</td>
+                <td>少儿英语启蒙 · 秋季精品班<div class="sub">直接报名</div></td>
+                <td>u_3f***a9</td>
+                <td>¥1280.00</td>
+                <td>微信支付</td>
+                <td><span class="badge green" data-pay-status>已支付</span></td>
+                <td>2026-09-12 10:24</td>
+                <td><div class="ops"><span class="link-op" data-toast="订单与 enrollments 报名记录由服务端保持一致（FR-M2-02）">查看记录</span></div></td>
+              </tr>
+              <tr data-confirm-row="group">
+                <td>GRP202609110008</td>
+                <td>小学数学思维提升 · 周末班<div class="sub">团订单 · 团长</div></td>
+                <td>u_7b***c2</td>
+                <td>¥980.00</td>
+                <td>线下缴费</td>
+                <td><span class="badge orange" data-pay-status>待支付</span></td>
+                <td>2026-09-11 15:40</td>
+                <td><div class="ops">
+                  <button class="btn sm" data-confirm-offline data-confirm-target="group_members 团员记录" data-toast="幂等确认线下收款：服务端置已支付并写团员记录，与支付回调等效驱动 currentSize 与成团判定；禁止后台补位">确认线下收款</button>
+                </div><div class="sub" data-confirm-note>待机构确认，未确认前不计入团人数</div></td>
+              </tr>
+              <tr data-confirm-row="enroll">
+                <td>ENR202609100015</td>
+                <td>小学数学思维提升 · 周末班<div class="sub">直接报名</div></td>
+                <td>u_1d***e4</td>
+                <td>¥1280.00</td>
+                <td>线下缴费</td>
+                <td><span class="badge orange" data-pay-status>待支付</span></td>
+                <td>2026-09-10 09:12</td>
+                <td><div class="ops">
+                  <button class="btn sm" data-confirm-offline data-confirm-target="enrollments 报名记录" data-toast="幂等确认线下收款：服务端置已支付并写 enrollments 报名记录，与支付回调等效；重复确认返回原状态">确认线下收款</button>
+                </div><div class="sub" data-confirm-note>待机构确认，未确认前不计入报名成功</div></td>
+              </tr>
+              <tr>
+                <td>GRP202609080021</td>
+                <td>少儿英语启蒙 · 秋季精品班<div class="sub">团订单 · 团员</div></td>
+                <td>u_9a***f1</td>
+                <td>¥980.00</td>
+                <td>微信支付</td>
+                <td><span class="badge green" data-pay-status>已支付</span></td>
+                <td>2026-09-08 16:30</td>
+                <td><div class="ops"><span class="link-op" data-href="op07-group-manage.html" data-name="OP-07 团课管理">查看团课</span></div></td>
+              </tr>
+              <tr>
+                <td>GRP202609030033</td>
+                <td>硬笔书法基础 · 一对一体验课<div class="sub">团订单 · 超时未成团</div></td>
+                <td>u_5c***b7</td>
+                <td>¥299.00</td>
+                <td>微信支付</td>
+                <td><span class="badge red" data-pay-status>已退款</span></td>
+                <td>2026-09-03 11:20</td>
+                <td><div class="ops"><span class="link-op" data-toast="原路退款仅服务端发起并幂等，见下方退款记录">退款记录</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 5 条 · 服务端游标分页（limit ≤100）</span>
+            <span class="pg" data-toast="已是第一页">上一页</span>
+            <span>1 / 1</span>
+            <span class="pg" data-toast="已是最后一页">下一页</span>
+          </div>
+        </div>
+
+        <div class="notice-inline warn"><b>权威边界：</b>「确认线下收款」由服务端幂等置已支付并写 enrollments 或团员记录，与支付回调等效驱动团人数与成团判定；确认时限 48 小时，超时未确认订单自动关闭，不计数、不产生退款（Q-07）。严禁后台补位凑人数、代客支付；不提供履约类操作入口（D-05、D-07、FR-M3-07）。</div>
+
+        <!-- 退款查询与差异清单 -->
+        <div class="admin-card">
+          <div class="ac-hd">退款查询 <span class="spacer"></span><span class="badge gray">refund_log · 仅服务端发起并幂等</span></div>
+          <table class="table">
+            <thead>
+              <tr><th>退款单号</th><th>关联订单</th><th>金额</th><th>退款原因</th><th>状态</th><th>时间</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RF202609060003</td><td>GRP202609030033</td><td>¥299.00</td>
+                <td>团有效时长到期未成团，逐笔原路退款</td>
+                <td><span class="badge green">退款成功</span></td><td>2026-09-06 09:05</td>
+              </tr>
+              <tr>
+                <td>RF202609060002</td><td>GRP202609030031</td><td>¥980.00</td>
+                <td>团有效时长到期未成团，逐笔原路退款</td>
+                <td><span class="badge green">退款成功</span></td><td>2026-09-06 09:05</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ac-bd" style="padding-top:10px;font-size:12px;color:var(--ink-3);">退款由服务端定时任务或服务端接口发起，以 refundNo 与 idempotencyKey 幂等去重，重复回调不重复退款（FR-M3-05、FR-M7-02）。</div>
+        </div>
+
+        <div class="admin-card">
+          <div class="ac-hd">日切对账差异清单 <span class="spacer"></span><span class="badge red" data-diff-count>2 条待处理</span></div>
+          <table class="table">
+            <thead>
+              <tr><th>对账日期</th><th>差异类型</th><th>订单号</th><th>金额（分）</th><th>状态</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026-09-12</td><td>支付回调金额与订单快照不一致</td><td>ENR202609120009</td><td>128000</td>
+                <td><span class="badge orange">待核查</span></td><td>日切 order.reconcile 输出，仅追溯核查，不手工改单</td>
+              </tr>
+              <tr>
+                <td>2026-09-12</td><td>退款状态与渠道回执不一致</td><td>GRP202609030033</td><td>29900</td>
+                <td><span class="badge orange">待处理</span></td><td>待服务端按 refundNo 幂等复核，不重复发起退款</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ac-bd" style="padding-top:10px;font-size:12px;color:var(--ink-3);">差异清单由日切任务生成并留痕，可按订单号与退款单号追溯（FR-M7-03、8.4）。<!-- Q-09/Q-11 已冻结：差异清单仅追溯核查与服务端幂等复核，不提供导出入口 --></div>
+        </div>
+        <!-- Q-07 已冻结：线下缴费确认时限 48 小时，超时未确认订单自动关闭，不计数、不产生退款 -->
+      </div>
+
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <div class="admin-toolbar">
+          <select><option>支付状态：全部</option></select>
+          <select><option>缴费方式：全部</option></select>
+          <button class="btn plain sm" disabled>查询</button>
+        </div>
+        <div class="admin-card"><div class="ac-bd">
+          <div class="sk line" style="height:34px;width:100%;"></div>
+          <div class="sk line" style="height:42px;width:100%;"></div>
+          <div class="sk line" style="height:42px;width:100%;"></div>
+          <div class="sk line mid" style="height:42px;"></div>
+        </div></div>
+        <div class="admin-card"><div class="ac-bd"><div class="sk line" style="height:20px;width:30%;"></div><div class="sk line mid"></div></div></div>
+      </div>
+
+      <!-- ============ 空状态 ============ -->
+      <div class="state-view state-empty">
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">🧾</div>
+          <h4>暂无符合条件的订单</h4>
+          <p>当前机构尚无报名与团课订单，或筛选条件下没有匹配结果。<br>可重置支付状态与缴费方式筛选后重新查询。</p>
+          <button class="btn" data-toast="已重置支付状态与缴费方式筛选">重置筛选</button>
+        </div></div>
+        <div class="notice-inline">退款记录与日切对账差异清单同样以服务端返回为准；无差异时差异清单为空态展示。</div>
+      </div>
+
+      <!-- ============ 错误提示：重复确认幂等返回原状态 / 差异清单待处理 ============ -->
+      <div class="state-view state-error">
+        <div class="notice-inline err" style="margin-bottom:14px;"><b>重复确认（幂等返回原状态）：</b>同一 orderNo 与 idempotencyKey 重复调用 admin.confirmOffline 时，服务端直接返回原状态「已支付」，不重复写 enrollments 或团员记录、不重复增加团人数、不重复触发成团判定（4.3、AC-F07）。</div>
+        <div class="admin-card">
+          <div class="ac-hd">异常与待处理提示 <span class="spacer"></span><span class="badge red">需核查</span></div>
+          <div class="ac-bd">
+            <div class="kv">
+              <div class="k">重复确认</div><div class="v">GRP202609110008 · 返回原状态「已支付」，currentSize 不重复累加</div>
+              <div class="k">差异清单</div><div class="v"><span class="badge orange">2 条待处理</span> 支付回调金额不一致 1 条、退款状态与渠道回执不一致 1 条（日切 order.reconcile）</div>
+              <div class="k">处理边界</div><div class="v">仅追溯核查与服务端幂等复核；严禁后台补位凑人数、代客支付及履约类操作（D-07、3.3）</div>
+            </div>
+            <div class="btn-row" style="margin-top:16px;max-width:420px;">
+              <button class="btn ghost" data-toast="已重新查询 admin.orderList 与 order.reconcile 差异清单">重新加载</button>
+              <button class="btn" data-toast="已定位日切对账差异清单，待服务端按幂等键复核">查看差异清单</button>
+            </div>
+          </div>
+        </div>
+        <div class="notice-inline warn">前端按统一错误码映射文案，不展示服务端原始错误；金额、人数、时间、状态一律取服务端返回值（5.5、D-01）。</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  // 演示：确认线下收款成功后页内状态更新（真实状态由服务端幂等确认后返回）
+  document.querySelectorAll('[data-confirm-offline]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var tr = btn.closest('tr');
+      if (!tr) return;
+      var bd = tr.querySelector('[data-pay-status]');
+      if (bd) { bd.className = 'badge green'; bd.textContent = '已支付'; }
+      btn.className = 'btn sm disabled';
+      btn.disabled = true;
+      btn.textContent = '已确认（幂等）';
+      var note = tr.querySelector('[data-confirm-note]');
+      if (note) note.textContent = '服务端已幂等置已支付并写 ' + (btn.getAttribute('data-confirm-target') || '记录') + '；与支付回调等效驱动团人数与成团判定';
+    });
+  });
+})();
+</script>
+</body>
+</html>

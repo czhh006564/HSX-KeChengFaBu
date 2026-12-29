@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-12 账号注销 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p11-privacy.html" data-name="P-11 隐私设置与指引">返回</span>账号注销<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：不可逆告知 + 删除范围 + 二次确认 ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">账号注销<small>操作不可逆 · 提交前请确认</small></div>
+
+      <div class="notice err"><b>不可逆告知：</b>注销提交后账号无法恢复，本人资料与相关授权记录将按下方范围删除或脱敏，请谨慎操作。</div>
+      <div class="notice warn"><b>处理时限：</b>任务提交后将在 7 个自然日内完成（Q-15），进度与结果可查询；注销后不再下发订阅消息。</div>
+
+      <div class="section-title">提交前请确认</div>
+      <div class="card">
+        <div class="row" data-href="p06-order-list.html" data-name="P-06 我的订单">
+          <span style="font-size:18px;">📋</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">未完结订单</div><div class="meta">待支付、待线上确认或退款中的订单须先处理</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-href="p09-group-records.html" data-name="P-09 我的团课与团课记录">
+          <span style="font-size:18px;">📚</span>
+          <div class="grow"><div style="font-size:14px;font-weight:700;">进行中的团</div><div class="meta">待成团或已成团开课的团须先查看并处理</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+      <div class="notice err"><b>阻断规则：</b>存在未完结订单或进行中团时不可注销，须先处理上述业务；资金相关记录不静默丢弃，按对账与合规要求脱敏留存（4.1.5、6.5）。</div>
+
+      <div class="section-title">删除与脱敏范围（按 6.5）</div>
+      <div class="card card-pad">
+        <div class="rule-box">
+          <div class="rule-row"><span>users</span><span class="v">本人账号与资料记录删除</span></div>
+          <div class="rule-row"><span>orders / enrollments</span><span class="v">个人标识删除或脱敏；资金相关记录脱敏留存而非硬删</span></div>
+          <div class="rule-row"><span>group_members / pg_groups</span><span class="v">个人标识脱敏；团课记录中其余成员展示为脱敏昵称</span></div>
+          <div class="rule-row"><span>subscriptions</span><span class="v">本人订阅授权记录删除</span></div>
+          <div class="rule-row"><span>notify_log</span><span class="v">个人信息按同等规则脱敏，不硬删对账留痕</span></div>
+          <div class="rule-row"><span>privacy_consent</span><span class="v">本人隐私授权记录删除</span></div>
+          <div class="rule-row"><span>云存储头像</span><span class="v">删除对应 fileID 文件</span></div>
+          <div class="rule-row"><span>op_logs</span><span class="v">个人信息脱敏处理（账号掩码、openid 不落明文），留存 180 天（Q-09）</span></div>
+        </div>
+        <div class="notice ok" style="margin:12px 0 0;"><b>注销后：</b>不再下发订阅消息；删除任务须可查询进度与结果（FR-M4-03、6.5）。</div>
+      </div>
+
+      <button class="btn danger block" data-modal-open="deleteConfirmModal" style="margin:14px 12px 8px;">申请注销账号</button>
+      <div style="text-align:center;padding:0 12px 18px;">
+        <span class="tag line" data-href="p11-privacy.html" data-name="P-11 隐私设置与指引">返回隐私设置</span>
+        <span class="tag line" style="margin-left:8px;" data-href="p10-user.html" data-name="P-10 我的">返回我的</span>
+      </div>
+      <div class="foot-note">注销须二次确认，不允许一键静默注销（4.1.5）。</div>
+    </div>
+
+    <!-- ============ 加载中：注销任务处理中 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">账号注销<small>注销任务处理中</small></div>
+      <div class="card card-pad">
+        <div class="result-icon wait">⏳</div>
+        <div style="text-align:center;font-size:15px;font-weight:800;">注销任务已提交，正在处理</div>
+        <div class="progress" style="margin-top:12px;"><i style="width:45%;"></i></div>
+        <div class="rule-box" style="margin-top:12px;">
+          <div class="rule-row"><span>任务编号</span><span class="v"><!-- Q-05/Q-15 已冻结：删除任务 7 个自然日内完成，进度与结果可查询 -->DEL20260912••••</span></div>
+          <div class="rule-row"><span>当前进度</span><span class="v">正在清理本人标识与授权记录（45%）</span></div>
+          <div class="rule-row"><span>结果查询</span><span class="v">约定时限内可查询任务进度与结果</span></div>
+        </div>
+      </div>
+      <div class="notice ok"><b>说明：</b>资金相关记录脱敏留存而非硬删；注销后不再下发订阅消息，订阅授权记录同步删除（6.5）。</div>
+      <div style="padding:0 12px 18px;"><button class="btn block" data-toast="已刷新注销任务进度与结果">查询进度</button></div>
+    </div>
+
+    <!-- ============ 空状态：无可注销内容 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">账号注销<small>无可注销内容</small></div>
+      <div class="empty">
+        <div class="em-ico">🗑️</div>
+        <h4>当前没有需删除的本人资料</h4>
+        <p>该账号未填写头像昵称，也没有报名、团课<br>与订阅授权记录，可直接提交注销申请。</p>
+        <button class="btn danger" data-modal-open="deleteConfirmModal">提交注销申请</button>
+      </div>
+      <div class="notice"><b>说明：</b>无内容不等于跳过二次确认；提交后仍由服务端校验身份与未完结业务（4.1.5）。</div>
+    </div>
+
+    <!-- ============ 错误提示：未完结业务阻断 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">账号注销<small>注销已被阻断</small></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>存在未完结业务，暂不可注销</h4>
+        <p>检测到未完结订单或进行中团，请先处理后再申请。<br>资金相关记录不会被静默丢弃。</p>
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p06-order-list.html" data-name="P-06 我的订单">处理未完结订单</button>
+          <button class="btn" data-href="p09-group-records.html" data-name="P-09 我的团课与团课记录">查看进行中的团</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>阻断由服务端校验身份与进行中订单/团后返回，前端按统一错误码映射为可理解文案，不展示原始错误（4.1.5、5.5）。</div>
+      <div style="text-align:center;padding:0 12px 18px;"><span class="tag line" data-href="p10-user.html" data-name="P-10 我的">返回我的</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 二次确认弹窗：公共 JS 已支持 data-modal-open / data-modal-close -->
+<div class="modal-mask" id="deleteConfirmModal">
+  <div class="modal">
+    <div class="m-hd">二次确认 · 注销账号</div>
+    <div class="m-bd">
+      <p><b>您确认要注销当前账号吗？此操作不可逆。</b></p>
+      <p style="margin-top:8px;">提交后服务端将校验身份与未完结订单、进行中团；如存在未完结业务将阻断注销并引导处理，不静默丢弃资金相关记录。</p>
+      <p style="margin-top:8px;">本人资料与授权记录按 6.5 范围删除或脱敏，资金相关记录脱敏留存而非硬删；注销后不再下发订阅消息。</p>
+    </div>
+    <div class="m-ft">
+      <button class="btn ghost" data-modal-close>取消</button>
+      <button class="btn danger" data-href="p01-index.html" data-name="P-01 首页（注销成功，已退出登录）">确认注销</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

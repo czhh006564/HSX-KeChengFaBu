@@ -1,0 +1,15 @@
+{
+  "envId": "panicky-ptarmigan-d7dr290e0c7ee8",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    { "name": "fn_user", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 20, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_course", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 20, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_order", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 60, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_group", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 20, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_notify", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 20, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_content", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 30, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_admin", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 20, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_timer", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 60, "memorySize": 1024, "installDependency": true },
+    { "name": "fn_code", "runtime": "Nodejs24.11", "handler": "index.main", "timeout": 20, "memorySize": 1024, "installDependency": true }
+  ]
+}

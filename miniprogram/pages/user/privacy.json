@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "隐私设置与指引",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index"
+  }
+}

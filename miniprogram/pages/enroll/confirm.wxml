@@ -1,0 +1,16 @@
+<view class="screen">
+  <block wx:if="{{state === 'default' && course}}">
+    <view class="section-title">报名确认</view>
+    <view class="card card-pad">
+      <view class="detail-title">{{course.title}}</view>
+      <view class="rule-row"><text>缴费方式</text><text class="v">{{payType === 'offline' ? '线下缴费（机构确认收款后生效）' : '微信支付'}}</text></view>
+      <view class="rule-row"><text>{{action === 'group' ? '团购价' : '报名价'}}</text><text class="v">¥{{action === 'group' ? course.groupPriceText : course.enrollPriceText}}</text></view>
+      <view class="rule-row"><text>剩余名额</text><text class="v">{{course.snapshot.remaining}}</text></view>
+    </view>
+    <view class="card card-pad"><view class="rule-full">{{course.rule}}</view><text class="tag line" bindtap="goRule">查看规则全文 ›</text></view>
+    <view class="buy-bar"><button class="btn ghost" bindtap="goRule">规则</button><button class="btn" bindtap="onSubmit">确认并提交</button></view>
+  </block>
+  <block wx:elif="{{state === 'loading'}}"><view class="empty"><view class="em-title">正在加载…</view></view></block>
+  <block wx:else><view class="empty"><view class="em-title">当前无法提交报名</view></view><view class="notice err" bindtap="load">点击重试</view></block>
+  <tab-bar active="" />
+</view>

@@ -1,0 +1,4 @@
+.rule-full { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+.rule-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-2); padding: 3px 0; }
+.rule-row .v { color: var(--ink); font-weight: 700; }
+.rule-text { margin-top: 8px; font-size: 14px; color: var(--ink-2); white-space: pre-wrap; }

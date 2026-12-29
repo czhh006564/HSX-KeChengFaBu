@@ -1,0 +1,9 @@
+<view class="screen">
+  <block wx:if="{{state === 'default'}}"><view class="hd"><view class="hd-title">{{registered ? profile.nickname : '访客'}}</view><view class="hd-sub">{{registered ? profile.phoneMasked : '资料填写可跳过'}}</view></view>
+  <view wx:if="{{editing}}" class="card card-pad"><input class="reg-input" type="nickname" value="{{nickname}}" bindinput="onNickname" /><button class="btn sm" bindtap="onSave">保存资料</button></view>
+  <view class="card card-pad" wx:if="{{registered}}" bindtap="onEdit" data-edit="1"><view class="row-line">编辑资料 ›</view></view>
+  <view class="card"><view class="row-line" bindtap="goOrderList">我的订单 ›</view><view class="row-line" bindtap="goGroupRecords">我的团课与团课记录 ›</view><view class="row-line" bindtap="goPrivacy">隐私设置与指引 ›</view><view class="row-line" bindtap="goService">客服与帮助中心 ›</view><view class="row-line" bindtap="goDelete">账号注销 ›</view></view></block>
+  <block wx:elif="{{state === 'loading'}}"><view class="empty"><view class="em-title">正在加载资料…</view></view></block>
+  <block wx:else><view class="empty"><view class="em-title">资料加载失败</view></view><view class="notice err" bindtap="load">点击重试</view></block>
+  <tab-bar active="me" />
+</view>

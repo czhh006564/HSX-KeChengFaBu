@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-14 小程序码承载页 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar">小程序码<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：短码展示与解析结果 ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">小程序码承载页<small>短码仅用于业务对象定位</small></div>
+
+      <div class="card card-pad">
+        <div style="font-size:13px;color:var(--ink-2);">场景短码 scene</div>
+        <!-- Q-05 已冻结：示例短码仅用于原型演示，实际 scene 由 scene.create 生成 16 位随机字母数字、不可枚举且仅用于业务对象定位 -->
+        <div style="font-size:24px;font-weight:800;letter-spacing:2px;margin-top:4px;">7Fk2pQ9x</div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>字符规则</span><span class="v">≤32 可见字符 · 不含中文 · 服务端不可枚举</span></div>
+          <div class="rule-row"><span>用途</span><span class="v">定位课程或团实例，不含计奖归因</span></div>
+          <div class="rule-row"><span>归属与有效期</span><span class="v">由服务端校验可见范围与 expireAt</span></div>
+        </div>
+      </div>
+
+      <div class="notice"><b>短码口径：</b>scene 由服务端生成并映射业务对象，仅用于定位课程或团实例；扫码或浏览不产生任何计数、身份归属或计奖参数（D-13、D-09）。</div>
+
+      <div class="section-title">解析结果（演示入口）</div>
+      <div class="card card-pad">
+        <div class="btn-row">
+          <button class="btn" data-href="p02-course-detail.html" data-name="P-02 课程详情（bizType=course）">课程详情</button>
+          <button class="btn ghost" data-href="p08-group-detail.html" data-name="P-08 团详情（bizType=group）">团详情</button>
+        </div>
+        <div style="margin-top:10px;" class="clickable" data-toast="演示：服务端 scene.resolve 返回 bizType，端侧按 bizType 跳转对应已发布页面；短码不含发起人计奖参数">
+          <span class="tag line">按 bizType 跳转说明 ›</span>
+        </div>
+      </div>
+      <div class="section-title">小程序码生成（运营侧能力） <span class="more">code.get · FR-M7-01</span></div>
+      <div class="card">
+        <div class="row" data-toast="code.get：以 getWXContext().OPENID 校验 scene 归属，page 为已发布页面；wxacode.getUnlimited 返回图片 buffer 上传云存储后以 fileID 复用，不重复生成（7.2 注释、7.3）">
+          <div class="grow"><div style="font-size:14px;font-weight:700;">生成小程序码</div><div class="meta">scene 由服务端生成，端侧禁止拼装明文「用户 ID + 团 ID」</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+      <div class="notice">短码归属、状态与可见范围由服务端校验；scene 仅用于定位课程或团实例，不含计奖归因（D-13、D-09、7.2）。</div>
+
+      <div class="notice"><b>页面约束：</b>page 为已发布页面；不含扫码计数、浏览计数或含发起人计奖参数的小程序码，不实现额外分享入口（D-13、FR-M7-01）。</div>
+      <div style="padding:0 12px 18px;"><button class="btn plain block" data-href="p01-index.html" data-name="P-01 首页">返回首页</button></div>
+    </div>
+
+    <!-- ============ 加载中：短码解析中 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">小程序码承载页<small>正在解析短码…</small></div>
+      <div class="skeleton-card"><div class="sk line mid"></div><div class="sk line short"></div><div class="sk line"></div></div>
+      <div class="section-title">解析结果 <span class="more">解析中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+      <div class="notice"><b>解析中：</b>scene.resolve 以短码定位业务对象，校验归属与可见范围；短码不含计奖归因（D-13、7.2）。</div>
+    </div>
+
+    <!-- ============ 空状态：短码无效 / 对象已下架 / 过期 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">小程序码承载页<small>短码不可用</small></div>
+      <div class="empty">
+        <div class="em-ico">📛</div>
+        <h4>该短码已不可用</h4>
+        <p>可能原因：scene 无效、对应课程或团已下架，<br>或短码已过期。请返回首页查看最新课程。</p>
+        <button class="btn" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+      </div>
+      <div class="notice"><b>说明：</b>短码归属、状态与可见范围由服务端校验；无效、下架或过期的短码只提示并返回首页，不跳转业务对象页（FR-M7-01、7.2）。</div>
+    </div>
+
+    <!-- ============ 错误提示：短码解析失败 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">小程序码承载页<small>解析失败</small></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>短码解析失败</h4>
+        <p>网络异常或解析服务暂时不可用。<br>请稍后重试，或返回首页浏览课程。</p>
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+          <button class="btn" data-toast="已重新请求 scene.resolve">重新解析</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>前端按统一错误码映射为可理解文案，不展示服务端原始错误；解析失败不产生任何计数或计奖参数（5.5、D-09）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

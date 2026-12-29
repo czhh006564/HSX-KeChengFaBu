@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "triggers": [],
+  "timeout": 60,
+  "_comment": "云函数 V2 不支持定时触发器；timer.scanExpire / timer.scanActivity / timer.reconcile 改由外部每 5 分钟调用 fn_timer，actions.js 内 acquireTask 保证 5 分钟窗口幂等"
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "账号注销",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index"
+  }
+}

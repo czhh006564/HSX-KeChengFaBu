@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP 基础看板 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+  <div class="logo">启航教育 · 管理端</div>
+  <div class="mt">工作台</div>
+  <nav class="menu"><a href="/dashboard" class="active">基础看板</a></nav>
+  <div class="mt">课程与内容</div>
+  <nav class="menu">
+    <a href="/course/list">课程列表</a>
+    <a href="/course/edit">课程编辑</a>
+    <a href="/content/review">内容审核</a>
+    <a href="/content/audit-log" data-require-admin="true">审核日志</a>
+    <a href="/popup/manage">弹窗管理</a>
+  </nav>
+  <div class="mt">交易与团课</div>
+  <nav class="menu">
+    <a href="/order/manage">报名与订单</a>
+    <a href="/group/manage">团课管理</a>
+  </nav>
+  <div class="side-foot">云开发静态网站托管 · V2.0</div>
+</aside>
+    <div class="admin-main">
+      <div class="admin-top"><div class="crumb">工作台 / 基础看板</div><div class="spacer"></div><div class="who" id="who">—</div></div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd"><div><h1>基础看板</h1></div></div>
+        <div class="state-view state-default"><button class="btn sm" id="refreshBtn">手动刷新</button>
+        <div class="stat-grid" id="stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0"></div>
+        <div class="admin-card"><div class="ac-hd">运营最小可视</div><div class="ac-bd"><div class="kv" id="mini"></div></div></div></div>
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在加载…</div></div></div>
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><div class="em-title">暂无数据</div><p>可调整筛选条件或新建记录</p></div></div></div></div>
+        <div class="state-view state-error"><div class="notice-inline err">加载或操作失败，请稍后重试。</div><div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/page.js"></script>
+  <script>
+    (function () { 'use strict';
+      MPSPage.init({});
+      async function load(){
+        MPS.setState('loading');
+        var d=await MPSPage.call('fn_admin','admin.dashboard',{}); if(!d) return;
+        var cards=[['累计报名数',d.enrollCount],['团课订单',d.groupOrders],['成团率',(d.formRate*100).toFixed(1)+'%'],['退款笔数',d.refunds],
+          ['团课发起数',d.groupStarted],['已成团',d.formedGroups],['直接报名订单',d.enrollOrders],['刷新时间',d.refreshedAt]];
+        document.getElementById('stats').innerHTML=cards.map(function(c){
+          return '<div class="admin-card"><div class="ac-bd"><div style="font-size:12px;color:var(--ink-3)">'+c[0]+'</div><div style="font-size:26px;font-weight:800">'+c[1]+'</div></div></div>';}).join('');
+        document.getElementById('mini').innerHTML='<div class="k">限流命中</div><div class="v">'+d.rateLimitHits+'</div>'+
+          '<div class="k">任务异常</div><div class="v">'+d.taskErrors+'</div>'+
+          '<div class="k">弹窗展示/关闭/点击</div><div class="v">'+d.popup.total+'</div>';
+        MPS.setState('default');
+      }
+      document.getElementById('refreshBtn').addEventListener('click',function(){MPS.toast('已刷新看板数据');load();});
+      MPSPage.bindRetry('btnRetry',load); load();
+    })();
+  </script>
+</body>
+</html>

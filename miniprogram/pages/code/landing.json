@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "小程序码承载页",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index"
+  }
+}

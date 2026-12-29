@@ -1,0 +1,6 @@
+<view class="screen">
+  <block wx:if="{{state === 'default'}}"><view class="section-title">《小程序用户隐私保护指引》{{privacy.guideVersion}}</view><view class="card card-pad"><view class="rule-full">手机号仅用于交易前身份核验与订单联系，信封加密存储、不落日志；昵称与头像用于资料与团成员脱敏展示；订阅消息用于报名成功、开团、参团、成团开课、未成团退款通知。</view></view><view class="card card-pad"><view class="rule-row"><text>当前授权状态</text><text class="v">{{privacy.authorized ? '已授权' : '未授权'}}</text></view></view><button class="btn" style="margin:12px" bindtap="onAuthorize">更新授权状态</button><view class="notice">注销账号请前往账号注销页；资金相关记录按合规要求脱敏留存。</view></block>
+  <block wx:elif="{{state === 'loading'}}"><view class="empty"><view class="em-title">正在读取授权状态…</view></view></block>
+  <block wx:else><view class="empty"><view class="em-title">授权状态加载失败</view></view><view class="notice err" bindtap="load">点击重试</view></block>
+  <tab-bar active="" />
+</view>

@@ -1,0 +1,28 @@
+<view class="screen has-floating-bar">
+  <block wx:if="{{state === 'default' && group}}">
+    <view class="title-banner">
+      <image wx:if="{{group.titleImage}}" class="title-banner-img" src="{{group.titleImage}}" mode="aspectFill" />
+      <block wx:else>{{group.title}}<text class="tb-tag">横向标题图</text></block>
+    </view>
+    <view class="card card-pad">
+      <view class="hd-line">团课进度<text class="tag green">{{group.snapshot.status === 0 ? '待成团' : group.snapshot.status === 1 ? '已成团开课' : '失败退款'}}</text></view>
+      <view class="price-pair"><text class="price-old">¥{{group.snapshot.enrollPrice / 100}}</text><text class="price">¥{{group.snapshot.groupPrice / 100}}</text></view>
+      <view class="progress"><view class="progress-num">{{group.snapshot.currentSize}} / {{group.snapshot.groupSize}} 人</view></view>
+      <view class="member-list"><text class="member-chip" wx:for="{{group.members}}" wx:key="index">{{item}}</text><text wx:if="{{group.memberExtraText}}" class="tag gray">{{group.memberExtraText}}</text></view>
+      <view class="rule-row"><text>剩余时间</text><text class="v">{{group.snapshot.remainingSeconds}} 秒</text></view>
+    </view>
+    <view class="section-title">团课规则摘要</view>
+    <view class="card card-pad"><view class="rule-full">团购价 ¥{{group.snapshot.groupPrice / 100}} · {{group.snapshot.groupSize}} 人成团（含团长）· {{group.snapshot.durationHours}} 小时有效 · 到期未成团原路退款。团长与团员各自按团课价支付。</view><text class="tag line" bindtap="goRule">查看规则全文与客服渠道 ›</text></view>
+    <view class="section-title">课程内容 / 上课安排</view>
+    <view class="card card-pad" bindtap="goContent"><view class="rule-full">{{group.introduction}}<view class="rule-title">上课安排</view>{{group.schedule}}</view></view>
+    <view class="section-title">缴费方式</view>
+    <view class="card card-pad"><view class="choice active">微信支付</view><view wx:if="{{group.snapshot.offlinePayEnabled}}" class="choice">线下缴费（48 小时内机构确认）</view></view>
+    <view wx:if="{{!group.snapshot.joinEnabled}}" class="notice warn">{{group.snapshot.disableReason}}</view>
+  </block>
+  <block wx:elif="{{state === 'loading'}}"><view class="empty"><view class="em-title">正在加载团详情…</view></view></block>
+  <block wx:elif="{{state === 'empty'}}"><view class="empty"><view class="em-ico">📛</view><view class="em-title">该团已不可用</view></view></block>
+  <block wx:else><view class="empty"><view class="em-title">团详情加载失败</view></view><view class="notice err" bindtap="load">点击重试</view></block>
+  <view wx:if="{{state === 'default' && group}}" class="floating-bar"><button class="btn" disabled="{{!group.snapshot.joinEnabled}}" bindtap="onJoin">参与团课</button><button class="btn ghost" open-type="share">转发</button></view>
+  <quick-register visible="{{regVisible}}" error-text="{{regError}}" bind:regsubmit="onRegSubmit" bind:regdeny="onRegDeny" bind:regerror="onRegError" />
+  <tab-bar active="" modalOpen="{{modalOpen}}" />
+</view>

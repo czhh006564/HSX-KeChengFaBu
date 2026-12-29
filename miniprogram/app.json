@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/course/detail",
+    "pages/rule/disclosure",
+    "pages/enroll/confirm",
+    "pages/order/result",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/group/detail",
+    "pages/group/records",
+    "pages/group/list",
+    "pages/user/index",
+    "pages/user/privacy",
+    "pages/user/delete",
+    "pages/service/index",
+    "pages/code/landing"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ef5324",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "启航教育培训",
+    "backgroundColor": "#fffaf5",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

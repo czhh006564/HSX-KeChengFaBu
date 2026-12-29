@@ -1,0 +1,17 @@
+<view wx:if="{{visible && safeConfig}}" class="modal-mask entry-mask" catchtap="onClose">
+  <view class="entry-pop" catchtap="noop">
+    <image wx:if="{{safeConfig.titleImage}}" class="ep-cover" src="{{safeConfig.titleImage}}" mode="aspectFill" />
+    <view wx:else class="ep-cover ep-cover-ph">课程广告封面</view>
+    <text class="ep-close" bindtap="onClose">×</text>
+    <view class="ep-bd">
+      <view class="ep-title">{{safeConfig.title}}</view>
+      <view class="ep-meta">{{safeConfig.meta}}</view>
+      <view class="ep-rule">{{safeConfig.rule}}</view>
+      <view class="ep-price">¥{{safeConfig.priceInt}}{{safeConfig.priceDec}}</view>
+      <view class="ep-sub">团购价 ¥{{safeConfig.groupPrice}}</view>
+      <button class="btn block" bindtap="onOpenCourse">查看课程详情</button>
+      <view class="ep-dismiss" bindtap="onClose">暂不查看</view>
+      <view class="ep-note">{{safeConfig.note}}</view>
+    </view>
+  </view>
+</view>

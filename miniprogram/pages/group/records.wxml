@@ -1,0 +1,9 @@
+<view class="screen">
+  <view class="filter-tabs"><text class="ft {{tab === 'my' ? 'active' : ''}}" data-tab="my" bindtap="switchTab">我的团课</text><text class="ft {{tab === 'records' ? 'active' : ''}}" data-tab="records" bindtap="switchTab">团课记录</text></view>
+  <block wx:if="{{state === 'default'}}"><view class="card card-pad" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" data-route="{{item.contentRoute}}" bindtap="goDetail"><view class="hd-line">{{tab === 'records' ? item.recordNo : '团 ' + item._id}}<text class="tag {{item.status === 1 ? 'green' : 'gray'}}">{{item.status === 1 ? '已成团开课' : item.status === 2 ? '失败退款' : '待成团'}}</text></view><view class="rule-row"><text>人数</text><text class="v">{{item.currentSize}} / {{item.groupSize}}</text></view></view><view wx:if="{{hasMore}}" class="notice" bindtap="loadMore">加载更多</view></block>
+  <block wx:elif="{{state === 'loading'}}"><view class="empty"><view class="em-title">正在加载…</view></view></block>
+  <block wx:elif="{{state === 'empty'}}"><view class="empty"><view class="em-ico">📚</view><view class="em-title">暂无团课记录</view></view></block>
+  <block wx:else><view class="empty"><view class="em-title">加载失败</view></view><view class="notice err" bindtap="load">点击重试</view></block>
+  <button class="btn plain" style="margin:12px" bindtap="goGroupList">查看已开团列表</button>
+  <tab-bar active="" />
+</view>

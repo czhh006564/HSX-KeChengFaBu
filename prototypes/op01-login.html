@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-01 登录 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body">
+<div class="login-wrap">
+  <div class="login-box">
+
+    <!-- ============ 默认状态：账号密码表单 ============ -->
+    <div class="state-view state-default">
+      <div class="brand"><div class="lg">启</div><div><b>启航教育 · 机构管理端</b><span>云开发静态网站托管 · V2.0</span></div></div>
+      <h1 style="font-size:19px;font-weight:800;">运营登录</h1>
+      <p style="font-size:12px;color:var(--ink-3);margin:4px 0 16px;">FR-M6-01 · 运营账号 token 与角色由 fn_admin 校验</p>
+      <form onsubmit="return false;">
+        <div class="field"><label>运营账号 <span class="req">*</span></label><input placeholder="请输入机构运营账号" value="ops_zhang"><div class="hint">不信任客户端身份参数，凭据传输加密</div></div>
+        <div class="field"><label>登录密码 <span class="req">*</span></label><input type="password" placeholder="请输入登录密码" value="••••••••"><div class="hint">账号或密码错误均返回统一提示，不泄露账号枚举</div></div>
+        <div class="err-box" id="loginErr">账号或密码不正确</div>
+        <button class="btn block" data-href="op08-dashboard.html" data-name="OP-08 基础看板">登录</button>
+      </form>
+      <div class="notice-inline" style="margin-top:16px;">
+        <b>鉴权边界：</b>云开发 Web SDK 匿名登录仅获得云函数调用资格，不代表运营权限；运营 token 与角色均由 fn_admin 校验，登录失败写 op_logs。角色权限不足时不展示对应菜单（如「审核日志」仅管理员可见）。
+      </div>
+      <!-- DG-05 由机构 + 后端在阶段一按 10.1 决策门冻结：运营/管理员账号初始分配与权限边界（表 2-2） -->
+    </div>
+
+    <!-- ============ 加载中：校验 token 与角色 ============ -->
+    <div class="state-view state-loading">
+      <div class="brand"><div class="lg">启</div><div><b>启航教育 · 机构管理端</b><span>云开发静态网站托管 · V2.0</span></div></div>
+      <h1 style="font-size:19px;font-weight:800;">正在校验登录凭据</h1>
+      <p style="font-size:12px;color:var(--ink-3);margin:4px 0 18px;">正在由 fn_admin 校验运营 token 与角色…</p>
+      <div class="sk line" style="height:36px;width:100%;"></div>
+      <div class="sk line" style="height:36px;width:100%;margin-top:12px;"></div>
+      <button class="btn block disabled" disabled>登录中…</button>
+      <div class="notice-inline" style="margin-top:16px;">校验结果以服务端返回为准；登录失败统一写 op_logs。</div>
+    </div>
+
+    <!-- ============ 空状态：无可用账号 ============ -->
+    <div class="state-view state-empty">
+      <div class="brand"><div class="lg">启</div><div><b>启航教育 · 机构管理端</b><span>云开发静态网站托管 · V2.0</span></div></div>
+      <div class="empty" style="padding:24px 6px;">
+        <div class="em-ico">👤</div>
+        <h4>暂无可用运营账号</h4>
+        <p>当前机构尚未分配可用的运营或管理员账号，请联系机构管理员初始化 op_admins 后重试。</p>
+        <button class="btn" data-toast="已记录联系管理员请求；账号初始化见 op_admins（DG-05）">联系机构管理员</button>
+      </div>
+      <div class="notice-inline warn">账号分配属于机构管理端初始化环节，不在页面端创建账号；角色权限不足时不展示对应菜单。</div>
+      <!-- DG-05 阶段一冻结后按机构配置决定是否展示管理员联系方式，不在页面端创建账号 -->
+    </div>
+
+    <!-- ============ 错误提示：登录失败 / token 过期 ============ -->
+    <div class="state-view state-error">
+      <div class="brand"><div class="lg">启</div><div><b>启航教育 · 机构管理端</b><span>云开发静态网站托管 · V2.0</span></div></div>
+      <h1 style="font-size:19px;font-weight:800;">登录失败</h1>
+      <p style="font-size:12px;color:var(--ink-3);margin:4px 0 12px;">请重新输入凭据；token 过期时同样需重新登录</p>
+      <div class="err-box show">账号或密码不正确</div>
+      <div class="field" style="padding-left:0;padding-right:0;"><label>运营账号 <span class="req">*</span></label><input placeholder="请输入机构运营账号" value=""><div class="err">账号或密码不正确，不区分账号不存在与密码错误</div></div>
+      <div class="field" style="padding-left:0;padding-right:0;"><label>登录密码 <span class="req">*</span></label><input type="password" placeholder="请输入登录密码" value=""></div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn ghost" data-toast="已清除表单输入，请重新填写">重置</button>
+        <button class="btn" data-href="op08-dashboard.html" data-name="OP-08 基础看板" data-toast="重新校验运营 token 与角色">重新登录</button>
+      </div>
+      <div class="notice-inline err" style="margin-top:16px;"><b>审计说明：</b>登录失败由 fn_admin 写 op_logs，仅记录脱敏账号标识与失败原因，不泄露账号枚举；前端按统一错误码映射文案，不展示服务端原始错误（5.5）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

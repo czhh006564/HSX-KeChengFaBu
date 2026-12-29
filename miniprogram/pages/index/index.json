@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "首页",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index",
+    "entry-popup": "../../components/entry-popup/index",
+    "course-card": "../../components/course-card/index"
+  }
+}

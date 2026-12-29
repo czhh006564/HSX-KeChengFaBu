@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP-01 运营登录 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="assets/common.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-box">
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="brand">
+          <div class="lg">启</div>
+          <div><b>启航教育 · 机构管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+        </div>
+        <h1>运营登录</h1>
+        <div class="err-box" id="loginErr">账号或密码不正确</div>
+        <form onsubmit="return false;" id="loginForm">
+          <div class="field" id="accountField">
+            <label>运营账号 <span class="req">*</span></label>
+            <input id="account" autocomplete="username" placeholder="请输入运营账号" />
+          </div>
+          <div class="field" id="passwordField">
+            <label>登录密码 <span class="req">*</span></label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="请输入登录密码" />
+          </div>
+          <button type="submit" class="btn block" id="loginBtn">登录</button>
+        </form>
+      </div>
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <h1>运营登录</h1><p>正在校验登录凭据…</p>
+        <button class="btn block disabled" disabled>正在校验…</button>
+      </div>
+      <!-- ============ 空状态 ============ -->
+      <div class="state-view state-empty">
+        <div class="empty"><h4>暂无可用运营账号</h4><p>联系机构管理员初始化账号</p></div>
+      </div>
+      <!-- ============ 错误提示 ============ -->
+      <div class="state-view state-error">
+        <h1>登录失败</h1>
+        <div class="err-box show">账号或密码不正确</div>
+        <div class="btn-row"><button class="btn plain" id="resetBtn">重置</button><button class="btn" id="retryBtn">重新登录</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="assets/common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('loginForm');
+      var btn = document.getElementById('loginBtn');
+      var err = document.getElementById('loginErr');
+      form.addEventListener('submit', async function () {
+        var account = document.getElementById('account').value.trim();
+        var password = document.getElementById('password').value;
+        err.classList.remove('show');
+        document.getElementById('accountField').classList.remove('invalid');
+        document.getElementById('passwordField').classList.remove('invalid');
+        if (!account || !password) {
+          document.getElementById('accountField').classList.toggle('invalid', !account);
+          document.getElementById('passwordField').classList.toggle('invalid', !password);
+          return;
+        }
+        btn.disabled = true;
+        MPS.setState('loading');
+        try {
+          // admin.login 不使用 token（登录换取 token）
+          var res = await MPS.call('fn_admin', 'admin.login', { account: account, password: password });
+          if (res.code !== 'OK') {
+            MPS.setState('error');
+            MPS.toast('登录失败，请检查账号或密码');
+            return;
+          }
+          MPS.setSession(res.data.token, res.data.role);
+          MPS.toast('登录成功，正在进入工作台');
+          // OP-08 基础看板为登录后落地页（表 5-2、FR-M6-05）
+          setTimeout(function () { location.href = '/dashboard'; }, 600);
+        } catch (e) {
+          MPS.setState('error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        form.reset(); MPS.setState('default');
+      });
+      document.getElementById('retryBtn').addEventListener('click', function () { MPS.setState('default'); });
+    })();
+  </script>
+</body>
+</html>

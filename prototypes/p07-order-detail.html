@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-07 订单详情 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p06-order-list.html" data-name="P-06 我的订单">返回</span>订单详情<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：团订单（已支付 · 已成团开课） ============ -->
+    <div class="state-view state-default">
+      <div class="sub-hd">订单详情<small>payStatus、payType、金额与时间均取服务端返回值</small></div>
+
+      <div class="card card-pad">
+        <div class="title-banner g2"><span class="tb-tag">横向标题图</span><span>小学数学思维提升 · 周末班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span class="badge green">已支付</span><span class="tag">团订单</span><span class="tag green">已成团开课</span></div>
+        <div style="font-size:19px;font-weight:800;margin-top:8px;line-height:1.4;">小学数学思维提升 · 周末班</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">机构：启航教育培训 · 订单号 <!-- Q-05 已冻结：ENR + YYYYMMDD + 4 位序列，以服务端返回为准 -->ENR20260912••••</div>
+        <div class="rule-box" style="margin-top:12px;">
+          <div class="rule-row"><span>支付状态</span><span class="v"><span class="badge green">已支付（payStatus=1）</span></span></div>
+          <div class="rule-row"><span>缴费方式</span><span class="v">微信支付（payType=1）</span></div>
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥980.00</span><span class="price sm"><span class="cur">¥</span><span class="int">780</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>下单时间</span><span class="v">2026-09-10 09:12:05</span></div>
+          <div class="rule-row"><span>支付时间</span><span class="v">2026-09-10 09:12:38</span></div>
+          <div class="rule-row"><span>线下确认时间</span><span class="v">—（在线支付无此环节）</span></div>
+          <div class="rule-row"><span>退款时间</span><span class="v">—（本单未发生退款）</span></div>
+        </div>
+      </div>
+
+      <div class="section-title">处理进度 <span class="more">服务端状态机驱动</span></div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <ol>
+            <li>提交订单：服务端事务生成订单与团课价快照，payStatus=0 待支付。</li>
+            <li>支付回调验签与金额校验通过：置 payStatus=1 已支付，写 group_members 且 currentSize +1。</li>
+            <li>成团判定：currentSize ≥ groupSize 时置团成功，生成团课记录并向成员开放团课相关内容。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-title">团订单入口 <span class="more">仅团订单展示</span></div>
+      <div class="card">
+        <div class="row" data-href="p08-group-detail.html" data-name="P-08 团详情">
+          <div class="grow"><div style="font-size:14px;font-weight:700;">查看团进度</div><div class="meta">查看 currentSize / groupSize、剩余时间与成员脱敏列表</div></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="row" data-href="p09-group-records.html" data-name="P-09 我的团课与团课记录">
+          <div class="grow"><div style="font-size:14px;font-weight:700;">查看团课记录</div><div class="meta">已成团开课并生成团课记录后可见</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+
+      <!-- 条件状态演示：未成团禁用 / 超时未成团原路退款进度与结果 -->
+      <div class="section-title">报名凭证 <span class="more">FR-M2-04 · 仅本人可见</span></div>
+      <div class="card">
+        <div class="row" data-toast="报名凭证：展示课程、报名价快照、订单号、报名状态与报名时间；内容取服务端 enrollments 与 orders 一致口径">
+          <div class="grow"><div style="font-size:14px;font-weight:700;">查看报名凭证</div><div class="meta">已报名订单可查看；凭证金额与状态取服务端快照</div></div>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+
+      <div class="section-title">条件状态说明 <span class="more">按服务端状态展示</span></div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <h3>未成团时：「查看团课记录」禁用并说明</h3>
+          <p>团状态为「待成团」（1/2 人）时，该入口不可用；成团开课并生成团课记录后才开放。团失败时不生成团课记录，入口同样不开放（FR-M3-04/05）。</p>
+        </div>
+        <button class="btn ghost block disabled" disabled style="margin-top:8px;">查看团课记录（未成团暂不可见）</button>
+        <div class="rule-box" style="margin-top:12px;">
+          <div class="rule-row"><span>退款场景</span><span class="v">超时未成团（团 status=2 失败退款）</span></div>
+          <div class="rule-row"><span>退款进度</span><span class="v">定时任务逐笔原路退款，幂等处理</span></div>
+          <div class="rule-row"><span>退款结果</span><span class="v">退款成功 → payStatus=2 已退款，写 refund_log</span></div>
+          <div class="rule-row"><span>退款时间</span><span class="v">以服务端退款回调时间为准</span></div>
+        </div>
+        <div class="notice warn" style="margin:10px 0 0;"><b>退款说明：</b>到期未成团由服务端自动原路退款并写通知记录，重复回调不重复计数、不重复退款；到账时间以支付渠道实际处理为准，不承诺具体天数（Q-06）。订阅消息发送失败有限重试并写 notify_log 留痕，不重复下发、不阻断流程（FR-M5-02、4.1.4）；支付失败或超时订单置已关闭，可重新发起（4.1.1 步骤 3a）。</div>
+      </div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🎧</span>
+        <div style="flex:1;font-size:13px;">咨询、售后与投诉渠道</div>
+        <span class="tag line" data-href="p13-service.html" data-name="P-13 客服与帮助中心">进入客服中心 ›</span>
+      </div>
+      <div class="notice"><b>说明：</b>非团订单不展示团进度与团课记录入口；本页仅展示订单结果与必要服务动作，不含配送类入口或站外支付引导（IX-06、D-15）。</div>
+      <div class="foot-note">状态、金额、时间与结果均由服务端返回，端侧不推算、不提交状态值（D-01、4.3）。</div>
+    </div>
+
+    <!-- ============ 加载中：获取订单详情 ============ -->
+    <div class="state-view state-loading">
+      <div class="sub-hd">订单详情<small>正在获取订单状态…</small></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line"></div><div class="sk line short"></div></div>
+      <div class="section-title">处理进度 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+    </div>
+
+    <!-- ============ 空状态：订单不存在 ============ -->
+    <div class="state-view state-empty">
+      <div class="sub-hd">订单详情<small>未查询到对应订单</small></div>
+      <div class="empty">
+        <div class="em-ico">📋</div>
+        <h4>订单不存在</h4>
+        <p>该订单可能已被移除，或当前账号无查看权限。<br>仅本人订单可查看，请返回订单列表核对。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+          <button class="btn" data-href="p06-order-list.html" data-name="P-06 我的订单">返回订单列表</button>
+        </div>
+      </div>
+      <div class="notice"><b>说明：</b>身份取 OPENID，不展示他人订单；如认为订单应存在，可联系客服核实（D-02、5.5）。</div>
+    </div>
+
+    <!-- ============ 错误提示：含待线下确认提示 ============ -->
+    <div class="state-view state-error">
+      <div class="sub-hd">订单详情<small>订单状态待核实</small></div>
+      <div class="empty" style="padding-top:24px;">
+        <div class="em-ico">⏳</div>
+        <h4>待线下确认</h4>
+        <p>该订单为线下缴费，尚未由机构确认收款。<br>未确认前不计入报名 / 团人数，也不产生退款；<br>如网络异常请稍后重新查询订单状态。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p13-service.html" data-name="P-13 客服与帮助中心">客服</button>
+          <button class="btn" data-toast="已重新请求 order.detail 查询线下确认结果">刷新订单</button>
+        </div>
+      </div>
+      <div class="notice warn"><b>待线下确认：</b>机构管理端确认收款与支付回调等效，均由服务端权威驱动 currentSize 与成团判定；<!-- Q-07 已冻结 -->确认时限 48 小时，超时未确认订单自动关闭（FR-M2-03、FR-M3-07）。</div>
+      <div class="notice err"><b>提示：</b>前端按统一错误码映射为可理解文案，不展示服务端原始错误；可返回订单列表查看其他订单（5.5）。</div>
+      <div style="margin:0 12px 12px;"><button class="btn plain block" data-href="p06-order-list.html" data-name="P-06 我的订单">返回订单列表</button></div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

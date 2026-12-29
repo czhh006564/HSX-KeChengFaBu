@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-02 课程详情 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body data-page="course-detail" data-group-enabled="true" data-offline-pay-enabled="true" data-is-leader="false" data-enroll-enabled="true" data-remaining="12" data-disable-reason="">
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p01-index.html" data-name="P-01 首页">返回</span>课程详情<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态 ============ -->
+    <div class="state-view state-default">
+      <!-- V2.1 候选：课程详情规则语音播报已按 DEC-1 / 需求文档 10.4.1 移出 V2.0 基线；正文规则仍按 D-12 / Q-01 以 14px、常规墨色完整披露，不折叠、不隐藏 -->
+      <!-- 横向标题图：详情页置顶，作为第一项内容；列表仅展示该图（Q-19） -->
+      <div class="title-banner detail"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+
+      <!-- 内容长图：按上传顺序展示，最多 6 张、单张 ≤256KB（Q-19） -->
+      <div class="long-img-stack">
+        <div class="long-img"><span class="seq">长图 1</span><span>内容长图 · 课程亮点与学习目标（cloud:// fileID）</span><span class="cap">顺序展示 · 1 / 3</span></div>
+        <div class="long-img g2"><span class="seq">长图 2</span><span>内容长图 · 教学安排与课程大纲（cloud:// fileID）</span><span class="cap">顺序展示 · 2 / 3</span></div>
+        <div class="long-img g5"><span class="seq">长图 3</span><span>内容长图 · 师资介绍与学员收获（cloud:// fileID）</span><span class="cap">顺序展示 · 3 / 3</span></div>
+      </div>
+
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;gap:8px;"><span class="badge green">报名中</span><span class="tag">少儿英语</span></div>
+        <div style="font-size:19px;font-weight:800;margin-top:8px;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:6px;">发布时间：2026-09-10 · 机构：启航教育培训</div>
+        <div class="rule-box" style="margin-top:12px;">
+          <div class="rule-row"><span>报名价</span><span class="v"><span class="price sm"><span class="cur">¥</span><span class="int">1280</span><span class="dec">.00</span></span></span></div>
+          <div class="rule-row"><span>剩余名额</span><span class="v">12 人</span></div>
+          <div class="rule-row"><span>报名时段</span><span class="v">09-01 至 10-15</span></div>
+          <div class="rule-row"><span>上课安排</span><span class="v">每周六 10:00-11:30</span></div>
+        </div>
+      </div>
+
+      <!-- 团课规则摘要：D-12 字号颜色与正文一致，不折叠、不灰字 -->
+      <div class="section-title">团课规则摘要</div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>成团人数</span><span class="v">2 人（含团长，最少 2 人）</span></div>
+          <div class="rule-row"><span>有效时长</span><span class="v">48 小时（默认）</span></div>
+          <div class="rule-row"><span>超时处理</span><span class="v">到期未成团，已付款项逐笔原路退款</span></div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag line" data-href="p03-rule.html" data-name="P-03 规则全文与客服渠道">查看规则全文与客服渠道 ›</span>
+        </div>
+        <div class="notice" style="margin-top:10px;">团课规则摘要与全文按 D-12 / Q-01 以 14px、常规墨色完整披露；「发起团课」入口仅 groupEnabled=true 时展示，缴费方式可选范围由服务端按 offlinePayEnabled 返回，端侧不推算、不提交状态值（S-12、Q-03）。</div>
+      </div>
+
+      <!-- 缴费方式提示（按课程配置） -->
+      <div class="section-title">缴费方式</div>
+      <div class="card">
+        <div class="choice active" data-choice="wechat" data-choice-group="pay">
+          <div class="radio"></div><div class="grow"><div class="title">微信支付</div><div class="desc">在线支付，支付回调验签后生效</div></div><span class="badge blue">默认</span>
+        </div>
+        <div class="choice" data-choice="offline" data-choice-group="pay" data-require-offline="true">
+          <div class="radio"></div><div class="grow"><div class="title">线下缴费</div><div class="desc">生成待确认订单，机构确认收款后才计入报名/团人数；确认时限 48 小时（Q-07）</div></div>
+        </div>
+      </div>
+      <div class="notice">团长发起团课时若选择线下缴费，生成待确认订单并进入 P-07 订单详情（待线下确认状态）；机构确认收款后按与支付回调等效的服务端权威路径计入 currentSize 与成团判定（FR-M3-07、S-13）。<span class="tag line" data-href="p07-order-detail.html" data-name="P-07 订单详情（团课线下缴费待确认）" data-require-group="true" style="margin-left:6px;">线下发起团课 → P-07 ›</span></div>
+      <div class="notice"><b>交易前身份验证：</b>点击「立即报名」「发起团课」先调 <code>user.identityCheck</code>；已注册直接进入，未注册弹出一键注册浮层，由本人主动授权微信手机号（<code>getPhoneNumber</code>）与微信昵称（<code>input type=nickname</code>），注册成功后自动恢复原动作；拒绝授权不创建用户、不发起交易，不影响浏览（D-10、D-18、FR-M4-04、IX-11）。</div>
+
+      <div class="section-title">课程内容</div>
+      <div class="card card-pad">
+        <div class="rule-full">
+          <h3>课程简介</h3>
+          <p>面向 7-10 岁儿童的英语启蒙课程，以听说领先、自然拼读为主线，配套课后练习与阶段性学习反馈。</p>
+          <h3>上课安排</h3>
+          <p>每周六 10:00-11:30，共 16 课时；开课时间以成团/报名成功后通知为准。</p>
+        </div>
+        <div class="notice" style="margin-top:10px;">本页最上方的横向标题图为课程第一项内容（所有课程展示列表仅展示该图）；其下为按顺序展示的 3 张内容长图（最多可上传 6 张、单张 ≤256KB，均随课程一并经内容安全检测与人工复核，Q-19）。</div>
+      </div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🎧</span>
+        <div style="flex:1;font-size:13px;">咨询、售后与投诉渠道</div>
+        <span class="tag line" data-href="p13-service.html" data-name="P-13 客服与帮助中心">进入客服中心 ›</span>
+      </div>
+      <div class="notice warn" id="barDisabledNotice" style="display:none;" role="status"></div>
+      <div class="foot-note">价格、名额、状态与规则均由服务端返回，端侧不推算、不提交状态值。</div>
+    </div>
+
+    <!-- ============ 加载中 ============ -->
+    <div class="state-view state-loading">
+      <div class="sk img-sk" style="height:172px;border-radius:0;"></div>
+      <div class="sk img-sk" style="height:210px;border-radius:0;"></div>
+      <div class="sk img-sk" style="height:172px;border-radius:0;"></div>
+      <div class="sk img-sk" style="height:210px;border-radius:0;"></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div><div class="sk line short"></div><div class="sk line"></div><div class="sk line mid"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line"></div><div class="sk line mid"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line mid"></div></div>
+    </div>
+
+    <!-- ============ 空状态：未发布 / 已下架 ============ -->
+    <div class="state-view state-empty">
+      <div class="empty">
+        <div class="em-ico">📕</div>
+        <h4>课程未发布或已下架</h4>
+        <p>该课程当前不可见，报名与发起团课入口已关闭。<br>可返回首页查看其他已发布课程。</p>
+        <button class="btn" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+      </div>
+      <div class="notice"><b>说明：</b>未发布 / 已下架课程不可见、不可报名、不可发起团课（FR-M1-04）。</div>
+    </div>
+
+    <!-- ============ 错误提示：名额不足 / 重复下单 / 事务失败 ============ -->
+    <div class="state-view state-error">
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>当前无法报名或发起团课</h4>
+        <p>可能原因：名额不足、重复下单、课程状态已变更<br>或发起团课事务失败已回滚。</p>
+        <div style="margin-top:14px;" class="btn-row">
+          <button class="btn ghost" data-href="p01-index.html" data-name="P-01 首页">返回首页</button>
+          <button class="btn" data-toast="已重新获取课程状态与名额快照">刷新状态</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>事务失败会整体回滚，不会产生半成品团实例或订单（4.3）。</div>
+    </div>
+
+  </div>
+
+  <!-- P-02/E09 底部固定悬浮操作栏（FR-M1-06 / IX-12；承载 E05 / E06，层级 z-index 100） -->
+  <div class="buy-bar floating-bar" id="courseActionBar" role="toolbar" aria-label="课程操作">
+    <div class="mini" data-href="p13-service.html" data-name="P-13 客服与帮助中心"><span class="ico">🎧</span><span>客服</span></div>
+    <button type="button" class="btn ghost" id="btnEnroll" data-bar-action="enroll" data-identity-gate data-href="p04-enroll-confirm.html" data-name="P-04 报名确认">立即报名</button>
+    <button type="button" class="btn" id="btnGroup" data-bar-action="group" data-identity-gate data-require-group="true" data-href="p08-group-detail.html" data-name="P-08 团详情" data-toast="事务创建团实例与团长订单成功，正在拉起团课价支付">发起团课</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

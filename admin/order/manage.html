@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP 报名与订单管理 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+  <div class="logo">启航教育 · 管理端</div>
+  <div class="mt">工作台</div>
+  <nav class="menu"><a href="/dashboard">基础看板</a></nav>
+  <div class="mt">课程与内容</div>
+  <nav class="menu">
+    <a href="/course/list">课程列表</a>
+    <a href="/course/edit">课程编辑</a>
+    <a href="/content/review">内容审核</a>
+    <a href="/content/audit-log" data-require-admin="true">审核日志</a>
+    <a href="/popup/manage">弹窗管理</a>
+  </nav>
+  <div class="mt">交易与团课</div>
+  <nav class="menu">
+    <a href="/order/manage" class="active">报名与订单</a>
+    <a href="/group/manage">团课管理</a>
+  </nav>
+  <div class="side-foot">云开发静态网站托管 · V2.0</div>
+</aside>
+    <div class="admin-main">
+      <div class="admin-top"><div class="crumb">交易与团课 / 报名与订单</div><div class="spacer"></div><div class="who" id="who">—</div></div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd"><div><h1>报名与订单管理</h1></div></div>
+        <div class="state-view state-default">
+        <div class="admin-toolbar" style="padding:12px 16px;display:flex;gap:8px"><select id="payFilter" class="btn plain sm" style="padding:8px"><option value="">全部状态</option><option value="0">待支付</option><option value="1">已支付</option><option value="2">已退款</option><option value="3">已关闭</option></select><button class="btn sm" id="btnRefresh">刷新</button></div>
+        <div class="admin-card"><div class="ac-hd">订单列表</div><table class="table"><thead><tr><th>订单号</th><th>类型</th><th>金额</th><th>缴费方式</th><th>状态</th><th>操作</th></tr></thead><tbody id="orderRows"></tbody></table><div class="pager" id="pager"></div></div>
+        <div class="admin-card"><div class="ac-hd">日切差异清单（运营核对）</div><div class="ac-bd" id="diffBox">点击「核对日切」查看对账结果。</div><button class="btn plain sm" id="btnDiff" style="margin:0 16px 16px">核对日切</button></div></div>
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在加载…</div></div></div>
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><div class="em-title">暂无数据</div><p>可调整筛选条件或新建记录</p></div></div></div></div>
+        <div class="state-view state-error"><div class="notice-inline err">加载或操作失败，请稍后重试。</div><div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/page.js"></script>
+  <script>
+    (function () { 'use strict';
+      MPSPage.init({});
+      var S={0:'待支付',1:'已支付',2:'已退款',3:'已关闭'};
+      async function load(){
+        MPS.setState('loading'); var p={limit:20};
+        if(document.getElementById('payFilter').value!=='') p.payStatus=Number(document.getElementById('payFilter').value);
+        var d=await MPSPage.call('fn_admin','admin.orderList',p); if(!d) return;
+        if(!d.list.length){MPS.setState('empty');return;}
+        MPSPage.renderTable('orderRows',[{key:'orderNo'},{key:'orderType',render:function(r){return r.orderType==='group'?'团课':'直接报名';}},
+          {key:'amount',render:function(r){return '¥'+(Number(r.amount)/100).toFixed(2);}},
+          {key:'payType',render:function(r){return r.payType==='offline'?'线下缴费':'微信支付';}},
+          {key:'payStatus',render:function(r){return '<span class="badge '+(r.payStatus===1?'green':'gray')+'">'+(S[r.payStatus]||r.payStatus)+'</span>';}},
+          {key:'orderNo',render:function(r){return r.payType==='offline'&&r.payStatus===0?
+            '<button class="btn sm" data-confirm="'+r.orderNo+'">确认收款</button>':'<span class="tag gray">无需操作</span>';}}],d.list);
+        MPSPage.setPager('pager',d);
+      }
+      document.getElementById('orderRows').addEventListener('click',async function(e){
+        var no=e.target.getAttribute('data-confirm'); if(!no) return;
+        var d=await MPSPage.call('fn_admin','admin.confirmOffline',{orderNo:no,idempotencyKey:'IDK'+Date.now()+no.slice(-6)});
+        if(d){MPSPage.finish('已确认收款', { refresh: load });}
+      });
+      document.getElementById('btnDiff').addEventListener('click',async function(){
+        var d=await MPSPage.call('fn_admin','admin.dashboard',{});
+        if(d){ document.getElementById('diffBox').textContent='已支付报名数 '+d.enrollCount+'（含团课订单 '+d.groupOrders+'），退款 '+d.refunds+' 笔；差异由日切核对输出，运营在此核对处理。';
+          MPS.toast('日切核对完成'); }
+      });
+      document.getElementById('btnRefresh').addEventListener('click',function(){MPS.toast('已刷新订单列表');load();});
+      document.getElementById('payFilter').addEventListener('change',load);
+      MPSPage.bindRetry('btnRetry',load); load();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# 本地凭据与私有配置，禁止提交
+_invoke_admin.json
+project.private.config.json
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

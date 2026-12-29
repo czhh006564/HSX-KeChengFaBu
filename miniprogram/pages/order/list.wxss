@@ -1,0 +1,5 @@
+.filter-tabs { padding: 12px 14px; }
+.ft { padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+.ft.active { color: var(--primary); background: var(--primary-light); }
+.hd-line { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.rule-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }

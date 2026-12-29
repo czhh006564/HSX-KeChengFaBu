@@ -1,0 +1,6 @@
+<view class="tabbar {{keyboardOpen ? 'is-hidden' : ''}} {{modalOpen ? 'is-locked' : ''}}" aria-label="底部导航">
+  <view wx:for="{{items}}" wx:key="key" class="tab {{active === item.key ? 'active' : ''}}" data-route="{{item.route}}" bindtap="onTap">
+    <text class="ico">{{item.ico}}</text>
+    <text>{{item.label}}</text>
+  </view>
+</view>

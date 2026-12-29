@@ -1,0 +1,32 @@
+{
+  "_comment": "表 6-7 索引设计（S1.2、6.3）。wx-server-sdk 无建索引 API，本清单供云开发控制台 / @cloudbase/manager-node 导入；单集合索引 ≤20 个。",
+  "unique": [
+    { "collection": "users", "name": "uk_openid", "keys": [{ "field": "_openid", "direction": "1" }] },
+    { "collection": "users", "name": "uk_phoneHash", "keys": [{ "field": "phoneHash", "direction": "1" }] },
+    { "collection": "scene_map", "name": "uk_scene", "keys": [{ "field": "scene", "direction": "1" }] },
+    { "collection": "group_members", "name": "uk_group_openid", "keys": [{ "field": "groupId", "direction": "1" }, { "field": "openid", "direction": "1" }] },
+    { "collection": "group_records", "name": "uk_group", "keys": [{ "field": "groupId", "direction": "1" }] },
+    { "collection": "orders", "name": "uk_orderNo", "keys": [{ "field": "orderNo", "direction": "1" }] },
+    { "collection": "orders", "name": "uk_idempotencyKey", "keys": [{ "field": "idempotencyKey", "direction": "1" }] },
+    { "collection": "enrollments", "name": "uk_orderNo", "keys": [{ "field": "orderNo", "direction": "1" }] },
+    { "collection": "refund_log", "name": "uk_refundNo", "keys": [{ "field": "refundNo", "direction": "1" }] },
+    { "collection": "popup_config", "name": "uk_activeKey", "keys": [{ "field": "activeKey", "direction": "1" }], "sparse": true, "_note": "稀疏唯一：仅生效配置写 'active'，其余配置写各自唯一的 draft-/offline- 标记（避免空串冲突）" }
+  ],
+  "normal": [
+    { "collection": "courses", "name": "ix_status", "keys": [{ "field": "status", "direction": "1" }] },
+    { "collection": "courses", "name": "ix_groupEnabled", "keys": [{ "field": "groupEnabled", "direction": "1" }] },
+    { "collection": "pg_groups", "name": "ix_expireAt", "keys": [{ "field": "expireAt", "direction": "1" }] },
+    { "collection": "pg_groups", "name": "ix_status", "keys": [{ "field": "status", "direction": "1" }] },
+    { "collection": "pg_groups", "name": "ix_leaderOpenid", "keys": [{ "field": "leaderOpenid", "direction": "1" }] },
+    { "collection": "orders", "name": "ix_payStatus", "keys": [{ "field": "payStatus", "direction": "1" }] },
+    { "collection": "orders", "name": "ix_createdAt", "keys": [{ "field": "createdAt", "direction": "-1" }, { "field": "_id", "direction": "-1" }] },
+    { "collection": "orders", "name": "ix_groupId", "keys": [{ "field": "groupId", "direction": "1" }] },
+    { "collection": "enrollments", "name": "ix_openid_status", "keys": [{ "field": "openid", "direction": "1" }, { "field": "status", "direction": "1" }] },
+    { "collection": "content_audit", "name": "ix_targetId", "keys": [{ "field": "targetId", "direction": "1" }] },
+    { "collection": "op_logs", "name": "ix_createdAt", "keys": [{ "field": "createdAt", "direction": "-1" }] },
+    { "collection": "popup_config", "name": "ix_status", "keys": [{ "field": "status", "direction": "1" }] },
+    { "collection": "popup_config", "name": "ix_courseId", "keys": [{ "field": "courseId", "direction": "1" }] },
+    { "collection": "popup_config", "name": "ix_endTime", "keys": [{ "field": "endTime", "direction": "1" }] },
+    { "collection": "content_audit", "name": "ix_targetType_targetId", "keys": [{ "field": "targetType", "direction": "1" }, { "field": "targetId", "direction": "1" }] }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "已开团列表",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index"
+  }
+}

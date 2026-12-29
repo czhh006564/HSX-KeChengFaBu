@@ -1,0 +1,5 @@
+.hd { padding: 20px 16px; background: linear-gradient(135deg, #ef5324, #c9330f); border-bottom: 3px solid var(--accent); color: #fff; }
+.hd .hd-title { font-size: 21px; font-weight: 800; }
+.hd .hd-sub { font-size: 13px; opacity: .9; }
+.hd-line { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.section-title .more { float: right; font-size: 11px; font-weight: 400; color: var(--ink-3); }

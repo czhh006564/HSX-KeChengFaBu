@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-06 我的订单 · V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar"><span class="back" data-href="p10-user.html" data-name="P-10 我的">返回</span>我的订单<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态：本人订单列表（服务端枚举筛选 + 游标分页） ============ -->
+    <div class="state-view state-default">
+      <div class="hd"><h1>我的订单</h1><p>仅本人订单 · 状态与金额取服务端返回值</p></div>
+
+      <div class="card card-pad" style="margin-top:-14px;position:relative;z-index:1;">
+        <div class="filter-tabs">
+          <div class="ft active" data-filter="all">全部</div>
+          <div class="ft" data-filter="0">待支付</div>
+          <div class="ft" data-filter="1">已支付</div>
+          <div class="ft" data-filter="2">已退款</div>
+          <div class="ft" data-filter="3">已关闭</div>
+        </div>
+        <div style="font-size:11px;color:var(--ink-3);">筛选值对应 orders.payStatus 服务端枚举：0 待支付 / 1 已支付 / 2 已退款 / 3 已关闭；enrollments.status：0 待缴费 / 1 已报名 / 2 已退款 / 3 已关闭（表 4-3）</div>
+      </div>
+
+      <div class="section-title">订单列表 <span class="more">按 createdAt 倒序</span></div>
+
+      <!-- 待支付（payStatus=0）：微信支付 -->
+      <div class="card card-pad" data-filter-panel="0" data-href="p07-order-detail.html" data-name="P-07 订单详情">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+          <span class="badge orange">待支付</span>
+        </div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>订单号</span><span class="v"><!-- Q-05 已冻结：ENR + YYYYMMDD + 4 位序列，以服务端返回为准 -->ENR20260912••••</span></div>
+          <div class="rule-row"><span>实付金额</span><span class="v"><span class="price sm"><span class="cur">¥</span><span class="int">1280</span><span class="dec">.00</span></span></span></div>
+          <div class="rule-row"><span>缴费方式</span><span class="v">微信支付</span></div>
+          <div class="rule-row"><span>下单时间</span><span class="v">2026-09-12 10:24:16</span></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+          <span style="font-size:11px;color:var(--ink-3);">超时未支付将由服务端自动关闭，可重新发起报名（4.1.1 步骤 3a）</span>
+          <span style="font-size:12px;color:var(--primary);font-weight:700;">查看详情 ›</span>
+        </div>
+      </div>
+
+      <!-- 待支付（payStatus=0）：线下缴费待确认 -->
+      <div class="card card-pad" data-filter-panel="0" data-href="p07-order-detail.html" data-name="P-07 订单详情">
+        <div class="title-banner g2"><span class="tb-tag">横向标题图</span><span>小学数学思维提升 · 周末班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">小学数学思维提升 · 周末班</div>
+          <span class="badge orange">待支付</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag orange">线下缴费待确认</span><span class="tag" style="margin-left:4px;">团订单</span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>订单号</span><span class="v">ENR20260912••••</span></div>
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥980.00</span><span class="price sm"><span class="cur">¥</span><span class="int">780</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>缴费方式</span><span class="v">线下缴费</span></div>
+          <div class="rule-row"><span>下单时间</span><span class="v">2026-09-11 15:40:08</span></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;line-height:1.6;">机构确认收款前不计入报名 / 团人数；确认时限 48 小时，超时未确认订单自动关闭，不计数、不产生退款（Q-07、FR-M3-07）。</div>
+      </div>
+
+      <!-- 已支付（payStatus=1）：团订单，待成团 -->
+      <div class="card card-pad" data-filter-panel="1" data-href="p07-order-detail.html" data-name="P-07 订单详情">
+        <div class="title-banner g2"><span class="tb-tag">横向标题图</span><span>小学数学思维提升 · 周末班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">小学数学思维提升 · 周末班</div>
+          <span class="badge green">已支付</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag">团订单</span><span class="tag orange" style="margin-left:4px;">团待成团 1/2 人</span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>订单号</span><span class="v">ENR20260912••••</span></div>
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥980.00</span><span class="price sm"><span class="cur">¥</span><span class="int">780</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>缴费方式</span><span class="v">微信支付</span></div>
+          <div class="rule-row"><span>下单时间</span><span class="v">2026-09-10 09:12:05</span></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+          <span style="font-size:11px;color:var(--ink-3);">剩余时间以团详情服务端返回为准</span>
+          <span style="font-size:12px;color:var(--primary);font-weight:700;">查看详情 ›</span>
+        </div>
+      </div>
+
+      <!-- 已支付（payStatus=1）：退款中，明确文案 -->
+      <div class="card card-pad" data-filter-panel="1" data-href="p07-order-detail.html" data-name="P-07 订单详情">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+          <span class="badge orange">退款中</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag">团订单</span><span class="tag orange" style="margin-left:4px;">超时未成团</span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>订单号</span><span class="v">ENR20260912••••</span></div>
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>缴费方式</span><span class="v">微信支付</span></div>
+          <div class="rule-row"><span>下单时间</span><span class="v">2026-09-08 16:30:22</span></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;line-height:1.6;">退款中：团有效时长到期未成团，已按原支付渠道逐笔发起原路退款；退款完成后 payStatus 更新为「已退款」，服务端幂等处理，不会重复退款。</div>
+      </div>
+
+      <!-- 已退款（payStatus=2） -->
+      <div class="card card-pad" data-filter-panel="2" data-href="p07-order-detail.html" data-name="P-07 订单详情">
+        <div class="title-banner g4"><span class="tb-tag">横向标题图</span><span>硬笔书法基础 · 一对一体验课（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">硬笔书法基础 · 一对一体验课</div>
+          <span class="badge red">已退款</span>
+        </div>
+        <div style="margin-top:4px;"><span class="tag">团订单</span></div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>订单号</span><span class="v">ENR20260912••••</span></div>
+          <div class="rule-row"><span>团购价（团课价）</span><span class="v"><span class="price-pair"><span class="price-old">¥299.00</span><span class="price sm"><span class="cur">¥</span><span class="int">199</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></span></span></div>
+          <div class="rule-row"><span>缴费方式</span><span class="v">微信支付</span></div>
+          <div class="rule-row"><span>下单时间</span><span class="v">2026-08-29 14:05:31</span></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;">超时未成团，原路退款已完成；退款结果可在订单详情查看。</div>
+      </div>
+
+      <!-- 已关闭（payStatus=3） -->
+      <div class="card card-pad" data-filter-panel="3" data-href="p07-order-detail.html" data-name="P-07 订单详情">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:15px;font-weight:800;line-height:1.4;">少儿英语启蒙 · 秋季精品班</div>
+          <span class="badge gray">已关闭</span>
+        </div>
+        <div class="rule-box" style="margin-top:10px;">
+          <div class="rule-row"><span>订单号</span><span class="v">ENR20260912••••</span></div>
+          <div class="rule-row"><span>实付金额</span><span class="v"><span class="price sm"><span class="cur">¥</span><span class="int">1280</span><span class="dec">.00</span></span></span></div>
+          <div class="rule-row"><span>缴费方式</span><span class="v">微信支付</span></div>
+          <div class="rule-row"><span>下单时间</span><span class="v">2026-08-20 11:02:47</span></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;">超时未支付，订单由服务端自动关闭，未计入报名。</div>
+      </div>
+
+      <div class="notice warn"><b>退款中说明：</b>团到期未成团时由定时任务逐笔原路退款，处理中展示明确文案；<!-- Q-06 已冻结：不展示预计天数，不承诺具体时限 -->到账时间以支付渠道实际处理为准，退款结果与时间以服务端为准（FR-M3-05、5.5）。</div>
+      <div class="notice"><b>分页与权限：</b>仅查询本人订单（身份取 OPENID，不接受客户端身份参数）；按 createdAt / _id 游标分页，单次 limit ≤100，不使用深分页 skip（D-02、4.3）。</div>
+      <div class="foot-note">金额、状态与下单时间均由服务端返回，端侧不推算（5.5）。</div>
+    </div>
+
+    <!-- ============ 加载中：订单列表骨架屏 ============ -->
+    <div class="state-view state-loading">
+      <div class="hd"><h1>我的订单</h1><p>订单加载中…</p></div>
+      <div class="card card-pad" style="margin-top:-14px;position:relative;z-index:1;">
+        <div class="filter-tabs">
+          <div class="ft active" data-filter="all">全部</div>
+          <div class="ft" data-filter="0">待支付</div>
+          <div class="ft" data-filter="1">已支付</div>
+          <div class="ft" data-filter="2">已退款</div>
+          <div class="ft" data-filter="3">已关闭</div>
+        </div>
+      </div>
+      <div class="section-title">订单列表 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+      <div class="skeleton-card"><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div><div class="sk line short"></div></div>
+    </div>
+
+    <!-- ============ 空状态：暂无本人订单 ============ -->
+    <div class="state-view state-empty">
+      <div class="hd"><h1>我的订单</h1><p>仅本人订单 · 游标分页</p></div>
+      <div class="empty">
+        <div class="em-ico">🧾</div>
+        <h4>暂无订单记录</h4>
+        <p>您还没有报名或团课订单，<br>或当前筛选状态下没有符合条件的订单。</p>
+        <button class="btn" data-href="p01-index.html" data-name="P-01 首页">去报名课程</button>
+      </div>
+      <div class="notice"><b>说明：</b>切换「全部」筛选可查看其他状态订单；浏览课程无需分享或下单前置条件（IX-02）。</div>
+    </div>
+
+    <!-- ============ 错误提示：订单加载失败 ============ -->
+    <div class="state-view state-error">
+      <div class="hd"><h1>我的订单</h1><p>仅本人订单 · 游标分页</p></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>订单加载失败</h4>
+        <p>网络异常，或订单查询暂时不可用。<br>请检查网络后重试，或返回「我的」页面。</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn ghost" data-href="p10-user.html" data-name="P-10 我的">返回我的</button>
+          <button class="btn" data-toast="已重新请求 order.list（游标分页，limit ≤100）">重新加载</button>
+        </div>
+      </div>
+      <div class="notice err"><b>提示：</b>前端按统一错误码映射为可理解文案，不展示服务端原始错误；仅查询本人订单（D-02、5.5）。</div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

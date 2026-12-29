@@ -1,0 +1,2 @@
+.rule-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+.rule-row .v { color: var(--ink); font-weight: 700; }

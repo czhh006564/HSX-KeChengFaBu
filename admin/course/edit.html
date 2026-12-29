@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OP 课程编辑 · V2.0 机构管理端</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side">
+  <div class="logo">启航教育 · 管理端</div>
+  <div class="mt">工作台</div>
+  <nav class="menu"><a href="/dashboard">基础看板</a></nav>
+  <div class="mt">课程与内容</div>
+  <nav class="menu">
+    <a href="/course/list">课程列表</a>
+    <a href="/course/edit" class="active">课程编辑</a>
+    <a href="/content/review">内容审核</a>
+    <a href="/content/audit-log" data-require-admin="true">审核日志</a>
+    <a href="/popup/manage">弹窗管理</a>
+  </nav>
+  <div class="mt">交易与团课</div>
+  <nav class="menu">
+    <a href="/order/manage">报名与订单</a>
+    <a href="/group/manage">团课管理</a>
+  </nav>
+  <div class="side-foot">云开发静态网站托管 · V2.0</div>
+</aside>
+    <div class="admin-main">
+      <div class="admin-top"><div class="crumb">课程与内容 / 课程编辑</div><div class="spacer"></div><div class="who" id="who">—</div></div>
+      <div class="admin-body-inner">
+        <div class="admin-page-hd"><div><h1>课程编辑</h1></div></div>
+        <div class="state-view state-default"><div class="admin-card"><div class="ac-hd">课程配置</div><div class="ac-bd">
+          <form id="courseForm" onsubmit="return false;">
+            <input type="hidden" id="courseId" />
+            <div class="field"><label>课程名称 <span class="req">*</span></label><input id="title" /></div>
+            <div class="field"><label>横向标题图（必填 1 张，≤256KB）</label><input type="file" id="titleImage" accept="image/*" /><div id="titlePreview" style="margin-top:8px"></div><div class="err" id="titleErr"></div></div>
+            <div class="field"><label>内容长图（最多 6 张 / 单张 ≤256KB，按上传顺序）</label><input type="file" id="longImages" accept="image/*" multiple /><div class="hint" id="longCount">已选 0 张</div><div id="longList" style="margin-top:8px"></div><div class="err" id="longErr"></div></div>
+            <div class="inline-fields" style="display:flex;gap:10px"><div class="field" style="flex:1"><label>报名价（元）<span class="req">*</span></label><input id="enrollPrice" type="number" step="0.01" /></div><div class="field" style="flex:1"><label>团购价（元）</label><input id="groupPrice" type="number" step="0.01" /></div></div>
+            <div class="inline-fields" style="display:flex;gap:10px"><div class="field" style="flex:1"><label>成团人数（≥2）</label><input id="groupSize" type="number" value="2" /></div><div class="field" style="flex:1"><label>有效时长（小时，默认 48）</label><input id="durationHours" type="number" value="48" /></div><div class="field" style="flex:1"><label>剩余名额</label><input id="remaining" type="number" value="0" /></div></div>
+            <div class="field"><label><input type="checkbox" id="groupEnabled" /> 开启团课</label><label><input type="checkbox" id="publicJoinEnabled" /> 允许公开参团（仅团课开启时可选）</label><label><input type="checkbox" id="offlinePayEnabled" /> 允许线下缴费（机构确认收款后生效）</label></div>
+            <div class="inline-fields" style="display:flex;gap:10px"><div class="field" style="flex:1"><label>报名开始</label><input id="startTime" type="datetime-local" /></div><div class="field" style="flex:1"><label>报名结束</label><input id="endTime" type="datetime-local" /></div></div>
+            <div class="field"><label>上课安排</label><input id="schedule" /></div>
+            <div class="field"><label>课程简介</label><textarea id="introduction" rows="3"></textarea></div>
+            <button class="btn" id="btnSave">保存并提审</button>
+          </form>
+          <div class="notice-inline" id="checkResult" style="margin-top:14px"></div>
+        </div></div></div>
+        <div class="state-view state-loading"><div class="admin-card"><div class="ac-bd">正在加载…</div></div></div>
+        <div class="state-view state-empty"><div class="admin-card"><div class="ac-bd"><div class="empty"><div class="em-title">暂无数据</div><p>可调整筛选条件或新建记录</p></div></div></div></div>
+        <div class="state-view state-error"><div class="notice-inline err">加载或操作失败，请稍后重试。</div><div class="btn-row"><button class="btn plain" id="btnRetry">重新加载</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js"></script>
+  <script src="../assets/image.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/page.js"></script>
+  <script>
+    (function () { 'use strict';
+      MPSPage.init({});
+      var chosen = [], titleUpload = null;
+      var MAX_IMAGES = 6;
+      function errText(id, msg) { document.getElementById(id).textContent = msg || ''; }
+      function showTitle(uploaded) {
+        var box = document.getElementById('titlePreview');
+        if (!uploaded) { box.innerHTML = ''; return; }
+        if (uploaded.previewUrl) { MPSPage.showImagePreview('titlePreview', uploaded); return; }
+        box.innerHTML = '<div class="tag">已上传标题图 · ' + Math.round((uploaded.size || 0) / 1024) + 'KB</div>';
+      }
+      function toLocalInput(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+        var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' +
+          pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+      async function loadCourse(id) {
+        var d = await MPSPage.call('fn_admin', 'admin.courseList', { limit: 100 });
+        if (!d) return;
+        var c = (d.list || []).filter(function (x) { return x._id === id; })[0];
+        if (!c) { MPS.toast('未找到该课程'); return; }
+        ['title', 'groupSize', 'durationHours', 'remaining', 'schedule', 'introduction'].forEach(function (k) {
+          var el = document.getElementById(k);
+          if (el && c[k] !== undefined && c[k] !== null) el.value = c[k];
+        });
+        ['enrollPrice', 'groupPrice'].forEach(function (k) {
+          var el = document.getElementById(k);
+          if (el && c[k] !== undefined) el.value = (Number(c[k]) / 100).toFixed(2);
+        });
+        document.getElementById('groupEnabled').checked = !!c.groupEnabled;
+        document.getElementById('publicJoinEnabled').checked = !!c.publicJoinEnabled;
+        document.getElementById('offlinePayEnabled').checked = !!c.offlinePayEnabled;
+        document.getElementById('startTime').value = toLocalInput(c.startTime);
+        document.getElementById('endTime').value = toLocalInput(c.endTime);
+        if (c.titleImage && /^cloud:\/\//.test(c.titleImage)) {
+          titleUpload = { fileID: c.titleImage, size: c.titleImageSize || 0, name: '已上传标题图', previewUrl: '' };
+          showTitle(titleUpload);
+        }
+        chosen = (c.images || []).map(function (img) {
+          return { fileID: img.fileID || img, size: img.size || 0, name: img.name || '内容长图', previewUrl: '' };
+        });
+        renderLongList();
+      }
+      function renderLongList() {
+        document.getElementById('longCount').textContent = '已选 ' + chosen.length + ' 张';
+        document.getElementById('longList').innerHTML = chosen.map(function (c, i) {
+          var thumb = c.previewUrl
+            ? '<img src="' + MPSPage.escapeHtml(c.previewUrl) + '" alt="" style="width:28px;height:28px;object-fit:cover;vertical-align:middle;margin-right:4px" />'
+            : '';
+          return '<div class="tag" style="margin-right:6px;margin-bottom:6px">' + thumb +
+            '长图 ' + (i + 1) + ' · ' + MPSPage.escapeHtml(c.name) + ' · ' + Math.round(c.size / 1024) + 'KB</div>';
+        }).join('');
+      }
+      document.getElementById('titleImage').addEventListener('change', async function (e) {
+        var file = (e.target.files || [])[0];
+        errText('titleErr');
+        if (!file) return;
+        try {
+          var uploaded = await MPS.uploadImage(file, 'courses');
+          titleUpload = uploaded;
+          showTitle(uploaded);
+        } catch (err) {
+          titleUpload = null;
+          document.getElementById('titlePreview').innerHTML = '';
+          errText('titleErr', '标题图上传失败：' + (err.message || '请重试'));
+        }
+      });
+      document.getElementById('longImages').addEventListener('change',async function(e){
+        var err = document.getElementById('longErr'); err.textContent='';
+        var files = Array.from(e.target.files||[]);
+        if(chosen.length+files.length>MAX_IMAGES){ err.textContent='最多上传 6 张内容长图'; e.target.value=''; return; }
+        if(!files.length) return;
+        var btn = document.getElementById('btnSave'); btn.disabled = true;
+        try {
+          for(var f of files){
+            var uploaded = await MPS.uploadImage(f, 'courses');
+            chosen.push({fileID:uploaded.fileID, size:uploaded.size, name:uploaded.name, previewUrl:uploaded.previewUrl});
+            renderLongList();
+          }
+        } catch (ex) {
+          err.textContent = '长图上传失败：' + (ex.message || '请重试');
+        } finally {
+          btn.disabled = false;
+          e.target.value = '';
+        }
+      });
+      document.getElementById('publicJoinEnabled').addEventListener('change',function(e){
+        if(e.target.checked && !document.getElementById('groupEnabled').checked){ e.target.checked=false; MPS.toast('仅开启团课的课程可公开参团'); }
+      });
+      function val(id){ return document.getElementById(id).value; }
+      document.getElementById('btnSave').addEventListener('click',async function(){
+        if(!titleUpload){ errText('titleErr','请上传横向标题图'); return; }
+        var payload = {
+          title: val('title'), titleImage: titleUpload.fileID, titleImageSize: titleUpload.size,
+          images: chosen.map(function (c) { return { fileID: c.fileID, size: c.size, name: c.name }; }),
+          enrollPrice: Math.round(Number(val('enrollPrice'))*100),
+          groupPrice: Math.round(Number(val('groupPrice'))*100),
+          groupEnabled: document.getElementById('groupEnabled').checked,
+          publicJoinEnabled: document.getElementById('publicJoinEnabled').checked,
+          offlinePayEnabled: document.getElementById('offlinePayEnabled').checked,
+          groupSize: Number(val('groupSize')), durationHours: Number(val('durationHours')),
+          remaining: Number(val('remaining')), schedule: val('schedule'), introduction: val('introduction')
+        };
+        if(val('startTime')) payload.startTime = new Date(val('startTime')).toISOString();
+        if(val('endTime')) payload.endTime = new Date(val('endTime')).toISOString();
+        if(val('courseId')) payload.courseId = val('courseId');
+        var d = await MPSPage.call('fn_admin','admin.courseUpsert',payload);
+        if(d){ document.getElementById('courseId').value = d.courseId;
+          document.getElementById('checkResult').textContent = '已保存草稿，检测记录 '+(d.checks||[]).length+' 条；待人工复核后发布。';
+          MPSPage.finish('课程草稿已保存，待人工复核后发布', { redirect: '/course/list' }); }
+      });
+      var id = new URLSearchParams(location.search).get('id');
+      if(id) { document.getElementById('courseId').value = id; loadCourse(id); }
+    })();
+  </script>
+</body>
+</html>

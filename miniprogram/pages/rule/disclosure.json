@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "规则全文与客服渠道",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index",
+    "rule-disclosure": "../../components/rule-disclosure/index"
+  }
+}

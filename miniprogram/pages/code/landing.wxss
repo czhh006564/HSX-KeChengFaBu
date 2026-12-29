@@ -1,0 +1,14 @@
+/* P-14 小程序码承载页：对齐 prototypes/p14-code-landing.html */
+.sub-hd { padding: 16px 14px 8px; font-size: 20px; font-weight: 800; }
+.sub-small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.lbl { font-size: 13px; color: var(--ink-2); }
+.scene-code { margin: 6px 0 12px; font-size: 24px; font-weight: 800; letter-spacing: 2px; color: var(--primary-deep); }
+.rule-box { display: flex; flex-direction: column; gap: 6px; }
+.rule-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); }
+.rule-row .v { color: var(--ink); font-weight: 700; text-align: right; }
+.empty { padding: 48px 16px; text-align: center; color: var(--ink-3); }
+.empty .em-ico { font-size: 52px; }
+.empty .em-title { font-size: 15px; color: var(--ink); }
+.empty .em-desc { font-size: 13px; }
+.block { margin: 12px; width: calc(100% - 24px); }
+.btn-row { margin: 12px; }

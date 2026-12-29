@@ -1,0 +1,6 @@
+<view class="rule-full">
+  <view wx:for="{{items}}" wx:key="label" class="rule-row">
+    <text>{{item.label}}</text><text class="v">{{item.value}}</text>
+  </view>
+  <view wx:if="{{text}}" class="rule-text">{{text}}</view>
+</view>

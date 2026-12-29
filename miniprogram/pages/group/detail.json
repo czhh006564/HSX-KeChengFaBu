@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "团详情",
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/index",
+    "quick-register": "../../components/quick-register/index"
+  }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP-05 审核日志 · V2.0 机构管理端</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body class="admin-body" data-role="admin">
+<div class="admin">
+  <aside class="admin-side">
+    <div class="logo"><b>启航教育 · 管理端</b><span>云开发静态网站托管 · V2.0</span></div>
+    <div class="menu">
+      <div class="mt">工作台</div>
+      <a data-href="op08-dashboard.html" data-name="OP-08 基础看板"><span class="ico">📊</span><span>基础看板</span></a>
+      <div class="mt">课程与内容</div>
+      <a data-href="op02-course-list.html" data-name="OP-02 课程列表"><span class="ico">📚</span><span>课程管理</span></a>
+      <a data-href="op04-content-review.html" data-name="OP-04 内容审核工作台"><span class="ico">✅</span><span>内容审核</span></a>
+      <a class="active" data-href="op05-audit-log.html" data-name="OP-05 审核日志"><span class="ico">📜</span><span>审核日志</span></a>
+      <a data-href="op09-popup-manage.html" data-name="OP-09 弹窗管理"><span class="ico">🪟</span><span>弹窗管理</span></a>
+      <div class="mt">交易与团课</div>
+      <a data-href="op06-order-manage.html" data-name="OP-06 报名与订单管理"><span class="ico">🧾</span><span>报名与订单</span></a>
+      <a data-href="op07-group-manage.html" data-name="OP-07 团课管理"><span class="ico">👥</span><span>团课管理</span></a>
+    </div>
+    <div class="side-foot">运营账号：ops_admin · 角色：管理员</div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-top">
+      <span class="crumb">课程与内容 / <b>审核日志</b> <span class="badge red" style="margin-left:6px;">仅管理员可见</span></span>
+      <span class="spacer"></span>
+      <span class="who"><span class="avatar">王</span> 王管理员 · 机构管理员</span>
+    </div>
+    <div class="admin-body-inner">
+
+      <div class="admin-page-hd">
+        <div><h1>审核日志 <span class="badge red">仅管理员可见</span></h1><p>检测、复核、发布、下架全链路留痕；可按 targetId 追溯（D-04、8.2）</p></div>
+        <div><button class="btn ghost" data-href="op08-dashboard.html" data-name="OP-08 基础看板">返回看板</button></div>
+      </div>
+
+      <!-- ============ 默认状态 ============ -->
+      <div class="state-view state-default">
+        <div class="admin-toolbar">
+          <input placeholder="targetId（如 course_en_202609）" value="course_en_202609">
+          <input placeholder="开始时间" value="2026-09-01 00:00">
+          <input placeholder="结束时间" value="2026-09-30 23:59">
+          <input placeholder="复核人（脱敏账号）" value="ops_z***">
+          <button class="btn plain sm" data-toast="按 targetId / 时间范围 / 复核人查询 content.auditLog 与 op_logs">查询</button>
+          <button class="btn ghost sm" data-toast="已重置查询条件">重置</button>
+        </div>
+
+        <div class="notice-inline"><b>访问范围：</b>仅管理员可见；角色权限不足时不展示对应菜单，越权请求由 fn_admin 校验并写 op_logs。日志覆盖检测、复核、发布、下架全链路，可按 <b>targetId</b> 追溯（FR-M1-03、FR-M6-01、8.2）。</div>
+
+        <div class="admin-card">
+          <table class="table">
+            <thead>
+              <tr><th>时间</th><th>targetId</th><th>动作</th><th>结果</th><th>操作人</th><th>脱敏说明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026-09-12 10:31:08</td>
+                <td>course_en_202609</td>
+                <td><span class="tag">下架</span> content.offline</td>
+                <td><span class="badge green">成功</span></td>
+                <td>ops_a***（管理员）</td>
+                <td>账号中间字符脱敏；无 openid 明文与学员个人信息</td>
+              </tr>
+              <tr>
+                <td>2026-09-11 16:05:22</td>
+                <td>course_en_202609</td>
+                <td><span class="tag">发布</span> content.publish</td>
+                <td><span class="badge green">双通过·已发布</span></td>
+                <td>ops_z***（复核人）</td>
+                <td>复核人账号脱敏；仅记课程内容状态，不含页面结构配置</td>
+              </tr>
+              <tr>
+                <td>2026-09-11 16:02:41</td>
+                <td>course_en_202609</td>
+                <td><span class="tag">复核</span> 人工复核通过</td>
+                <td><span class="badge green">通过</span></td>
+                <td>ops_z***（复核人）</td>
+                <td>复核人账号脱敏；不记录学员个人资料</td>
+              </tr>
+              <tr>
+                <td>2026-09-11 15:44:10</td>
+                <td>course_en_202609</td>
+                <td><span class="tag">检测</span> 图片异步回调 mediaCheckAsync</td>
+                <td><span class="badge green">通过</span></td>
+                <td>系统（fn_content）</td>
+                <td>仅记录 fileID 与结果，无个人信息明文</td>
+              </tr>
+              <tr>
+                <td>2026-09-10 10:12:33</td>
+                <td>course_en_202609</td>
+                <td><span class="tag">检测</span> 文本 msgSecCheck / 封面 imgSecCheck</td>
+                <td><span class="badge green">通过</span></td>
+                <td>系统（fn_content）</td>
+                <td>仅记录检测摘要，正文按留存期管理</td>
+              </tr>
+              <tr>
+                <td>2026-09-09 09:05:17</td>
+                <td>course_write_202608</td>
+                <td><span class="tag">检测</span> 文本 msgSecCheck</td>
+                <td><span class="badge red">不通过</span></td>
+                <td>系统（fn_content）</td>
+                <td>命中原因按统一错误码映射，不回显敏感原文</td>
+              </tr>
+              <tr>
+                <td>2026-09-09 09:08:02</td>
+                <td>course_write_202608</td>
+                <td><span class="tag">复核</span> 人工复核驳回</td>
+                <td><span class="badge orange">已驳回</span></td>
+                <td>ops_l***（复核人）</td>
+                <td>复核人账号脱敏；驳回原因留痕可追溯</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 7 条 · 按 createdAt 倒序，游标分页</span>
+            <span class="pg" data-toast="已是第一页">上一页</span>
+            <span>1 / 1</span>
+            <span class="pg" data-toast="已是最后一页">下一页</span>
+          </div>
+        </div>
+
+        <div class="notice-inline warn"><b>留存与脱敏：</b>op_logs 定义留存期限与个人信息脱敏规则；notify_log、risk_log 按同等规则脱敏，资金相关记录按对账与合规要求脱敏留存而非硬删（6.5、FR-M7-05）。<!-- Q-09 已冻结：op_logs 留存 180 天，账号中间字符掩码、openid 不落明文，不记录学员姓名/手机号 -->日志查询仅用于审计追溯，不提供导出入口。</div>
+        <!-- Q-09 已冻结：不提供审计日志导出入口；日志查询仅用于审计追溯（2.1、FR-M6-01） -->
+      </div>
+
+      <!-- ============ 加载中 ============ -->
+      <div class="state-view state-loading">
+        <div class="admin-toolbar">
+          <input placeholder="targetId" value="">
+          <input placeholder="开始时间" value="">
+          <input placeholder="结束时间" value="">
+          <button class="btn plain sm" disabled>查询</button>
+        </div>
+        <div class="admin-card"><div class="ac-bd">
+          <div class="sk line" style="height:34px;width:100%;"></div>
+          <div class="sk line" style="height:38px;width:100%;"></div>
+          <div class="sk line" style="height:38px;width:100%;"></div>
+          <div class="sk line mid" style="height:38px;"></div>
+        </div></div>
+      </div>
+
+      <!-- ============ 空状态：无记录 / 查询无结果 ============ -->
+      <div class="state-view state-empty">
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">📜</div>
+          <h4>暂无审核日志记录</h4>
+          <p>当前查询条件下没有匹配的检测、复核、发布或下架记录。<br>可调整 targetId、时间范围或复核人后重新查询。</p>
+          <button class="btn" data-toast="已重置查询条件并重新查询 content.auditLog">重置查询条件</button>
+        </div></div>
+        <div class="notice-inline">可按 targetId 单独追溯单门课程的完整审核链路（8.2）。</div>
+      </div>
+
+      <!-- ============ 错误提示：查询失败 / 无权限 ============ -->
+      <div class="state-view state-error">
+        <div class="notice-inline err" style="margin-bottom:14px;"><b>查询失败：</b>审核日志暂时不可用，或当前账号角色不是管理员。角色权限不足时不展示对应菜单，越权请求由 fn_admin 校验并写 op_logs。</div>
+        <div class="admin-card"><div class="empty">
+          <div class="em-ico">⚠️</div>
+          <h4>无法读取审核日志</h4>
+          <p>请确认当前为管理员账号，或稍后重试。<br>前端按统一错误码映射文案，不展示服务端原始错误（5.5）。</p>
+          <div class="btn-row" style="margin-top:14px;max-width:360px;">
+            <button class="btn ghost" data-href="op04-content-review.html" data-name="OP-04 内容审核工作台">返回审核工作台</button>
+            <button class="btn" data-toast="已重新请求 content.auditLog">重新加载</button>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

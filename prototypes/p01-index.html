@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-01 首页（最新课程）· V2.0</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body data-tab="home">
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="sb-right">●●● ▰ 100%</span></div>
+  <div class="navbar">最新课程<span class="capsule"><i></i><i></i></span></div>
+  <div class="screen">
+
+    <!-- ============ 默认状态 ============ -->
+    <div class="state-view state-default">
+      <div class="hd">
+        <h1>启航教育培训</h1>
+        <p>课程报名与团课推广 · 按发布时间展示最新课程</p>
+      </div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:10px;">
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;">规则与客服</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">团课规则、退款说明与投诉渠道</div>
+        </div>
+        <span class="tag line" data-href="p03-rule.html" data-name="P-03 规则全文与客服渠道">查看规则全文 ›</span>
+        <span class="tag line" data-href="p13-service.html" data-name="P-13 客服与帮助中心">客服</span>
+      </div>
+
+      <div class="card card-pad" style="display:flex;align-items:center;gap:10px;" data-href="p15-group-list.html" data-name="P-15 已开团列表">
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;">已开团 <span class="tag green" style="margin-left:4px;">可参与</span></div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">查看正在招募的公开团课 · 好友与非好友均可参与</div>
+        </div>
+        <span style="font-size:12px;color:var(--primary);font-weight:700;">查看 ›</span>
+      </div>
+
+      <div class="section-title">最新课程 <span class="more">共 3 门 · 按发布时间倒序</span></div>
+
+      <div class="course-card" data-href="p02-course-detail.html" data-name="P-02 课程详情">
+        <div class="title-banner"><span class="tb-tag">横向标题图</span><span>少儿英语启蒙 · 秋季精品班（横向标题图）</span><div class="corner">报名中</div></div>
+        <div class="body">
+          <div class="title">少儿英语启蒙 · 秋季精品班</div>
+          <div class="meta"><span>9月10日 发布</span><span>剩余名额 12</span><span class="tag green">支持团课</span><span class="tag">横向标题图 1 张</span></div>
+          <div class="bottom">
+            <div><div class="price-pair"><span class="price-old">¥1280.00</span><span class="price sm"><span class="cur">¥</span><span class="int">980</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></div><div style="font-size:11px;color:var(--ink-3);">原价（报名价）删除线 + 团购价</div></div>
+            <span style="font-size:12px;color:var(--primary);font-weight:700;">查看详情 ›</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" data-href="p02-course-detail.html" data-name="P-02 课程详情">
+        <div class="title-banner g2"><span class="tb-tag">横向标题图</span><span>小学数学思维提升 · 周末班（横向标题图）</span><div class="corner">报名中</div></div>
+        <div class="body">
+          <div class="title">小学数学思维提升 · 周末班</div>
+          <div class="meta"><span>9月6日 发布</span><span>剩余名额 5</span><span class="tag green">支持团课</span><span class="tag">横向标题图 1 张</span></div>
+          <div class="bottom">
+            <div><div class="price-pair"><span class="price-old">¥980.00</span><span class="price sm"><span class="cur">¥</span><span class="int">780</span><span class="dec">.00</span></span><span class="tag orange">团购价</span></div><div style="font-size:11px;color:var(--ink-3);">原价（报名价）删除线 + 团购价</div></div>
+            <span style="font-size:12px;color:var(--primary);font-weight:700;">查看详情 ›</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" data-href="p02-course-detail.html" data-name="P-02 课程详情">
+        <div class="title-banner g4"><span class="tb-tag">横向标题图</span><span>硬笔书法基础 · 一对一体验课（横向标题图）</span><div class="corner">报名中</div></div>
+        <div class="body">
+          <div class="title">硬笔书法基础 · 一对一体验课</div>
+          <div class="meta"><span>8月28日 发布</span><span>名额不限</span><span class="tag gray">仅直接报名</span><span class="tag">横向标题图 1 张</span></div>
+          <div class="bottom">
+            <div><div class="price sm"><span class="cur">¥</span><span class="int">299</span><span class="dec">.00</span></div><div style="font-size:11px;color:var(--ink-3);">报名价</div></div>
+            <span style="font-size:12px;color:var(--primary);font-weight:700;">查看详情 ›</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice">课程价格、名额与团课参数均由服务端返回，端侧不计算；浏览与直接报名均不以分享为前置条件。所有课程（含团课）均配置 1 张横向标题图，首页等课程展示列表仅展示该标题图；内容长图（最多上传 6 张、单张 ≤256KB、按顺序展示）仅在课程详情页完整展示，详情页首项为横向标题图（Q-19）。支持团课的课程同时展示原价（报名价，删除线）与团购价（团课价，Q-19）。TabBar 固定 3 项（首页 / 参团 / 我的，Q-02）在所有页面底部常驻，「参团」直达 P-15 团课列表；访客点击「我的」时引导登录但不强制，不阻断浏览与报名（P-01/E03、D-10、D-11）。</div>
+      <div class="foot-note">— 启航教育培训 · 课程报名与团课推广 —</div>
+    </div>
+
+    <!-- ============ 加载中 ============ -->
+    <div class="state-view state-loading">
+      <div class="hd"><h1>启航教育培训</h1><p>课程加载中…</p></div>
+      <div class="section-title">最新课程 <span class="more">加载中</span></div>
+      <div class="skeleton-card"><div class="sk" style="height:132px;border-radius:0;"></div><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div></div>
+      <div class="skeleton-card"><div class="sk" style="height:132px;border-radius:0;"></div><div class="sk line"></div><div class="sk line short"></div><div class="sk line mid"></div></div>
+    </div>
+
+    <!-- ============ 空状态 ============ -->
+    <div class="state-view state-empty">
+      <div class="hd"><h1>启航教育培训</h1><p>课程报名与团课推广</p></div>
+      <div class="empty">
+        <div class="em-ico">📚</div>
+        <h4>暂无已发布课程</h4>
+        <p>机构尚未发布课程，或课程均已结束。<br>稍后再来看看最新课程吧。</p>
+        <button class="btn sm" data-toast="已刷新：仍暂无已发布课程">刷新</button>
+      </div>
+    </div>
+
+    <!-- ============ 错误提示 ============ -->
+    <div class="state-view state-error">
+      <div class="hd"><h1>启航教育培训</h1><p>课程报名与团课推广</p></div>
+      <div class="empty">
+        <div class="em-ico">⚠️</div>
+        <h4>课程加载失败</h4>
+        <p>网络异常，请检查网络后重试。<br>错误详情已记录，不会展示原始错误信息。</p>
+        <button class="btn" data-toast="重新请求 course.list">重新加载</button>
+      </div>
+      <div class="notice err"><b>说明：</b>前端按统一错误码映射为可理解文案，不把服务端原始错误直接展示给用户（5.5）。</div>
+    </div>
+
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+</body>
+</html>

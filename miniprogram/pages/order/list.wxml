@@ -1,0 +1,8 @@
+<view class="screen">
+  <view class="filter-tabs"><text class="ft active">全部订单</text></view>
+  <block wx:if="{{state === 'default'}}"><view class="card card-pad" wx:for="{{list}}" wx:key="orderNo" data-no="{{item.orderNo}}" bindtap="goDetail"><view class="hd-line">{{item.orderNo}}<text class="tag">{{item.orderType === 'group' ? '团课' : '直接报名'}}</text></view><view class="rule-row"><text>金额</text><text class="v">¥{{item.amountText}}</text></view><view class="rule-row"><text>状态</text><text class="v">{{item.payStatusText}}</text></view></view><view wx:if="{{hasMore}}" class="notice" bindtap="loadMore">加载更多</view></block>
+  <block wx:elif="{{state === 'loading'}}"><view class="empty"><view class="em-title">正在加载订单…</view></view></block>
+  <block wx:elif="{{state === 'empty'}}"><view class="empty"><view class="em-ico">📝</view><view class="em-title">暂无订单</view></view></block>
+  <block wx:else><view class="empty"><view class="em-title">订单加载失败</view></view><view class="notice err" bindtap="load">点击重试</view></block>
+  <tab-bar active="" />
+</view>
